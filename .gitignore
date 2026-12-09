@@ -1,0 +1,9 @@
+# Dataset
+data/raw/
+data/processed/**/*.parquet
+data/processed/**/*.arrow
+
+# Logs and temporary files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

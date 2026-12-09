@@ -1,0 +1,22 @@
+{
+    "dataset": "CodeSearchNet Python",
+    "version": "balanced_v1",
+    "max_code_words": 512,
+    "max_summary_words": 128,
+    "docstring_removal": "AST-based",
+    "split_policy": "Original splits preserved",
+    "splits": {
+        "train": {
+            "samples": 388605,
+            "failed_ast_samples": 2988
+        },
+        "validation": {
+            "samples": 21410,
+            "failed_ast_samples": 230
+        },
+        "test": {
+            "samples": 20869,
+            "failed_ast_samples": 178
+        }
+    }
+}
