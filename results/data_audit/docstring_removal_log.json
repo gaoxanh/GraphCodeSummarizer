@@ -1,0 +1,362 @@
+{
+    "train": {
+        "split": "train",
+        "total": 412178,
+        "success": 409190,
+        "failed": 2988,
+        "batches": [
+            {
+                "start": 0,
+                "end": 10000,
+                "file": "batch_0_10000.parquet",
+                "success": 9963,
+                "failed": 37
+            },
+            {
+                "start": 10000,
+                "end": 20000,
+                "file": "batch_10000_20000.parquet",
+                "success": 9959,
+                "failed": 41
+            },
+            {
+                "start": 20000,
+                "end": 30000,
+                "file": "batch_20000_30000.parquet",
+                "success": 9986,
+                "failed": 14
+            },
+            {
+                "start": 30000,
+                "end": 40000,
+                "file": "batch_30000_40000.parquet",
+                "success": 9979,
+                "failed": 21
+            },
+            {
+                "start": 40000,
+                "end": 50000,
+                "file": "batch_40000_50000.parquet",
+                "success": 9966,
+                "failed": 34
+            },
+            {
+                "start": 50000,
+                "end": 60000,
+                "file": "batch_50000_60000.parquet",
+                "success": 9960,
+                "failed": 40
+            },
+            {
+                "start": 60000,
+                "end": 70000,
+                "file": "batch_60000_70000.parquet",
+                "success": 9825,
+                "failed": 175
+            },
+            {
+                "start": 70000,
+                "end": 80000,
+                "file": "batch_70000_80000.parquet",
+                "success": 9866,
+                "failed": 134
+            },
+            {
+                "start": 80000,
+                "end": 90000,
+                "file": "batch_80000_90000.parquet",
+                "success": 9808,
+                "failed": 192
+            },
+            {
+                "start": 90000,
+                "end": 100000,
+                "file": "batch_90000_100000.parquet",
+                "success": 9831,
+                "failed": 169
+            },
+            {
+                "start": 100000,
+                "end": 110000,
+                "file": "batch_100000_110000.parquet",
+                "success": 9802,
+                "failed": 198
+            },
+            {
+                "start": 110000,
+                "end": 120000,
+                "file": "batch_110000_120000.parquet",
+                "success": 9946,
+                "failed": 54
+            },
+            {
+                "start": 120000,
+                "end": 130000,
+                "file": "batch_120000_130000.parquet",
+                "success": 9972,
+                "failed": 28
+            },
+            {
+                "start": 130000,
+                "end": 140000,
+                "file": "batch_130000_140000.parquet",
+                "success": 9998,
+                "failed": 2
+            },
+            {
+                "start": 140000,
+                "end": 150000,
+                "file": "batch_140000_150000.parquet",
+                "success": 9995,
+                "failed": 5
+            },
+            {
+                "start": 150000,
+                "end": 160000,
+                "file": "batch_150000_160000.parquet",
+                "success": 9894,
+                "failed": 106
+            },
+            {
+                "start": 160000,
+                "end": 170000,
+                "file": "batch_160000_170000.parquet",
+                "success": 9978,
+                "failed": 22
+            },
+            {
+                "start": 170000,
+                "end": 180000,
+                "file": "batch_170000_180000.parquet",
+                "success": 9867,
+                "failed": 133
+            },
+            {
+                "start": 180000,
+                "end": 190000,
+                "file": "batch_180000_190000.parquet",
+                "success": 9950,
+                "failed": 50
+            },
+            {
+                "start": 190000,
+                "end": 200000,
+                "file": "batch_190000_200000.parquet",
+                "success": 9977,
+                "failed": 23
+            },
+            {
+                "start": 200000,
+                "end": 210000,
+                "file": "batch_200000_210000.parquet",
+                "success": 9957,
+                "failed": 43
+            },
+            {
+                "start": 210000,
+                "end": 220000,
+                "file": "batch_210000_220000.parquet",
+                "success": 9930,
+                "failed": 70
+            },
+            {
+                "start": 220000,
+                "end": 230000,
+                "file": "batch_220000_230000.parquet",
+                "success": 9985,
+                "failed": 15
+            },
+            {
+                "start": 230000,
+                "end": 240000,
+                "file": "batch_230000_240000.parquet",
+                "success": 9888,
+                "failed": 112
+            },
+            {
+                "start": 240000,
+                "end": 250000,
+                "file": "batch_240000_250000.parquet",
+                "success": 9931,
+                "failed": 69
+            },
+            {
+                "start": 250000,
+                "end": 260000,
+                "file": "batch_250000_260000.parquet",
+                "success": 9847,
+                "failed": 153
+            },
+            {
+                "start": 260000,
+                "end": 270000,
+                "file": "batch_260000_270000.parquet",
+                "success": 9966,
+                "failed": 34
+            },
+            {
+                "start": 270000,
+                "end": 280000,
+                "file": "batch_270000_280000.parquet",
+                "success": 9914,
+                "failed": 86
+            },
+            {
+                "start": 280000,
+                "end": 290000,
+                "file": "batch_280000_290000.parquet",
+                "success": 9817,
+                "failed": 183
+            },
+            {
+                "start": 290000,
+                "end": 300000,
+                "file": "batch_290000_300000.parquet",
+                "success": 9879,
+                "failed": 121
+            },
+            {
+                "start": 300000,
+                "end": 310000,
+                "file": "batch_300000_310000.parquet",
+                "success": 9907,
+                "failed": 93
+            },
+            {
+                "start": 310000,
+                "end": 320000,
+                "file": "batch_310000_320000.parquet",
+                "success": 9830,
+                "failed": 170
+            },
+            {
+                "start": 320000,
+                "end": 330000,
+                "file": "batch_320000_330000.parquet",
+                "success": 9934,
+                "failed": 66
+            },
+            {
+                "start": 330000,
+                "end": 340000,
+                "file": "batch_330000_340000.parquet",
+                "success": 9940,
+                "failed": 60
+            },
+            {
+                "start": 340000,
+                "end": 350000,
+                "file": "batch_340000_350000.parquet",
+                "success": 9903,
+                "failed": 97
+            },
+            {
+                "start": 350000,
+                "end": 360000,
+                "file": "batch_350000_360000.parquet",
+                "success": 9960,
+                "failed": 40
+            },
+            {
+                "start": 360000,
+                "end": 370000,
+                "file": "batch_360000_370000.parquet",
+                "success": 9997,
+                "failed": 3
+            },
+            {
+                "start": 370000,
+                "end": 380000,
+                "file": "batch_370000_380000.parquet",
+                "success": 9979,
+                "failed": 21
+            },
+            {
+                "start": 380000,
+                "end": 390000,
+                "file": "batch_380000_390000.parquet",
+                "success": 9991,
+                "failed": 9
+            },
+            {
+                "start": 390000,
+                "end": 400000,
+                "file": "batch_390000_400000.parquet",
+                "success": 9969,
+                "failed": 31
+            },
+            {
+                "start": 400000,
+                "end": 410000,
+                "file": "batch_400000_410000.parquet",
+                "success": 9968,
+                "failed": 32
+            },
+            {
+                "start": 410000,
+                "end": 412178,
+                "file": "batch_410000_412178.parquet",
+                "success": 2176,
+                "failed": 2
+            }
+        ]
+    },
+    "validation": {
+        "split": "validation",
+        "total": 23107,
+        "success": 22877,
+        "failed": 230,
+        "batches": [
+            {
+                "start": 0,
+                "end": 10000,
+                "file": "batch_0_10000.parquet",
+                "success": 9878,
+                "failed": 122
+            },
+            {
+                "start": 10000,
+                "end": 20000,
+                "file": "batch_10000_20000.parquet",
+                "success": 9911,
+                "failed": 89
+            },
+            {
+                "start": 20000,
+                "end": 23107,
+                "file": "batch_20000_23107.parquet",
+                "success": 3088,
+                "failed": 19
+            }
+        ]
+    },
+    "test": {
+        "split": "test",
+        "total": 22176,
+        "success": 21998,
+        "failed": 178,
+        "batches": [
+            {
+                "start": 0,
+                "end": 10000,
+                "file": "batch_0_10000.parquet",
+                "success": 9980,
+                "failed": 20
+            },
+            {
+                "start": 10000,
+                "end": 20000,
+                "file": "batch_10000_20000.parquet",
+                "success": 9915,
+                "failed": 85
+            },
+            {
+                "start": 20000,
+                "end": 22176,
+                "file": "batch_20000_22176.parquet",
+                "success": 2103,
+                "failed": 73
+            }
+        ]
+    }
+}

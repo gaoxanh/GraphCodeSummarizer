@@ -1,0 +1,9 @@
+{
+    "model": "Baseline GRU Encoder-Decoder",
+    "dataset": "CodeSearchNet Python - balanced_v1",
+    "evaluation_samples": 20869,
+    "decoding_strategy": "Autoregressive Greedy Decoding",
+    "BLEU": 0.01291883346053883,
+    "ROUGE-L": 0.12965338126026132,
+    "METEOR": 0.10077997141524325
+}
