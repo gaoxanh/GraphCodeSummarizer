@@ -1,0 +1,15 @@
+config,node_group,mean_attention_mass_per_step
+ast_dataflow,structural_node,0.7359503054274171
+ast_dataflow,function_node,0.03321290451416867
+ast_dataflow,identifier,0.1040410063083767
+ast_dataflow,identifier_node,0.1054108853175964
+ast_dataflow,other_lexical,0.008596587321101835
+ast_dataflow,number,0.012383744287100668
+ast_dataflow,operator_node,0.0004045685000986765
+ast_only,structural_node,0.7575788289892941
+ast_only,function_node,0.031997102370394395
+ast_only,identifier,0.09555521983012433
+ast_only,identifier_node,0.0929770298695064
+ast_only,other_lexical,0.008891854890738954
+ast_only,number,0.012670971205212923
+ast_only,operator_node,0.00032899313609025427

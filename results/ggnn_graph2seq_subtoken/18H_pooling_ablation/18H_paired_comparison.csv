@@ -1,0 +1,7 @@
+﻿graph_config,variant,paired_samples,same_prediction_pct
+ast_only,attention,100,0.0
+ast_only,mean,100,0.0
+ast_only,gated,100,0.0
+ast_dataflow,attention,100,4.0
+ast_dataflow,mean,100,3.0
+ast_dataflow,gated,100,3.0

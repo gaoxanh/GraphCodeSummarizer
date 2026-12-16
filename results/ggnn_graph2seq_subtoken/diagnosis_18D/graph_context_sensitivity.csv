@@ -1,0 +1,3 @@
+variant,batches,valid_tokens,mean_KL_real_vs_zero_graph,argmax_change_pct,mean_real_top1_probability
+ast_only,10,625,3.709041255569458,67.20000092506409,0.21220140569210053
+ast_dataflow,10,625,4.0144198059082035,64.96000182151795,0.2127868460893631

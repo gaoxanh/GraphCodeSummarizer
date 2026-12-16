@@ -1,0 +1,21 @@
+sample_id,prediction,reference
+val-3-4bd316c82c,compute the mean of the given model .,convolutions - only net
+val-17-0cd2c90724,returns the number of the given model .,encode input in the way that is appropriate to the observation space
+val-23-39ded4b784,return a list of all elements in the given dictionary .,deep - copy an observation dict .
+val-40-9599334e24,update the current state .,update the estimate .
+val-43-b7c1037501,returns a list of all the given values in the given ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` `,flattens a variables and their gradients .
+val-57-29f0fb049d,get the current user for the given url .,configure environment for - style atari .
+val-71-6bdee97c9a,compute the given value of the given model .,sample a batch of experiences .
+val-73-376b5a77ee,get a list of all the given ids .,"configure environment for retro games , using config similar to - style atari in wrap"
+val-82-9c0d5a3cef,returns a list of all the given ids .,"only creates a new environment from the provided function if one has not yet already been created . this is useful here because we need to infer certain properties of the env , e . g . its observation and action spaces , without any intend of actually using it ."
+val-85-e2e5041731,return the number of the x .,move the keypoint around on an image .
+val-96-5e2295223d,create a new instance from the given file .,project the bounding box onto a differently shaped image .
+val-129-d1f7058b4e,return a list of the data from the given file .,returns example keypoints on the standard example image .
+val-159-5e3f1390a8,returns the next of the current cursor .,estimate the area of the polygon .
+val-177-24b907e31c,return the value of the given value .,create a deep copy of the polygon object .
+val-188-50c00951b3,return the list of the given object .,"get , and remove , the first ( lowest ) item from this queue ."
+val-200-7135030305,get the current value of the given object .,"iterates over the ( key , value ) items of the associated tree , in ascending order if reverse is true , iterate in descending order , reverse defaults to false"
+val-229-6798206655,returns a list of all the given ids .,create a deep copy of the boundingbox object .
+val-231-33aa99cbb6,returns a list of all the items in the given ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` `,"convert an ` ( n , m , 2 ) ` ndarray to a object ."
+val-237-df38380b22,return a list of all the given values in the given ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` `,create a deep copy of the object .
+val-250-0c57e9e698,returns the number of the model .,convert this heatmaps object to a 0 - to - 255 array .

@@ -1,0 +1,3 @@
+variant,batches,samples,mean_KL_true_vs_swapped_global,argmax_change_pct
+ast_only,20,40,3.8435769056377467e-07,0.0
+ast_dataflow,20,40,8.620215737664694e-07,0.0

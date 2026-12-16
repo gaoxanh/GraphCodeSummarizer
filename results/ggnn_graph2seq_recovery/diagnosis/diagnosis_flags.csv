@@ -1,0 +1,11 @@
+area,variant,warning,evidence
+prediction_collapse,AST-only,True,unique_ratio=0.050; top1_share=0.660
+prediction_collapse,AST+DF,True,unique_ratio=0.020; top1_share=0.890
+node_token_unk,ast_only,True,UNK=24.13%
+identifier_unk,ast_only,True,identifier UNK=20.29%; subtoken recoverable=92.85%
+target_unk,ast_only,False,target UNK=1.80%
+node_token_unk,ast_dataflow,True,UNK=24.13%
+identifier_unk,ast_dataflow,True,identifier UNK=20.29%; subtoken recoverable=92.85%
+target_unk,ast_dataflow,False,target UNK=1.80%
+graph_representation,ast_only,False,mean cosine=0.9996; mean dim std=0.012080
+graph_representation,ast_dataflow,False,mean cosine=0.9975; mean dim std=0.032612

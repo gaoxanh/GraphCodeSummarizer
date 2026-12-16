@@ -1,0 +1,258 @@
+{
+  "note": "17D",
+  "training_performed": false,
+  "checkpoint_modified": false,
+  "prediction_diagnostics": [
+    {
+      "note": "17C",
+      "variant": "AST-only",
+      "samples": 100,
+      "unique_prediction_count": 5,
+      "unique_prediction_ratio": 0.05,
+      "top1_prediction": "return the given a list of the given.",
+      "top1_prediction_count": 66,
+      "top1_prediction_share": 0.66,
+      "prediction_entropy_bits": 1.2409478177931683,
+      "token_unigram_entropy_bits": 2.8396475841722286,
+      "mean_pairwise_token_jaccard": 0.9443911845730029,
+      "mean_tokens": 10.74,
+      "eos_pct": 1.0
+    },
+    {
+      "note": "17C",
+      "variant": "AST+DF",
+      "samples": 100,
+      "unique_prediction_count": 2,
+      "unique_prediction_ratio": 0.02,
+      "top1_prediction": "return the given a list of the given.",
+      "top1_prediction_count": 89,
+      "top1_prediction_share": 0.89,
+      "prediction_entropy_bits": 0.4999159581616426,
+      "token_unigram_entropy_bits": 2.795771736099585,
+      "mean_pairwise_token_jaccard": 0.9505555555555556,
+      "mean_tokens": 9.78,
+      "eos_pct": 1.0
+    },
+    {
+      "note": "17A",
+      "variant": "AST-only",
+      "samples": 100,
+      "unique_prediction_count": 2,
+      "unique_prediction_ratio": 0.02,
+      "top1_prediction": "the the the: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param:",
+      "top1_prediction_count": 90,
+      "top1_prediction_share": 0.9,
+      "prediction_entropy_bits": 0.4689955935863958,
+      "token_unigram_entropy_bits": 1.2362369499286876,
+      "mean_pairwise_token_jaccard": 1.0,
+      "mean_tokens": 62.0,
+      "eos_pct": NaN
+    },
+    {
+      "note": "17A",
+      "variant": "AST+DF",
+      "samples": 100,
+      "unique_prediction_count": 2,
+      "unique_prediction_ratio": 0.02,
+      "top1_prediction": ": param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param: param",
+      "top1_prediction_count": 99,
+      "top1_prediction_share": 0.99,
+      "prediction_entropy_bits": 0.08079313589302582,
+      "token_unigram_entropy_bits": 1.0021033088381361,
+      "mean_pairwise_token_jaccard": 0.9933333333333333,
+      "mean_tokens": 62.0,
+      "eos_pct": NaN
+    }
+  ],
+  "lexical_summary": [
+    {
+      "variant": "ast_only",
+      "graphs_audited": 100,
+      "node_tokens_nonempty": 3402,
+      "node_token_unk_count": 821,
+      "node_token_unk_pct": 24.13286302175191,
+      "target_tokens": 2606,
+      "target_unk_count": 47,
+      "target_unk_pct": 1.8035303146584805,
+      "identifier_count": 2657,
+      "identifier_unk_count": 539,
+      "identifier_unk_pct": 20.286036883703424,
+      "identifier_subtoken_recoverable_count": 2467,
+      "identifier_subtoken_recoverable_pct": 92.84907790741438
+    },
+    {
+      "variant": "ast_dataflow",
+      "graphs_audited": 100,
+      "node_tokens_nonempty": 3402,
+      "node_token_unk_count": 821,
+      "node_token_unk_pct": 24.13286302175191,
+      "target_tokens": 2606,
+      "target_unk_count": 47,
+      "target_unk_pct": 1.8035303146584805,
+      "identifier_count": 2657,
+      "identifier_unk_count": 539,
+      "identifier_unk_pct": 20.286036883703424,
+      "identifier_subtoken_recoverable_count": 2467,
+      "identifier_subtoken_recoverable_pct": 92.84907790741438
+    }
+  ],
+  "representation_summary": [
+    {
+      "variant": "ast_only",
+      "samples": 100,
+      "mean_pairwise_cosine": 0.9995725750923157,
+      "median_pairwise_cosine": 0.9997326135635376,
+      "p95_pairwise_cosine": 0.9999576807022095,
+      "mean_dimension_std": 0.012080187909305096,
+      "near_constant_dimension_pct": 0.0,
+      "mean_vector_norm": 11.890040397644043
+    },
+    {
+      "variant": "ast_dataflow",
+      "samples": 100,
+      "mean_pairwise_cosine": 0.997452437877655,
+      "median_pairwise_cosine": 0.9991223216056824,
+      "p95_pairwise_cosine": 0.9998314380645752,
+      "mean_dimension_std": 0.03261224180459976,
+      "near_constant_dimension_pct": 2.34375,
+      "mean_vector_norm": 11.431357383728027
+    }
+  ],
+  "target_contract": [
+    {
+      "config": "ast_only",
+      "batch_size": 2,
+      "target_width": 38,
+      "decoder_input_width": 37,
+      "label_width": 37,
+      "loss_valid_tokens": 67,
+      "pad_labels": 7,
+      "rows_with_exactly_one_eos": 2,
+      "shift_contract_ok": true,
+      "eos_preserved": true
+    },
+    {
+      "config": "ast_only",
+      "batch_size": 2,
+      "target_width": 64,
+      "decoder_input_width": 63,
+      "label_width": 63,
+      "loss_valid_tokens": 86,
+      "pad_labels": 40,
+      "rows_with_exactly_one_eos": 2,
+      "shift_contract_ok": true,
+      "eos_preserved": true
+    },
+    {
+      "config": "ast_only",
+      "batch_size": 2,
+      "target_width": 64,
+      "decoder_input_width": 63,
+      "label_width": 63,
+      "loss_valid_tokens": 126,
+      "pad_labels": 0,
+      "rows_with_exactly_one_eos": 2,
+      "shift_contract_ok": true,
+      "eos_preserved": true
+    },
+    {
+      "config": "ast_dataflow",
+      "batch_size": 2,
+      "target_width": 38,
+      "decoder_input_width": 37,
+      "label_width": 37,
+      "loss_valid_tokens": 67,
+      "pad_labels": 7,
+      "rows_with_exactly_one_eos": 2,
+      "shift_contract_ok": true,
+      "eos_preserved": true
+    },
+    {
+      "config": "ast_dataflow",
+      "batch_size": 2,
+      "target_width": 64,
+      "decoder_input_width": 63,
+      "label_width": 63,
+      "loss_valid_tokens": 86,
+      "pad_labels": 40,
+      "rows_with_exactly_one_eos": 2,
+      "shift_contract_ok": true,
+      "eos_preserved": true
+    },
+    {
+      "config": "ast_dataflow",
+      "batch_size": 2,
+      "target_width": 64,
+      "decoder_input_width": 63,
+      "label_width": 63,
+      "loss_valid_tokens": 126,
+      "pad_labels": 0,
+      "rows_with_exactly_one_eos": 2,
+      "shift_contract_ok": true,
+      "eos_preserved": true
+    }
+  ],
+  "flags": [
+    {
+      "area": "prediction_collapse",
+      "variant": "AST-only",
+      "warning": true,
+      "evidence": "unique_ratio=0.050; top1_share=0.660"
+    },
+    {
+      "area": "prediction_collapse",
+      "variant": "AST+DF",
+      "warning": true,
+      "evidence": "unique_ratio=0.020; top1_share=0.890"
+    },
+    {
+      "area": "node_token_unk",
+      "variant": "ast_only",
+      "warning": true,
+      "evidence": "UNK=24.13%"
+    },
+    {
+      "area": "identifier_unk",
+      "variant": "ast_only",
+      "warning": true,
+      "evidence": "identifier UNK=20.29%; subtoken recoverable=92.85%"
+    },
+    {
+      "area": "target_unk",
+      "variant": "ast_only",
+      "warning": false,
+      "evidence": "target UNK=1.80%"
+    },
+    {
+      "area": "node_token_unk",
+      "variant": "ast_dataflow",
+      "warning": true,
+      "evidence": "UNK=24.13%"
+    },
+    {
+      "area": "identifier_unk",
+      "variant": "ast_dataflow",
+      "warning": true,
+      "evidence": "identifier UNK=20.29%; subtoken recoverable=92.85%"
+    },
+    {
+      "area": "target_unk",
+      "variant": "ast_dataflow",
+      "warning": false,
+      "evidence": "target UNK=1.80%"
+    },
+    {
+      "area": "graph_representation",
+      "variant": "ast_only",
+      "warning": false,
+      "evidence": "mean cosine=0.9996; mean dim std=0.012080"
+    },
+    {
+      "area": "graph_representation",
+      "variant": "ast_dataflow",
+      "warning": false,
+      "evidence": "mean cosine=0.9975; mean dim std=0.032612"
+    }
+  ],
+  "output_directory": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/results/ggnn_graph2seq_recovery/diagnosis"
+}

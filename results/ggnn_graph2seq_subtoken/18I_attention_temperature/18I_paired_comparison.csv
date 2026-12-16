@@ -1,0 +1,7 @@
+﻿graph_config,temperature,paired_samples,same_prediction_pct
+ast_only,0.75,100,100.0
+ast_only,0.5,100,97.0
+ast_only,0.35,100,90.0
+ast_dataflow,0.75,100,64.0
+ast_dataflow,0.5,100,36.0
+ast_dataflow,0.35,100,33.0

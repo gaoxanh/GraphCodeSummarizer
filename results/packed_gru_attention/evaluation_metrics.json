@@ -1,0 +1,11 @@
+{
+  "model": "Packed GRU + Bahdanau Attention",
+  "test_samples": 20869,
+  "bleu": 0.03529737124940758,
+  "rouge1": 0.18903625348699782,
+  "rouge2": 0.04171996374312158,
+  "rougeL": 0.16462334173113377,
+  "meteor": 0.13100222663741665,
+  "best_epoch": 5,
+  "best_val_loss": 3.495482137186726
+}

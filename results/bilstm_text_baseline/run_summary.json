@@ -1,0 +1,33 @@
+{
+  "model": "BiLSTM encoder + Bahdanau attention + GRU decoder",
+  "input": "cleaned_code token sequence only",
+  "target": "19A clean_target",
+  "train_samples": 30000,
+  "validation_samples": 2000,
+  "test_aligned_samples_available": 20868,
+  "best_epoch": 3,
+  "best_validation_loss": 5.027049704383408,
+  "source_vocab_size": 50000,
+  "target_vocab_size": 42086,
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 5.752810802342033,
+      "val_loss": 5.296402134218792,
+      "elapsed_min": 17.38330726226171
+    },
+    {
+      "epoch": 2,
+      "train_loss": 5.103724241867703,
+      "val_loss": 5.090352972744725,
+      "elapsed_min": 17.191884696483612
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.780482822434496,
+      "val_loss": 5.027049704383408,
+      "elapsed_min": 17.23903218905131
+    }
+  ],
+  "test_evaluation": "NOT RUN"
+}

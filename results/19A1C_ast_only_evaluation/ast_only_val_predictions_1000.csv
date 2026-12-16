@@ -1,0 +1,1001 @@
+﻿sample_id,reference,prediction,prediction_token_count,reference_token_count
+val-0-9ec29318f2,Save model to a pickle located at `path`,.,1,10
+val-1-7b8c5e25ef,CNN from Nature paper.,.,1,5
+val-2-a2be64f3d4,Stack of fully-connected layers to be used in a policy / q-function approximator,.,1,17
+val-3-4bd316c82c,convolutions-only net,.,1,4
+val-4-e17e6ae3d2,"If you want to register your own network outside models.py, you just need",.,1,16
+val-5-d154a6f6d1,This model takes as input an observation and returns values of all actions.,.,1,14
+val-6-f296fc439e,This model takes as input an observation and returns values of all actions.,.,1,14
+val-7-c52f26a9ec,"Create a wrapped, monitored SubprocVecEnv for Atari and MuJoCo.",.,1,11
+val-8-0bfaf243a3,"Create a wrapped, monitored gym.Env for MuJoCo.",.,1,11
+val-9-2627d967b1,"Create a wrapped, monitored gym.Env for MuJoCo.",.,1,11
+val-10-2d8cf21bb6,Create an argparse.ArgumentParser for run_mujoco.py.,.,1,11
+val-11-52b8a67154,Create an argparse.ArgumentParser for run_mujoco.py.,.,1,11
+val-12-ebdab694bc,Parse arguments not consumed by arg parser into a dicitonary,.,1,10
+val-13-c04a2666c2,"from mpi4py import MPI will call MPI_Init by default. If the child process has MPI environment variables, MPI will think that the child process is an MPI process just like the parent and do bad things such as hang. This context manager is a hacky way to clear those environment variables temporarily such as when we are starting multiprocessing Processes.",.,1,67
+val-14-214752ab79,Demmel p 312,.,1,3
+val-15-3dde04f78b,Create placeholder to feed observations into of the size appropriate to the observation space,.,1,14
+val-16-af2f243e77,"Create placeholder to feed observations into of the size appropriate to the observation space, and add input encoder of the appropriate type.",.,1,24
+val-17-0cd2c90724,Encode input in the way that is appropriate to the observation space,.,1,12
+val-18-5f130badaa,Performs `rollout_batch_size` rollouts in parallel for time horizon `T` with the current policy acting on it accordingly.,.,1,24
+val-19-c2fdf67647,Pickles the current policy for later inspection.,.,1,8
+val-20-04851e2b98,Generates a dictionary that contains all collected statistics.,.,1,9
+val-21-0bcf3f876c,"Smooth signal y, where radius is determines the size of the window",.,1,13
+val-22-31bdeae9f4,"It's common to forget to initialize your variables to the same values, or (less commonly) if you update them in some other way than adam, to get them out of sync. This function checks that variables on all MPI workers are the same, and raises an AssertionError otherwise",.,1,54
+val-23-39ded4b784,Deep-copy an observation dict.,.,1,7
+val-24-706cbf761a,Get dict-structured information about a gym.Space.,.,1,11
+val-25-9941cfa415,Calculates q_retrace targets,.,1,4
+val-26-3a8d0329fc,compute stats and update/apply the new stats to the running average,.,1,13
+val-27-2435ca6e85,"Tile N images into one big PxQ image (P,Q) are chosen to be as close as possible, and if N is square, then P=Q.",.,1,33
+val-28-ccbdd89860,Returns arr[start] + ... + arr[end],.,1,14
+val-29-3b0e389015,Find the highest index `i` in the array such that sum(arr[0] + arr[1] + ... + arr[i - i]) <= prefixsum,.,1,38
+val-30-37b8cc2f02,"Returns min(arr[start], ..., arr[end])",.,1,17
+val-31-e820b1d4b2,See Schedule.value,.,1,4
+val-32-8e550c40e7,Control a single environment instance using IPC and shared memory.,.,1,11
+val-33-84b1a28e71,swap and then flatten axes 0 and 1,.,1,8
+val-34-f3877ff090,Compute next action(s) given the observation(s),.,1,12
+val-35-59e00a524e,Compute value estimate(s) given the observation(s),.,1,12
+val-36-093a08b913,Print the number of seconds in human readable format.,.,1,10
+val-37-e38be35319,Add a boolean flag to argparse parser.,.,1,8
+val-38-3fb2d7e444,"Given an a gym environment possibly wrapped multiple times, returns a wrapper of class named classname or raises ValueError if no such wrapper was applied",.,1,26
+val-39-831bcd0dfd,Unpickle a possible compressed pickle.,.,1,6
+val-40-9599334e24,Update the estimate.,.,1,4
+val-41-e82dc81c1a,Stores provided method args as instance attributes.,.,1,8
+val-42-72cae07e24,"Import a function identified by a string like ""pkg.module:fn_name"".",.,1,17
+val-43-b7c1037501,Flattens a variables and their gradients.,.,1,7
+val-44-87c8c6fc1f,Creates a simple neural network,.,1,5
+val-45-daa2662bfc,"Re-launches the current script with workers Returns ""parent"" for original parent, ""child"" for MPI children",.,1,22
+val-46-478dc5c984,Converts an episode to have the batch dimension in the major (first) dimension.,.,1,16
+val-47-5e4573da13,Reshapes a tensor (source) to have the correct shape and dtype of the target before broadcasting it with MPI.,.,1,22
+val-48-e2d82f7ce7,"Compute target value using TD(lambda) estimator, and advantage with GAE(lambda)",.,1,17
+val-49-3ae11218ef,Switches between two operations depending on a scalar value (int or bool). Note that both `then_expression` and `else_expression` should be symbolic tensors of the *same shape*.,.,1,38
+val-50-688d80abe3,Reference,.,1,1
+val-51-f164fb6014,Get default session or create one with a given config,.,1,10
+val-52-3ad7c24a96,Returns a session that will use <num_cpu> CPU's only,.,1,12
+val-53-4bdbbda69f,Initialize all the uninitialized variables in the global scope.,.,1,10
+val-54-5cba233d44,"adjust shape of the data to the shape of the placeholder if possible. If shape is incompatible, AssertionError is thrown",.,1,22
+val-55-cab1647770,"check if two shapes are compatible (i.e. differ only by dimensions of size 1, or by the batch dimension)",.,1,25
+val-56-52e50bb499,"Usage: @profile(""my_func"") def my_func(): code",.,1,17
+val-57-29f0fb049d,Configure environment for DeepMind-style Atari.,.,1,8
+val-58-214fc86cb3,"Reset only when lives are exhausted. This way all states are still reachable even though lives are episodic, and the learner need not know about any of this behind-the-scenes.",.,1,36
+val-59-6bbf025054,Send the root node's parameters to every worker.,.,1,9
+val-60-48dc0234f9,Count the GPUs on this machine.,.,1,7
+val-61-4598038b89,Set CUDA_VISIBLE_DEVICES to MPI rank if not already set,.,1,11
+val-62-2159bbc2c6,"Returns the rank of each process on its machine The processes on a given machine will be assigned ranks 0, 1, 2, ..., N-1, where N is the number of processes on this machine.",.,1,44
+val-63-97aa41b4c5,Copies the file from rank 0 to all other ranks Puts it in the same place on all machines,.,1,19
+val-64-bd36364965,Perform a reduction operation over dicts,.,1,6
+val-65-10817dd869,"Perform a weighted average over dicts that are each on a different node Input: local_name2valcount: dict mapping key -> (value, count) Returns: key -> mean",.,1,36
+val-66-36e5455881,computes discounted sums along 0th dimension of x.,.,1,10
+val-67-ba340fd251,Computes fraction of variance that ypred explains about y. Returns 1 - Var[y-ypred] / Var[y],.,1,24
+val-68-3616a65648,"X: 2d array of floats, time x features New: 2d array of bools, indicating when a new episode has started",.,1,26
+val-69-f521d01098,Sample a batch of experiences.,.,1,6
+val-70-3f38a007f2,See ReplayBuffer.store_effect,.,1,5
+val-71-6bdee97c9a,Sample a batch of experiences.,.,1,6
+val-72-4baa2b0995,Update priorities of sampled transitions.,.,1,6
+val-73-376b5a77ee,"Configure environment for retro games, using config similar to DeepMind-style Atari in wrap_deepmind",.,1,17
+val-74-0dea2c57b6,Get variables inside a scope The scope can be specified as a string Parameters ---------- scope: str or VariableScope scope in which the variables reside. trainable_only: bool whether or not to return only the variables that were marked as trainable. Returns ------- vars: [tf.Variable] list of variables in `scope`.,.,1,77
+val-75-4bb1f43115,"options = tf.RunOptions(trace_level=tf.RunOptions.FULL_TRACE) #pylint: disable=E1101 run_metadata = tf.RunMetadata() profile_opts = dict(options=options, run_metadata=run_metadata)",.,1,46
+val-76-adb4a83c98,Creates a sample function that can be used for HER experience replay.,.,1,13
+val-77-67c882bede,This model takes as input an observation and returns values of all actions.,.,1,14
+val-78-3378b4fd1d,Returns a dict {key: array(batch_size x shapes[key])},.,1,17
+val-79-93dbbe53a3,episode_batch: array(batch_size x (T or T+1) x dim_key),.,1,19
+val-80-f599282c4d,"episode_batch: array of batch_size x (T or T+1) x dim_key 'o' is of size T+1, others are of size T",.,1,33
+val-81-5c66667870,"convert a list of '='-spaced command-line arguments to a dictionary, evaluating python objects when possible",.,1,22
+val-82-9c0d5a3cef,"Only creates a new environment from the provided function if one has not yet already been created. This is useful here because we need to infer certain properties of the env, e.g. its observation and action spaces, without any intend of actually using it.",.,1,51
+val-83-6219ecffe0,Estimate the geometric median of points in 2D.,.,1,10
+val-84-02399bc844,Project the keypoint onto a new position on a new image.,.,1,12
+val-85-e2e5041731,Move the keypoint around on an image.,.,1,8
+val-86-1589aa521c,Create a shallow copy of the Keypoint object.,.,1,9
+val-87-0cbd75326e,Create a deep copy of the Keypoint object.,.,1,9
+val-88-5b867d0a0e,Project keypoints from one image to a new one.,.,1,10
+val-89-cc5694bd97,Move the keypoints around on an image.,.,1,8
+val-90-783be9211e,"Convert keypoint coordinates to ``(N,2)`` array.",.,1,15
+val-91-c062a01c4e,"Convert an array (N,2) with a given image shape to a KeypointsOnImage object.",.,1,18
+val-92-5deb9a2098,"Draws a new black image of shape ``(H,W,N)`` in which all keypoint coordinates are set to 255. (H=shape height, W=shape width, N=number of keypoints)",.,1,45
+val-93-a02691b6c2,Create a shallow copy of the KeypointsOnImage object.,.,1,9
+val-94-3c3503905e,Create a deep copy of the KeypointsOnImage object.,.,1,9
+val-95-c872dbbd1c,Estimate whether the bounding box contains a point.,.,1,9
+val-96-5e2295223d,Project the bounding box onto a differently shaped image.,.,1,10
+val-97-7ccbbe01ae,Extend the size of the bounding box along its sides.,.,1,11
+val-98-4cfba1f5fe,Compute the intersection bounding box of this bounding box and another one.,.,1,13
+val-99-620f0499e3,Compute the union bounding box of this bounding box and another one.,.,1,13
+val-100-5f33693620,Compute the IoU of this bounding box with another one.,.,1,11
+val-101-8fd1d70996,Estimate whether the bounding box is fully inside the image area.,.,1,12
+val-102-2220cc1212,Estimate whether the bounding box is at least partially inside the image area.,.,1,14
+val-103-22878437ea,Estimate whether the bounding box is partially or fully outside of the image area.,.,1,15
+val-104-3e5c330b33,Clip off all parts of the bounding box that are outside of the image.,.,1,15
+val-105-02aa6b6a3d,"Shift the bounding box from one or more image sides, i.e. move it on the x/y-axis.",.,1,25
+val-106-52cd18b089,"Convert the corners of the bounding box to keypoints (clockwise, starting at top left).",.,1,18
+val-107-f6891b02ff,Create a shallow copy of the BoundingBox object.,.,1,9
+val-108-e42fa3ef86,Create a deep copy of the BoundingBox object.,.,1,9
+val-109-473c2f2483,Project bounding boxes from one image to a new one.,.,1,11
+val-110-ebfa7c2765,"Convert an (N,4) ndarray to a BoundingBoxesOnImage object.",.,1,13
+val-111-45a1d930b8,"Convert the BoundingBoxesOnImage object to an (N,4) ndarray.",.,1,13
+val-112-6f4fea68e2,Remove all bounding boxes that are fully or partially outside of the image.,.,1,14
+val-113-1c2326c2ae,Clip off all parts from all bounding boxes that are outside of the image.,.,1,15
+val-114-6ebaadd5d2,"Shift all bounding boxes from one or more image sides, i.e. move them on the x/y-axis.",.,1,25
+val-115-77d2bf7513,Create a deep copy of the BoundingBoxesOnImage object.,.,1,9
+val-116-7fd16bd734,Normalize a shape tuple or array to a shape tuple.,.,1,11
+val-117-46c44030ef,Project coordinates from one image shape to another.,.,1,9
+val-118-63d1c8b473,Creates an augmenter to apply impulse noise to an image.,.,1,11
+val-119-8fa95d3f4a,Checks whether a variable is a float.,.,1,8
+val-120-2ce5db86f3,Checks whether a variable is a numpy integer array.,.,1,10
+val-121-1856ea8231,Checks whether a variable is a numpy float array.,.,1,10
+val-122-c40418e43a,"Checks whether a variable is a callable, e.g. a function.",.,1,15
+val-123-4751b03bf1,Flattens arbitrarily nested lists/tuples.,.,1,7
+val-124-5582150858,Returns a new random state.,.,1,6
+val-125-6d756de15d,Creates a copy of a random state.,.,1,8
+val-126-5d9a7065ee,Create N new random states based on an existing random state or seed.,.,1,14
+val-127-e3f011cd3a,Returns a heatmap (here: depth map) for the standard example quokka image.,.,1,16
+val-128-2a469a577a,Returns a segmentation map for the standard example quokka image.,.,1,11
+val-129-d1f7058b4e,Returns example keypoints on the standard example quokke image.,.,1,10
+val-130-b60392d482,Returns example bounding boxes on the standard example quokke image.,.,1,11
+val-131-fd1638f21d,Returns example polygons on the standard example quokke image.,.,1,10
+val-132-d5ef7ebf60,Returns the angle in radians between vectors `v1` and `v2`.,.,1,17
+val-133-20237d4af8,Resizes a single image.,.,1,5
+val-134-e7fb73e9f6,Compute the amount of pixels by which an array has to be padded to fulfill an aspect ratio.,.,1,19
+val-135-2cb418dd20,Resize an array using average pooling.,.,1,7
+val-136-fb972b56aa,Resize an array using max-pooling.,.,1,8
+val-137-cf3f0dfa32,Converts the input images to a grid image and shows it in a new window.,.,1,16
+val-138-c19fffa90b,Shows an image in a window.,.,1,7
+val-139-7eeb8ef2b6,Generate a non-silent deprecation warning with stacktrace.,.,1,10
+val-140-fb8362f64b,Returns whether an augmenter may be executed.,.,1,8
+val-141-36967e7f0b,"Returns whether an augmenter may call its children to augment an image. This is independent of the augmenter itself possible changing the image, without calling its children. (Most (all?) augmenters with children currently dont perform any changes themselves.)",.,1,47
+val-142-bf4ac9e695,A function to be called before the augmentation of images starts (per augmenter).,.,1,16
+val-143-238b591004,A function to be called after the augmentation of images was performed.,.,1,13
+val-144-7d4dbf1586,Return the multiprocessing.Pool instance or create it if not done yet.,.,1,14
+val-145-4702160adf,Augment batches.,.,1,3
+val-146-cccc4aa748,Augment batches asynchonously.,.,1,4
+val-147-cd3d73fb7c,Augment batches from a generator.,.,1,6
+val-148-d8f7355fa9,Augment batches from a generator in a way that does not guarantee to preserve order.,.,1,16
+val-149-7136fe9a82,Terminate the pool immediately.,.,1,5
+val-150-757a238292,Stop all workers.,.,1,4
+val-151-7d3fa72046,Returns a batch from the queue of augmented batches.,.,1,10
+val-152-750c2e471d,Augment endlessly images in the source queue.,.,1,8
+val-153-9110fc3bc4,Terminates all background processes immediately.,.,1,6
+val-154-dff91910da,Convert this unnormalized batch to an instance of Batch.,.,1,10
+val-155-9ab2b8995b,Fill this batch with (normalized) augmentation results.,.,1,10
+val-156-4334f63a7f,Converts another parameter's results to positive values.,.,1,8
+val-157-12327209d6,Converts another parameter's results to negative values.,.,1,8
+val-158-03153e4ccb,"Creates a Sigmoid that is adjusted to be used with noise parameters, i.e. with parameters which's output values are in the range [0.0, 1.0].",.,1,36
+val-159-5e3f1390a8,Estimate the area of the polygon.,.,1,7
+val-160-cd3bba5cd5,Project the polygon onto an image with different shape.,.,1,10
+val-161-3202492a23,Find the index of the point within the exterior that is closest to the given coordinates.,.,1,17
+val-162-fc5d968500,Estimate whether the polygon is fully inside the image area.,.,1,11
+val-163-99af45206a,Estimate whether the polygon is at least partially inside the image area.,.,1,13
+val-164-c23bb1b1d4,Estimate whether the polygon is partially or fully outside of the image area.,.,1,14
+val-165-ff0dbc7981,"Shift the polygon from one or more image sides, i.e. move it on the x/y-axis.",.,1,24
+val-166-c5c035be75,Extract the image pixels within the polygon.,.,1,8
+val-167-7d383204a4,Set the first point of the exterior to the given point based on its coordinates.,.,1,16
+val-168-8053b94eba,Set the first point of the exterior to the given point based on its index.,.,1,16
+val-169-ccd42137b4,Convert this polygon to a Shapely polygon.,.,1,8
+val-170-1daf66fb11,Convert this polygon to a Shapely LineString object.,.,1,9
+val-171-7dec8a1746,Convert this polygon to a bounding box tightly containing the whole polygon.,.,1,13
+val-172-236d9011c2,Convert this polygon's `exterior` to ``Keypoint`` instances.,.,1,14
+val-173-e1c2b72dbc,Convert this polygon's `exterior` to a ``LineString`` instance.,.,1,15
+val-174-72c8f3df08,Create a polygon from a Shapely polygon.,.,1,8
+val-175-aba025e771,Estimate if this polygon's and another's geometry/labels are similar.,.,1,12
+val-176-c38a916352,Create a shallow copy of the Polygon object.,.,1,9
+val-177-24b907e31c,Create a deep copy of the Polygon object.,.,1,9
+val-178-253e21a918,Project polygons from one image to a new one.,.,1,10
+val-179-bb7019d485,Remove all polygons that are fully or partially outside of the image.,.,1,13
+val-180-4c9750d750,Clip off all parts from all polygons that are outside of the image.,.,1,14
+val-181-6787187f28,"Shift all polygons from one or more image sides, i.e. move them on the x/y-axis.",.,1,24
+val-182-1a033bdf07,Create a deep copy of the PolygonsOnImage object.,.,1,9
+val-183-210883c405,"Create a MultiPolygon from a Shapely MultiPolygon, a Shapely Polygon or a Shapely GeometryCollection.",.,1,16
+val-184-9df65873cb,Brute force O(n2) version of ``isect_segments`` for test validation.,.,1,19
+val-185-c181a90390,Brute force O(n2) version of ``isect_polygon`` for test validation.,.,1,19
+val-186-c81c721daf,Return a list of unordered intersection points.,.,1,8
+val-187-9cdb771d9d,"Return a list of unordered intersection '(point, segment)' pairs, where segments may contain 2 or more values.",.,1,24
+val-188-50c00951b3,"Get, and remove, the first (lowest) item from this queue.",.,1,15
+val-189-800fa7e7a6,T.clear() -> None. Remove all items from T.,.,1,15
+val-190-d66a96b71f,"T.pop_item() -> (k, v), remove and return some (key, value) pair as a 2-tuple; but raise KeyError if T is empty.",.,1,38
+val-191-fd33a88050,"Get item with min key of tree, raises ValueError if tree is empty.",.,1,15
+val-192-6837af53ae,"Get item with max key of tree, raises ValueError if tree is empty.",.,1,15
+val-193-552093e6aa,"Get successor (k,v) pair of key, raises KeyError if key is max key or key does not exist. optimized for pypy.",.,1,28
+val-194-e909822b5d,"Get predecessor (k,v) pair of key, raises KeyError if key is min key or key does not exist. optimized for pypy.",.,1,28
+val-195-7acce97fbc,"T.set_default(k[,d]) -> T.get(k,d), also set T[k]=d if k not in T",.,1,35
+val-196-0fe39ca731,"T.pop(k[,d]) -> v, remove specified key and return the corresponding value. If key is not found, d is returned if given, otherwise KeyError is raised",.,1,39
+val-197-330f8443e7,"Get predecessor to key, raises KeyError if key is min key or key does not exist.",.,1,18
+val-198-a4d0af025b,"Get successor to key, raises KeyError if key is max key or key does not exist.",.,1,18
+val-199-a10aa81c30,"T.key_slice(start_key, end_key) -> key iterator: start_key <= key < end_key.",.,1,25
+val-200-7135030305,"Iterates over the (key, value) items of the associated tree, in ascending order if reverse is True, iterate in descending order, reverse defaults to False",.,1,31
+val-201-d76bd23c59,"T.insert(key, value) <==> T[key] = value, insert key, value into tree.",.,1,26
+val-202-ccde6b6d8b,"T.remove(key) <==> del T[key], remove item <key> from tree.",.,1,24
+val-203-1439f52770,"Generate 2D OpenSimplex noise from X,Y coordinates.",.,1,11
+val-204-16e7752d69,Convert images to another colorspace.,.,1,6
+val-205-2890320579,Get the height of a bounding box encapsulating the line.,.,1,11
+val-206-32a71b26b8,Get the width of a bounding box encapsulating the line.,.,1,11
+val-207-cc640a8cb5,Get for each point whether it is inside of the given image plane.,.,1,14
+val-208-17e7f53611,Get the euclidean distance between each two consecutive points.,.,1,10
+val-209-2ac2be01d3,Compute the minimal distance between each point on self and other.,.,1,12
+val-210-f3f2010199,Compute the minimal distance between the line string and `other`.,.,1,13
+val-211-af9066220e,Estimate whether the bounding box contains a point.,.,1,9
+val-212-91783b5d61,Project the line string onto a differently shaped image.,.,1,10
+val-213-416c37f157,Estimate whether the line string is fully inside the image area.,.,1,12
+val-214-aba9d60612,Estimate whether the line string is at least partially inside the image.,.,1,13
+val-215-c706c20f9b,Estimate whether the line is partially/fully outside of the image area.,.,1,14
+val-216-d1f1ea0cc4,Clip off all parts of the line_string that are outside of the image.,.,1,15
+val-217-6d81b9b440,Find all intersection points between the line string and `other`.,.,1,13
+val-218-ca27f47f58,Shift/move the line string from one or more image sides.,.,1,13
+val-219-4a50035543,Draw this line segment as a binary image mask.,.,1,10
+val-220-26de3efb59,Draw the points of the line string as a heatmap array.,.,1,12
+val-221-a08f966e6e,Concatenate this line string with another one.,.,1,8
+val-222-90f9280ab2,Adds ``N`` interpolated points with uniform spacing to each edge.,.,1,15
+val-223-aac8c788b2,Convert the line string points to keypoints.,.,1,8
+val-224-c4a5017b1e,Generate a bounding box encapsulating the line string.,.,1,9
+val-225-cd4a5df2ad,Generate a polygon from the line string points.,.,1,9
+val-226-c5b99bc9ec,Generate a segmentation map object from the line string.,.,1,10
+val-227-2735c18bc2,Compare this and another LineString.,.,1,6
+val-228-ae3437b4d6,Create a shallow copy of the LineString object.,.,1,9
+val-229-6798206655,Create a deep copy of the BoundingBox object.,.,1,9
+val-230-febdfe9832,Project bounding boxes from one image to a new one.,.,1,11
+val-231-33aa99cbb6,"Convert an `(N,M,2)` ndarray to a LineStringsOnImage object.",.,1,17
+val-232-bd5e4c79cd,"Convert this object to an iterable of ``(M,2)`` arrays of points.",.,1,20
+val-233-3b32d7bb3f,Remove all line strings that are fully/partially outside of the image.,.,1,14
+val-234-01721d3ec3,Clip off all parts of the line strings that are outside of the image.,.,1,15
+val-235-3b288746c7,Shift/move the line strings from one or more image sides.,.,1,13
+val-236-9b56475f69,Create a shallow copy of the LineStringsOnImage object.,.,1,9
+val-237-df38380b22,Create a deep copy of the LineStringsOnImage object.,.,1,9
+val-238-10ad381a2e,Augmenter that always executes exactly one of its children.,.,1,10
+val-239-258a26145c,Resize the segmentation map array to the provided size given the provided interpolation.,.,1,14
+val-240-acd409c5b9,Convert heatmaps to segmentation map.,.,1,6
+val-241-e86b140740,Create a deep copy of the segmentation map object.,.,1,10
+val-242-45b2973dab,Offer a new event ``s`` at point ``p`` in this queue.,.,1,20
+val-243-56baecff6d,Get the heatmap's array within the value range originally provided in ``__init__()``.,.,1,19
+val-244-547e6b46b5,Render the heatmaps as RGB images.,.,1,7
+val-245-ed8ec24d3c,Draw the heatmaps as overlays over an image.,.,1,9
+val-246-42f2ed448c,"Inverts each value in the heatmap, shifting low towards high values and vice versa.",.,1,16
+val-247-d708812f0f,Resize the heatmap(s) array using average pooling of a given block/kernel size.,.,1,18
+val-248-1a4775003a,Resize the heatmap(s) array using max-pooling of a given block/kernel size.,.,1,19
+val-249-c2854e23e5,Resize the heatmap(s) array to the provided size given the provided interpolation.,.,1,16
+val-250-0c57e9e698,Convert this heatmaps object to a 0-to-255 array.,.,1,13
+val-251-0d5248e56f,Change the value range of a heatmap from one min-max to another min-max.,.,1,18
+val-252-3dc1e06f95,Create a deep copy of the Heatmaps object.,.,1,9
+val-253-102d648015,"If the header `key` does not exist, then set it to `value`. Returns the header value.",.,1,23
+val-254-3f6ed095a3,"Append a header, preserving any duplicate entries.",.,1,9
+val-255-12f2eaead1,"Takes a function or coroutine `func(request) -> response`, and returns an ASGI application.",.,1,21
+val-256-9a555a9c99,"Takes a coroutine `func(session)`, and returns an ASGI application.",.,1,16
+val-257-c8a66d1f36,"Given a path string, like: ""/{username:str}"", return a three-tuple of (regex, format, {param_name:convertor}).",.,1,35
+val-258-45262dba7c,"Given the routes, yields the following information",.,1,8
+val-259-280aa38dca,"Given a function, parse the docstring as YAML and return a dictionary of info.",.,1,16
+val-260-29a6c72f65,"Given `directory` and `packages` arugments, return a list of all the directories that should be used for serving static files from.",.,1,27
+val-261-002d9594f8,"Given the ASGI scope, return the `path` string to serve up, with OS specific path seperators, and any '..', '.' components removed.",.,1,34
+val-262-b24d8e0b7c,"Returns an HTTP response, given the incoming path, method and request headers.",.,1,15
+val-263-5d2e9888f7,"Perform a one-off configuration check that StaticFiles is actually pointed at a directory, so that we can raise loud errors rather than just returning 404 responses.",.,1,30
+val-264-4bfa98e3db,"Given the request and response headers, return `True` if an HTTP ""Not Modified"" response could be returned instead.",.,1,24
+val-265-a3253780cc,Builds a scope and request body into a WSGI environ object.,.,1,12
+val-266-8f6331f94c,"Receive ASGI websocket messages, ensuring valid state transitions.",.,1,10
+val-267-49a71989ba,"Send ASGI websocket messages, ensuring valid state transitions.",.,1,10
+val-268-0d33bc4938,"Finds the top long, short, and absolute positions.",.,1,11
+val-269-7def8ceeac,Finds the max and median long and short position concentrations in each time period specified by the index of positions.,.,1,21
+val-270-d30e79b4cd,Extract position values from backtest object as returned by get_backtest() on the Quantopian research platform.,.,1,19
+val-271-58a21f2464,Sum position exposures by sector.,.,1,6
+val-272-68bae8db42,Determines the long and short allocations in a portfolio.,.,1,10
+val-273-203f52df05,Returns style factor exposure of an algorithm's positions,.,1,8
+val-274-a05910b685,Plots DataFrame output of compute_style_factor_exposures as a line graph,.,1,12
+val-275-af31ba6460,"Returns arrays of long, short and gross sector exposures of an algorithm's positions",.,1,14
+val-276-547d77bc3f,Plots outputs of compute_sector_exposures as area charts,.,1,9
+val-277-ef8c9672eb,Plots output of compute_sector_exposures as area charts,.,1,9
+val-278-e1c12b8ec3,Plots output of compute_sector_exposures as line graphs,.,1,9
+val-279-c5f59f497c,"Returns arrays of long, short and gross market cap exposures of an algorithm's positions",.,1,15
+val-280-d007d805e2,Plots outputs of compute_cap_exposures as area charts,.,1,9
+val-281-96656b94be,Plots outputs of compute_cap_exposures as area charts,.,1,9
+val-282-a2e75d9659,Plots outputs of compute_cap_exposures as line graphs,.,1,9
+val-283-f25dc90467,"Returns arrays of pth percentile of long, short and gross volume exposures of an algorithm's held shares",.,1,18
+val-284-a437e5a79f,Plots outputs of compute_volume_exposures as line graphs,.,1,9
+val-285-389ffcf5ea,Plots outputs of compute_volume_exposures as line graphs,.,1,9
+val-286-0457340071,Generate a number of plots for analyzing a strategy's transactions.,.,1,11
+val-287-1acda04c59,Sums the absolute value of shares traded in each name on each day. Adds columns containing the closing price and total daily volume for each day-ticker combination.,.,1,31
+val-288-6a2efa4266,"For each traded name, find the daily transaction total that consumed the greatest proportion of available daily bar volume.",.,1,21
+val-289-dbbcc62b96,Applies quadratic volumeshare slippage model to daily returns based on the proportion of the observed historical daily bar dollar volume consumed by the strategy's trades. Scales the size of trades based on the ratio of the starting capital we wish to test to the starting capital of the passed backtest data.,.,1,53
+val-290-5f546a9719,Maps a single transaction row to a dictionary.,.,1,9
+val-291-50d84c78b8,Formats a transaction DataFrame.,.,1,5
+val-292-741c946b62,Extract daily transaction data from set of transaction objects.,.,1,10
+val-293-763e23e350,Apply a slippage penalty for every dollar traded.,.,1,9
+val-294-e013b59ba6,Merge transactions of the same direction separated by less than max_delta time duration.,.,1,15
+val-295-43b787db3e,Appends transactions that close out all positions at the end of the timespan covered by positions data. Utilizes pricing information in the positions DataFrame to determine closing price.,.,1,30
+val-296-d0b78e342a,Translates round trip symbols to sectors.,.,1,7
+val-297-3bc6713f9e,Generate various round-trip statistics.,.,1,7
+val-298-f092c68349,Print various round-trip statistics. Tries to pretty-print tables with HTML output if run inside IPython NB.,.,1,22
+val-299-1b431525b7,"Takes perf attribution data over a period of time and computes annualized multifactor alpha, multifactor sharpe, risk exposures.",.,1,21
+val-300-b9feeeecb0,"Calls `perf_attrib` using inputs, and displays outputs using `utils.print_table`.",.,1,19
+val-301-5612551237,"Plot total, specific, and common returns.",.,1,9
+val-302-a27a076328,Plot histogram of daily multi-factor alpha returns (specific returns).,.,1,14
+val-303-4d3933785d,Plot each factor's contribution to performance.,.,1,7
+val-304-dd9052b4f8,"Parameters ---------- exposures : pd.DataFrame df indexed by datetime, with factors as columns - Example: momentum reversal dt 2017-01-01 -0.238655 0.077123 2017-01-02 0.821872 1.520515",.,1,54
+val-305-85d81ba5cc,"Make sure that all inputs have matching dates and tickers, and raise warnings if necessary.",.,1,17
+val-306-19ff708d46,"Convert positions to percentages if necessary, and change them to long format.",.,1,14
+val-307-0f2c992884,"Compute cumulative returns, less costs.",.,1,7
+val-308-54a0468485,"If zipline asset objects are used, we want to print them out prettily within the tear sheet. This function should only be applied directly before displaying.",.,1,29
+val-309-4774812d05,Decorator so that functions can be written to work on Series but may still be called with DataFrames.,.,1,19
+val-310-e53f088e1b,"Extract returns, positions, transactions and leverage from the backtest data structure returned by zipline.TradingAlgorithm.run().",.,1,23
+val-311-28b8085761,Pretty print a pandas DataFrame.,.,1,6
+val-312-d48adc9ad7,"Attempt to detect an intraday strategy. Get the number of positions held at the end of the day, and divide that by the number of unique stocks transacted every day. If the average quotient is below a threshold, then an intraday strategy is detected.",.,1,49
+val-313-ad4ba64951,Logic for checking if a strategy is intraday and processing it.,.,1,12
+val-314-fdeff65315,Drop entries from rets so that the start and end dates of rets match those of benchmark_rets.,.,1,19
+val-315-4f692e6fe4,For use in tests; applied UTC timestamp to DataFrame.,.,1,11
+val-316-cab544d886,Calls the currently registered 'returns_func',.,1,8
+val-317-91beec912e,Format legend for perf attribution plots: - put legend to the right of plot instead of overlapping with it - make legend order match up with graph lines - set colors according to colormap,.,1,35
+val-318-8c41b45532,Sample a colormap from matplotlib,.,1,5
+val-319-0e71854328,Decorator to set plotting context and axes style during function call.,.,1,12
+val-320-9e6796580d,Create pyfolio default plotting style context.,.,1,7
+val-321-8483c74a15,Create pyfolio default axes style context.,.,1,7
+val-322-b599fff0ec,Plots a heatmap of returns by month.,.,1,8
+val-323-3249e9decb,Plots a bar graph of returns by year.,.,1,9
+val-324-11158fb0d9,Plots a distribution of monthly returns.,.,1,7
+val-325-e19d2f8788,"Plots total amount of stocks with an active position, either short or long. Displays daily total, daily average per month, and all-time daily average.",.,1,31
+val-326-0378867f48,"Plots total amount of stocks with an active position, breaking out short and long into transparent filled regions.",.,1,20
+val-327-5a44edde98,Plots cumulative returns highlighting top drawdown periods.,.,1,8
+val-328-87a97f3d36,"Plots how far underwaterr returns are over time, or plots current drawdown vs. date.",.,1,17
+val-329-f6ffb93a6f,Create box plot of some performance metrics of the strategy. The width of the box whiskers is determined by a bootstrap.,.,1,23
+val-330-ee68316e6b,Plots raw returns over time.,.,1,6
+val-331-a3d802dc0d,Plots the rolling 6-month and 12-month beta versus date.,.,1,14
+val-332-f53d0ceeb9,Plots the rolling volatility versus date.,.,1,7
+val-333-7e3e6f0984,Plots the rolling Sharpe ratio versus date.,.,1,8
+val-334-610a42b3f6,Plots gross leverage versus date.,.,1,6
+val-335-6f7f749cf9,Plots a cake chart of the long and short exposure.,.,1,11
+val-336-7162ce82d8,Prints and/or plots the exposures of the top 10 held positions of all time.,.,1,17
+val-337-9a21fe3ac8,Plots the max and median of long and short position concentrations over the time.,.,1,15
+val-338-a23c05e0f4,Plots the sector exposures of the portfolio over time.,.,1,10
+val-339-d332183ac3,"Creates a box plot of daily, weekly, and monthly return distributions.",.,1,14
+val-340-26cccdd989,Plots turnover vs. date.,.,1,6
+val-341-b842de24f7,Plots equity curves at different per-dollar slippage assumptions.,.,1,11
+val-342-70f678359f,Plots curve relating per-dollar slippage to average annual returns.,.,1,12
+val-343-a454ddec4f,Plots a histogram of daily turnover rates.,.,1,8
+val-344-ff4d630abc,Plots trading volume per day vs. date.,.,1,9
+val-345-eca40687bf,"Plots a histogram of transaction times, binning the times into buckets of a given duration.",.,1,17
+val-346-38b5bcc1ca,Prints information about the worst drawdown periods.,.,1,8
+val-347-9505b783a1,Plots monthly returns as a timeseries.,.,1,7
+val-348-77b78192f0,Plots timespans and directions of a sample of round trip trades.,.,1,12
+val-349-61cf557e52,Prints the share of total PnL contributed by each traded name.,.,1,12
+val-350-281b7b7e26,Plots a probability distribution for the event of making a profitable trade.,.,1,13
+val-351-ebdf84df70,Variance-covariance calculation of daily Value-at-Risk in a portfolio.,.,1,15
+val-352-d660d1b92b,Determines the Sortino ratio of a strategy.,.,1,8
+val-353-245091af2e,Determines the downside deviation below a threshold,.,1,7
+val-354-285ef6b705,Determines the Sharpe ratio of a strategy.,.,1,8
+val-355-2efb24871c,Determines the rolling beta of a strategy.,.,1,8
+val-356-615cf473a7,Computes rolling factor betas using a multivariate linear regression (separate linear regressions is problematic because the factors may be confounded).,.,1,23
+val-357-6e54557443,Calculates the gross leverage of a strategy.,.,1,8
+val-358-95c86adb45,Get value at risk (VaR).,.,1,8
+val-359-4465bf3cc9,"Calculates various performance metrics of a strategy, for use in plotting.show_perf_stats.",.,1,17
+val-360-3cc110dc14,Calculate various summary statistics of data.,.,1,7
+val-361-2667632de4,"Determines peak, valley, and recovery dates given an 'underwater' DataFrame.",.,1,15
+val-362-f7eac3f489,Determines the maximum drawdown of a strategy.,.,1,8
+val-363-5bad998a58,"Finds top drawdowns, sorted by drawdown amount.",.,1,9
+val-364-414abd91e3,Places top drawdowns in a table.,.,1,7
+val-365-9a2f1ff51b,Determines the rolling volatility of a strategy.,.,1,8
+val-366-c8857ef629,Determines the rolling Sharpe ratio of a strategy.,.,1,9
+val-367-dbad72fa8b,Gnerate alternate paths using available values from in-sample returns.,.,1,12
+val-368-0cb417dea3,Gnerate the upper and lower bounds of an n standard deviation cone of forecasted cumulative returns.,.,1,17
+val-369-44d4813380,Extracts returns based on interesting events. See gen_date_range_interesting.,.,1,13
+val-370-b7bb4ed815,Run Bayesian model assuming returns are normally distributed.,.,1,9
+val-371-91e87b335c,Bayesian Estimation Supersedes the T-Test,.,1,7
+val-372-d9cc454ba3,Plot BEST significance analysis.,.,1,5
+val-373-0967b82d9e,Run stochastic volatility model.,.,1,5
+val-374-0e0f31e7d9,Generate plot for stochastic volatility model.,.,1,7
+val-375-7666c7010d,"Compute 5, 25, 75 and 95 percentiles of cumulative returns, used for the Bayesian cone.",.,1,19
+val-376-1b32b642c1,Compute Bayesian consistency score.,.,1,5
+val-377-f502988974,Generate cumulative returns plot with Bayesian cone.,.,1,8
+val-378-2b732d184a,Decorator for making an instance method private.,.,1,8
+val-379-81b1692c7e,Decorator for making an instance method private.,.,1,8
+val-380-afec436965,Wrapper for _log_counter_per_token.,.,1,7
+val-381-ab51cf9b1d,Log 'msg % args' at level 'level' once per 'n' times.,.,1,18
+val-382-7cf2c654b7,Log 'msg % args' at level 'level' only if condition is fulfilled.,.,1,17
+val-383-bb0878629e,"Returns (filename, linenumber) for the stack frame.",.,1,11
+val-384-a3cb4ce69e,Assemble a logline prefix using the google2 format.,.,1,10
+val-385-75fcb77659,"Spatial Transformer Layer for `2D Affine Transformation < , see :class:`SpatialTransformer2dAffineLayer` class.",.,1,22
+val-386-7c314dec07,Batch Spatial Transformer function for `2D Affine Transformation <,.,1,11
+val-387-6e084b397c,Returns the a :class:`TaskSpecDef` based on the environment variables for distributed training.,.,1,18
+val-388-85e6af5750,A helper function to compute validation related metrics,.,1,8
+val-389-130f52d915,A helper function that shows how to train and validate a model at the same time.,.,1,17
+val-390-ae6f051a19,A generic function to load mnist-like dataset.,.,1,10
+val-391-c98d63d907,Load Cropped SVHN.,.,1,4
+val-392-7ae730054c,Load Penn TreeBank (PTB) dataset.,.,1,8
+val-393-355a2f36c8,Load Matt Mahoney's dataset.,.,1,5
+val-394-951a5dda88,Load Nietzsche dataset.,.,1,4
+val-395-5559ecb076,Load WMT'15 English-to-French translation dataset.,.,1,12
+val-396-6faa32126e,"Load images from CycleGAN's database, see `this link <",.,1,11
+val-397-7c60e94422,Download file from Google Drive.,.,1,6
+val-398-8a9bd2674a,Load CelebA dataset,.,1,3
+val-399-67592ceaf5,"Input parameters and the file name, save parameters into .npz file. Use tl.utils.load_npz() to restore.",.,1,26
+val-400-fba2f880e0,Load the parameters of a Model saved by tl.files.save_npz().,.,1,17
+val-401-ab26c71568,Assign the given parameters to the TensorLayer network.,.,1,9
+val-402-3c41ed4642,Load model from npz and assign to a network.,.,1,10
+val-403-313b85ea35,"Input parameters and the file name, save parameters as a dictionary into .npz file.",.,1,17
+val-404-5baafd2551,Restore the parameters saved by ``tl.files.save_npz_dict()``.,.,1,19
+val-405-6f174aae8a,Save parameters into `ckpt` file.,.,1,8
+val-406-c37dde5fcb,Load parameters from `ckpt` file.,.,1,8
+val-407-5b792b326b,Load `.npy` file.,.,1,7
+val-408-2ac5e734ee,"r""""""Return a file list in a folder by given a path and regular expression.",.,1,19
+val-409-8a3f7177f2,Return a folder list in a folder by given a folder path.,.,1,13
+val-410-ad0497212e,"Check a folder by given name, if not exist, create the folder and return False, if directory exists, return True.",.,1,25
+val-411-729e5c7d59,Sort list of string with number in human order.,.,1,10
+val-412-238b7ea914,"r""""""Convert the first weight matrix of `.npz` file to `.pdf` by using `tl.visualize.W()`.",.,1,32
+val-413-45ee383691,"Create an affine transform matrix for image rotation. NOTE: In OpenCV, x is width and y is height.",.,1,22
+val-414-1ac891eb2e,"Create an affine transformation matrix for image horizontal flipping. NOTE: In OpenCV, x is width and y is height.",.,1,23
+val-415-92a6f4cd69,"Create an affine transformation for image vertical flipping. NOTE: In OpenCV, x is width and y is height.",.,1,22
+val-416-631fa27cba,"Create an affine transform matrix for image shifting. NOTE: In OpenCV, x is width and y is height.",.,1,22
+val-417-4052f4c240,"Create affine transform matrix for image shearing. NOTE: In OpenCV, x is width and y is height.",.,1,21
+val-418-89d3ff7d5b,"Create an affine transform matrix for zooming/scaling an image's height and width. OpenCV format, x is width.",.,1,22
+val-419-1f4025250c,"Get affine transform matrix for zooming/scaling that height and width are changed independently. OpenCV format, x is width.",.,1,23
+val-420-6ab2b5b54b,Convert the matrix from Cartesian coordinates (the origin in the middle of image) to Image coordinates (the origin on the top-left of image).,.,1,30
+val-421-85818843a1,"Return transformed images by given an affine matrix in OpenCV format (x is width). (Powered by OpenCV2, faster than ``tl.prepro.affine_transform``)",.,1,36
+val-422-eb7374360b,Randomly or centrally crop an image.,.,1,7
+val-423-fea6445737,Randomly or centrally crop multiple images.,.,1,7
+val-424-8c1335591a,"Flip the axis of an image, such as flip left and right, up and down, randomly or non-randomly,",.,1,24
+val-425-116dffed4e,"Flip the axises of multiple images together, such as flip left and right, up and down, randomly or non-randomly,",.,1,25
+val-426-577b908404,"Shift images with the same arguments, randomly or non-randomly. Usually be used for image segmentation which x=[X, Y], X and Y should be matched.",.,1,35
+val-427-e2cd51b731,Elastic transformation for image as described in `[Simard2003] <,.,1,13
+val-428-a4613fef77,Zooming/Scaling a single image that height and width are changed together.,.,1,14
+val-429-3081805c4e,"Zoom in and out of images with the same arguments, randomly or non-randomly. Usually be used for image segmentation which x=[X, Y], X and Y should be matched.",.,1,39
+val-430-3696b5f35e,"Change the brightness of a single image, randomly or non-randomly.",.,1,14
+val-431-5c4bf9e933,"Change the brightness of multiply images, randomly or non-randomly. Usually be used for image segmentation which x=[X, Y], X and Y should be matched.",.,1,35
+val-432-5c8133acf4,Input RGB image [0~255] return HSV image [0~1].,.,1,17
+val-433-5dac82b375,Input HSV image [0~1] return RGB image [0~255].,.,1,17
+val-434-6043a899d1,Resize an image by given output size and method.,.,1,10
+val-435-e74b076482,Scales each value in the pixels of the image.,.,1,10
+val-436-9118c51db7,"Normalize every pixels by the same given mean and std, which are usually compute from all examples.",.,1,19
+val-437-d451144ce7,Return the ZCA whitening principal components matrix.,.,1,8
+val-438-1a0ddd1673,Apply ZCA whitening on an image by given principal components matrix.,.,1,12
+val-439-de8b634978,"Shift the channels of an image, randomly or non-randomly, see `numpy.rollaxis <",.,1,19
+val-440-7f9f0ef23d,"Shift the channels of images with the same arguments, randomly or non-randomly, see `numpy.rollaxis < Usually be used for image segmentation which x=[X, Y], X and Y should be matched.",.,1,44
+val-441-e402477bcb,Randomly set some pixels to zero by a given keeping probability.,.,1,12
+val-442-613b8706bb,Converts a numpy array to PIL image object (uint8 format).,.,1,14
+val-443-4e13ea8791,"Inputs a list of points, return a 2D image.",.,1,12
+val-444-b8a5c9b633,Return fast binary morphological dilation of an image. see `skimage.morphology.binary_dilation <,.,1,18
+val-445-3724d9830a,"Return greyscale morphological dilation of an image, see `skimage.morphology.dilation <",.,1,16
+val-446-8bee7ad35f,"Return binary morphological erosion of an image, see `skimage.morphology.binary_erosion <",.,1,17
+val-447-0bb20006c0,"Return greyscale morphological erosion of an image, see `skimage.morphology.erosion <",.,1,16
+val-448-61eb2b894d,"Scale down one coordinates from pixel unit to the ratio of image size i.e. in the range of [0, 1]. It is the reverse process of ``obj_box_coord_scale_to_pixelunit``.",.,1,44
+val-449-c24bf28b68,"Convert one coordinate [x, y, w (or x2), h (or y2)] in ratio format to image coordinate format. It is the reverse process of ``obj_box_coord_rescale``.",.,1,45
+val-450-af8773de1f,"Convert one coordinate [x_center, y_center, w, h] to [x1, y1, x2, y2] in up-left and botton-right format.",.,1,38
+val-451-c6fb7196c9,"Convert one coordinate [x1, y1, x2, y2] to [x_center, y_center, w, h]. It is the reverse process of ``obj_box_coord_centroid_to_upleft_butright``.",.,1,47
+val-452-cfe2eb8803,"Convert one coordinate [x_center, y_center, w, h] to [x, y, w, h]. It is the reverse process of ``obj_box_coord_upleft_to_centroid``.",.,1,42
+val-453-f39f754d9f,"r""""""Input string format of class, x, y, w, h, return list of list format.",.,1,24
+val-454-e760b72395,Parse darknet annotation format into two lists for class and bounding box.,.,1,13
+val-455-d1887af942,Remove padding.,.,1,3
+val-456-8b425481cc,Add special end token(id) in the end of each sequence.,.,1,14
+val-457-dee943a3b8,Add special end token(id) in the end of each sequence.,.,1,14
+val-458-a1239475c9,Return mask for sequences.,.,1,5
+val-459-4f66d1effc,"Randomly crop an image and corresponding keypoints without influence scales, given by ``keypoint_random_resize_shortestedge``.",.,1,22
+val-460-56bb6b2677,"Reszie the image to make either its width or height equals to the given sizes. Then randomly crop image without influence scales. Resize the image match with the minimum size before cropping, this API will change the zoom scale of object.",.,1,45
+val-461-fd5b978a6e,Rotate an image and corresponding keypoints.,.,1,7
+val-462-dff85c9d94,Flip an image and corresponding keypoints.,.,1,7
+val-463-7044ed41e6,"Randomly resize an image and corresponding keypoints. The height and width of image will be changed independently, so the scale will be changed.",.,1,26
+val-464-2b126d17ce,Build the VGG 19 Model,.,1,5
+val-465-7b7f780086,Build the VGG 19 Model,.,1,5
+val-466-65bc722cd5,Prepro 210x160x3 uint8 frame into 6400 (80x80) 1D float vector.,.,1,21
+val-467-1f2278e022,Calculate the loss for Policy Gradient Network.,.,1,8
+val-468-034eb6c36a,Log weight.,.,1,3
+val-469-74f2a1e13d,Choice and return an an action by given the action probability distribution.,.,1,13
+val-470-92fcfc0830,"Softmax cross-entropy operation, returns the TensorFlow expression of cross-entropy for two distributions, it implements softmax internally. See ``tf.nn.sparse_softmax_cross_entropy_with_logits``.",.,1,39
+val-471-e608bc242d,"Sigmoid cross-entropy operation, see ``tf.nn.sigmoid_cross_entropy_with_logits``.",.,1,21
+val-472-4ee15b408f,Binary cross entropy operation.,.,1,5
+val-473-629f97a479,Return the TensorFlow expression of mean-square-error (L2) of two batch of data.,.,1,20
+val-474-ec4f3bede5,Return the TensorFlow expression of normalized mean-square-error of two distributions.,.,1,15
+val-475-8277c2893e,Return the TensorFlow expression of absolute difference error (L1) of two batch of data.,.,1,18
+val-476-d3c979e98f,"Non-differentiable Sørensen–Dice coefficient for comparing the similarity of two batch of data, usually be used for binary image segmentation i.e. labels are binary. The coefficient between 0 to 1, 1 if totally match.",.,1,45
+val-477-cbc0815988,"Non-differentiable Intersection over Union (IoU) for comparing the similarity of two batch of data, usually be used for evaluating binary image segmentation. The coefficient between 0 to 1, and 1 means totally match.",.,1,41
+val-478-3198adc7f8,"Cosine similarity [-1, 1].",.,1,9
+val-479-1d8ffe05e3,Li regularization removes the neurons of previous layer. The `i` represents `inputs`. Returns a function that can be used to apply group li regularization to weights. The implementation follows `TensorFlow contrib <,.,1,40
+val-480-8f0fba564d,Max-norm regularization returns a function that can be used to apply max-norm regularization to weights.,.,1,20
+val-481-11f2ab31f9,Max-norm output regularization removes the neurons of current layer. Returns a function that can be used to apply max-norm regularization to each column of weight matrix. The implementation follows `TensorFlow contrib <,.,1,39
+val-482-7e93bf01f2,Ramp activation function.,.,1,4
+val-483-8a8baea3d8,Swish function.,.,1,3
+val-484-d7668bd90a,"Return the softmax outputs of images, every pixels have multiple label, the sum of a pixel is 1.",.,1,21
+val-485-2191c91660,convolution,.,1,1
+val-486-a3ddd8aae4,"An op to compute the length of a sequence from input shape of [batch_size, n_step(max), n_features], it can be used when the features of padding (on right hand side) are all zeros.",.,1,46
+val-487-cbeacdbe33,"An op to compute the length of a sequence, from input shape of [batch_size, n_step(max)], it can be used when the features of padding (on right hand side) are all zeros.",.,1,44
+val-488-68250376ff,"Return tensor for sequence length, if input is ``tf.string``.",.,1,17
+val-489-62bcfbc4ad,Return zero-filled state tensor(s).,.,1,10
+val-490-5930b9e194,State size of the LSTMStateTuple.,.,1,6
+val-491-bb10f31a0d,"(b, h, w, c) -> (b*c, h, w)",.,1,20
+val-492-a2c4a7a654,"(b*c, h, w, n) -> (b, h, w, n, c)",.,1,24
+val-493-a06235f7ff,Tensorflow version of np.repeat for 1D,.,1,9
+val-494-fea5781d9f,Batch version of tf_map_coordinates,.,1,6
+val-495-e26274e3d6,Batch map offsets into input,.,1,5
+val-496-da057bd0e3,Finds and returns a model architecture and its parameters from the database which matches the requirement.,.,1,17
+val-497-3fdc38ced3,Delete model.,.,1,3
+val-498-c2c3c460d2,"Saves one dataset into database, timestamp will be added automatically.",.,1,12
+val-499-696d24df2b,Finds and returns a dataset from the database which matches the requirement.,.,1,13
+val-500-97e9ff1cf0,"Finds and returns all datasets from the database which matches the requirement. In some case, the data in a dataset can be stored separately for better management.",.,1,30
+val-501-66af8c8db5,Delete datasets.,.,1,3
+val-502-3b13a832a5,"Saves the training log, timestamp will be added automatically.",.,1,11
+val-503-f4750ea474,"Saves the validation log, timestamp will be added automatically.",.,1,11
+val-504-b689d51ccd,Deletes training log.,.,1,4
+val-505-efe337c58a,Deletes validation log.,.,1,4
+val-506-0579eb4d80,"Uploads a task to the database, timestamp will be added automatically.",.,1,13
+val-507-f238d2bacf,Finds and runs a pending task that in the first of the sorting list.,.,1,15
+val-508-acafb90e62,Delete tasks.,.,1,3
+val-509-69f10cd99c,Finds and runs a pending task.,.,1,7
+val-510-b9d8559899,Augment unigram features with hashed n-gram features.,.,1,10
+val-511-c1135a10ca,Load IMDb data and augment with hashed n-gram features.,.,1,12
+val-512-1855617773,Read one image.,.,1,4
+val-513-dc6fb0b265,Returns all images in list by given path and name of each image file.,.,1,15
+val-514-04e5bec3f2,Save a image.,.,1,4
+val-515-724630bf0d,Save multiple images into one single image.,.,1,8
+val-516-00c11f8692,"Draw people(s) into image using MPII dataset format as input, return or save the result image.",.,1,21
+val-517-2a6eac48f0,Display a frame. Make sure OpenAI Gym render() is disable before using it.,.,1,17
+val-518-71bddfc247,Display a group of RGB or Greyscale CNN masks.,.,1,10
+val-519-de75ff4dc9,Visualize the embeddings by using t-SNE.,.,1,9
+val-520-ec6e97a627,Visualize every columns of the weight matrix to a group of Greyscale img.,.,1,14
+val-521-f8816c4ed0,Save data into TFRecord.,.,1,5
+val-522-788335800b,Return tensor to read from TFRecord.,.,1,7
+val-523-a0eb5825e2,Print all info of parameters in the network,.,1,8
+val-524-c93ea3c15c,Print all info of layers in the network.,.,1,9
+val-525-f5a7010859,Returns the number of parameters in the network.,.,1,9
+val-526-4a9077dbfd,Return the parameters in a list of array.,.,1,9
+val-527-232bdea1de,Get all arguments of current layer for saving the graph.,.,1,11
+val-528-d7c2f4ffb9,returns a tensorflow operation for computing the Region of Interest Pooling,.,1,11
+val-529-b65b27d9b5,"Wrapper for inserting an int64 Feature into a SequenceExample proto, e.g, An integer label.",.,1,20
+val-530-308e32d0b2,"Wrapper for inserting a bytes Feature into a SequenceExample proto, e.g, an image in byte",.,1,19
+val-531-d908e9ee85,"Wrapper for inserting an int64 FeatureList into a SequenceExample proto, e.g, sentence in list of ints",.,1,21
+val-532-b553147e3b,"Wrapper for inserting a bytes FeatureList into a SequenceExample proto, e.g, sentence in list of bytes",.,1,20
+val-533-f6b9c5150f,Perform random distortions on an image.,.,1,7
+val-534-667f914e38,"Reshape [c] to [c, 1, 1].",.,1,13
+val-535-1c44857f46,The multiplication counter part of tf.nn.bias_add.,.,1,12
+val-536-1507c18536,Alternative implementation of tf.nn.bias_add which is compatiable with tensorRT.,.,1,15
+val-537-465530583c,Data Format aware version of tf.nn.batch_normalization.,.,1,12
+val-538-65f97e50a2,Computing the scale parameter.,.,1,5
+val-539-044dd6b0ff,Reshapes a high-dimension vector input.,.,1,8
+val-540-2ab8231062,Get a list of layers' output in a network by a given name scope.,.,1,16
+val-541-d04be1a538,Get a list of TensorFlow variables by a given name scope.,.,1,12
+val-542-f0022c605f,"Returns the initialized RNN state. The inputs are `LSTMStateTuple` or `State` of `RNNCells`, and an optional `feed_dict`.",.,1,29
+val-543-04b221288c,"Remove the repeated items in a list, and return the processed list. You may need it to create merged layer like Concat, Elementwise and etc.",.,1,29
+val-544-e088a05421,"Merge all parameters, layers and dropout probabilities to a :class:`Layer`. The output of return network is the first network in the list.",.,1,30
+val-545-e802ce71b1,"Print information of trainable or all variables, without ``tl.layers.initialize_global_variables(sess)``.",.,1,24
+val-546-4c05f9be0c,Ternary operation use threshold computed with weights.,.,1,8
+val-547-433d6ffdc0,ref: Computing the threshold.,.,1,6
+val-548-e8483a3737,Reimplementation of the TensorFlow official freeze_graph function to freeze the graph and checkpoint together,.,1,15
+val-549-100528212a,Reimplementation of the TensorFlow-onnx official tutorial convert the proto buff to onnx file,.,1,15
+val-550-3442594dcb,Reimplementation of the TensorFlow-onnx official tutorial convert the onnx file to specific: model,.,1,16
+val-551-e3fccbc8ef,Adds a deprecation notice to a docstring for deprecated functions.,.,1,11
+val-552-9d43562b44,Adds a deprecation notice to a docstring.,.,1,8
+val-553-93ee790830,Creates a tensor with all elements set to `alpha_value`. This operation returns a tensor of type `dtype` with shape `shape` and all elements set to alpha.,.,1,35
+val-554-5536026840,"Creates a tensor with all elements set to `alpha_value`. Given a single tensor (`tensor`), this operation returns a tensor of the same type and shape as `tensor` with all elements set to `alpha_value`.",.,1,48
+val-555-d0b7d4ba37,Example 1: Applying transformation one-by-one is very SLOW !,.,1,14
+val-556-babfeea052,Example 2: Applying all transforms in one is very FAST !,.,1,12
+val-557-38e0844781,Example 3: Using TF dataset API to load and process image for training,.,1,14
+val-558-783b3e52b1,Example 4: Transforming coordinates using affine matrix.,.,1,9
+val-559-7351e94d2c,"The images are processed as follows: .. They are cropped to 24 x 24 pixels, centrally for evaluation or randomly for training. .. They are approximately whitened to make the model insensitive to dynamic range. For training, we additionally apply a series of random distortions to artificially increase the data set size: .. Randomly flip the image from left to right. .. Randomly distort the image brightness.",.,1,79
+val-560-afe51aa375,Return the predict results of given non time-series network.,.,1,12
+val-561-dfde0e7e6f,"Input the predicted results, targets results and the number of class, return the confusion matrix, F1-score of each class, accuracy and macro F1-score.",.,1,34
+val-562-119a35544a,"Input the features and labels, return the features and labels after oversampling.",.,1,14
+val-563-4715078ebe,Return a list of random integer by the given range and quantity.,.,1,13
+val-564-d4472bb10d,"Inputs ``['a', 'b', 'c']``, returns ``{'a': 0, 'b': 1, 'c': 2}``.",.,1,44
+val-565-c3326ec06b,"Close TensorFlow session, TensorBoard and Nvidia-process if available.",.,1,12
+val-566-fe63e506d8,Open Tensorboard.,.,1,3
+val-567-18a344eaa5,"Clears all the placeholder variables of keep prob, including keeping probabilities of all dropout, denoising, dropconnect etc.",.,1,21
+val-568-5fff5b5385,Set the GPU memory fraction for the application.,.,1,9
+val-569-ebf8ed4326,Sample an index from a probability array.,.,1,8
+val-570-f484c3f77c,Sample from ``top_k`` probabilities.,.,1,10
+val-571-f7bcfd0b8a,"Seperate a sentence string into a list of string words, add start_word and end_word, see ``create_vocab()`` and ``tutorial_tfrecord3.py``.",.,1,38
+val-572-7bef96a073,Read list format context from a file.,.,1,8
+val-573-fc1529dc0c,Given a dictionary that maps word to integer id. Returns a reverse dictionary that maps a id to word.,.,1,21
+val-574-d5287fdcdc,Convert a list of string (words) to IDs.,.,1,11
+val-575-d965af2c3e,Save the vocabulary to a file so the model can be reloaded.,.,1,13
+val-576-05c95f979d,Very basic tokenizer: split the sentence into a list of tokens.,.,1,13
+val-577-5ff5e7a7bc,"Initialize vocabulary from file, return the `word_to_id` (dictionary) and `id_to_word` (list).",.,1,25
+val-578-cf51bca122,Convert a string to list of integers representing token-ids.,.,1,12
+val-579-87a0fa8499,Tokenize data file and turn into token-ids using given vocabulary file.,.,1,14
+val-580-99e11fa9bd,Calculate the bleu score for hypotheses and references using the MOSES ulti-bleu.perl script.,.,1,18
+val-581-2bc19311cc,Returns the integer id of a word string.,.,1,9
+val-582-ef2e4a0c06,Returns the integer word id of a word string.,.,1,10
+val-583-4fd958d983,Returns the word string of an integer word id.,.,1,10
+val-584-33ce76dedf,Tokenization/string cleaning for a datasets.,.,1,8
+val-585-2f313dac89,"How to use Embedding layer, and how to convert IDs to vector, IDs to words, etc.",.,1,20
+val-586-a1b7d02456,Generate text by Synced sequence input and output.,.,1,9
+val-587-fcde3c3600,Retrieve the Engine-level model params from a Swarm model,.,1,11
+val-588-ad2ae7f6bf,Enable the diagnostic feature for debugging unexpected concurrency in acquiring ConnectionWrapper instances.,.,1,13
+val-589-28442f5cb3,Returns a dictionary of arguments for DBUtils.SteadyDB.SteadyDBConnection constructor.,.,1,13
+val-590-9c72e6b761,Gets a logger for the given class in this module,.,1,10
+val-591-187a9d7e09,[private] Create the default database connection policy instance,.,1,10
+val-592-6039e96951,Release the database connection and cursor,.,1,6
+val-593-cc9955e000,Check for concurrency violation and add self to _clsOutstandingInstances.,.,1,10
+val-594-b7defda096,Close the policy instance and its shared database connection.,.,1,10
+val-595-a28996140a,Get a Connection instance.,.,1,5
+val-596-493248e8d6,Close the policy instance and its database connection pool.,.,1,10
+val-597-3cc81613d3,Get a connection from the pool.,.,1,7
+val-598-1fcf1ebb4b,Close the policy instance.,.,1,5
+val-599-019885ad60,Create a Connection instance.,.,1,5
+val-600-a8ea94484e,Release database connection and cursor; passed as a callback to ConnectionWrapper,.,1,12
+val-601-df6e97d579,Overrides :meth:`nupic.bindings.regions.PyRegion.PyRegion.getSpec`.,.,1,18
+val-602-4c5b1f192b,Overrides :meth:`nupic.bindings.regions.PyRegion.PyRegion.getParameter`.,.,1,18
+val-603-932b450db4,Overrides :meth:`nupic.bindings.regions.PyRegion.PyRegion.setParameter`.,.,1,18
+val-604-c6f0cb301c,Process one input sample. This method is called by the runtime engine.,.,1,14
+val-605-af80c6e69e,Reclassifies given state.,.,1,4
+val-606-105325b803,Construct a _HTMClassificationRecord based on the state of the model passed in through the inputs.,.,1,16
+val-607-f19a774f41,Adds the record to the KNN classifier.,.,1,8
+val-608-958ab5be8b,Removes the given records from the classifier.,.,1,8
+val-609-baf12666a5,Removes any stored records within the range from start to end. Noninclusive of end.,.,1,16
+val-610-9f26a4a0a3,returns the classified labeling of record,.,1,6
+val-611-8003a44b17,"Since the KNN Classifier stores categories as numbers, we must store each label as a number. This method converts from a label to a unique number. Each label is assigned a unique bit so multiple labels may be assigned to a single record.",.,1,47
+val-612-6f240fb742,This method takes a list of labels and returns a unique category number. This enables this class to store a list of categories for each point since the KNN classifier only stores a single number category for each record.,.,1,41
+val-613-985100ae7a,Converts a category number into a list of labels,.,1,9
+val-614-b15e4e7464,Returns a state's anomaly vertor converting it from spare to dense,.,1,11
+val-615-3222090a86,Get the labels on classified points within range start to end. Not inclusive of end.,.,1,17
+val-616-b514cc8acb,"Add the label labelName to each record with record ROWID in range from ``start`` to ``end``, noninclusive of end.",.,1,29
+val-617-022f49b435,"Remove labels from each record with record ROWID in range from ``start`` to ``end``, noninclusive of end. Removes all records if ``labelFilter`` is None, otherwise only removes the labels equal to ``labelFilter``.",.,1,52
+val-618-e176790000,Returns True if the record matches any of the provided filters,.,1,11
+val-619-5ead82f787,Wraps replaceSparseRow(),.,1,4
+val-620-f823caa2cc,Wraps setRowFromDense(),.,1,4
+val-621-9026386cae,Sets the local area density. Invalidates the 'numActiveColumnsPerInhArea' parameter,.,1,12
+val-622-c7f8537e19,param columnIndex: (int) column index to get potential for. :param potential: (list) will be overwritten with column potentials. Must match the number of inputs.,.,1,34
+val-623-bee55fd822,"Sets the potential mapping for a given column. ``potential`` size must match the number of inputs, and must be greater than ``stimulusThreshold``.",.,1,33
+val-624-3ea767ed95,Returns the permanence values for a given column. ``permanence`` size must match the number of inputs.,.,1,22
+val-625-527b5af4d8,Sets the permanence values for a given column. ``permanence`` size must match the number of inputs.,.,1,22
+val-626-068e0115c6,param connectedSynapses: (list) will be overwritten :returns: (iter) the connected synapses for a given column. ``connectedSynapses`` size must match the number of inputs,.,1,35
+val-627-fe89dfdc1e,"Removes the set of columns who have never been active from the set of active columns selected in the inhibition round. Such columns cannot represent learned pattern and are therefore meaningless if only inference is required. This should not be done when using a random, unlearned SP since you would end up with no active columns.",.,1,60
+val-628-fe773c18ce,Updates the minimum duty cycles defining normal activity for a column. A column with activity duty cycle below this minimum threshold is boosted.,.,1,25
+val-629-f333430d29,"Updates the minimum duty cycles in a global fashion. Sets the minimum duty cycles for the overlap all columns to be a percent of the maximum in the region, specified by minPctOverlapDutyCycle. Functionality it is equivalent to _updateMinDutyCyclesLocal, but this function exploits the globality of the computation to perform it in a straightforward, and efficient manner.",.,1,62
+val-630-96cca95c2d,"Updates the minimum duty cycles. The minimum duty cycles are determined locally. Each column's minimum duty cycles are set to be a percent of the maximum duty cycles in the column's neighborhood. Unlike _updateMinDutyCyclesGlobal, here the values can be quite different for different columns.",.,1,49
+val-631-6fd86d8310,Updates the duty cycles for each column. The OVERLAP duty cycle is a moving average of the number of inputs which overlapped with the each column. The ACTIVITY duty cycles is a moving average of the frequency of activation for each column.,.,1,45
+val-632-520690dad5,"Update the inhibition radius. The inhibition radius is a measure of the square (or hypersquare) of columns that each a column is ""connected to"" on average. Since columns are are not connected to each other directly, we determine this quantity by first figuring out how many *inputs* a column is connected to, and then multiplying it by the total number of columns that exist for each input. For multiple dimension the aforementioned calculations are averaged over all dimensions of inputs and columns. This value is meaningless if global inhibition is enabled.",.,1,104
+val-633-0cd14929e8,"The average number of columns per input, taking into account the topology of the inputs and columns. This value is used to calculate the inhibition radius. This function supports an arbitrary number of dimensions. If the number of column dimensions does not match the number of input dimensions, we treat the missing, or phantom dimensions as 'ones'.",.,1,66
+val-634-21bbafa4da,The range of connected synapses for column. This is used to calculate the inhibition radius. This variation of the function only supports a 1 dimensional column topology.,.,1,30
+val-635-65a735364c,"The range of connectedSynapses per column, averaged for each dimension. This value is used to calculate the inhibition radius. This variation of the function only supports a 2 dimensional column topology.",.,1,35
+val-636-5fe016805a,This method increases the permanence values of synapses of columns whose activity level has been too low. Such columns are identified by having an overlap duty cycle that drops too much below those of their peers. The permanence values for such columns are increased.,.,1,47
+val-637-6428afe28d,"This method ensures that each column has enough connections to input bits to allow it to become active. Since a column must have at least 'self._stimulusThreshold' overlaps in order to be considered during the inhibition phase, columns without such minimal number of connections, even if all the input bits they are connected to turn on, have no chance of obtaining the minimum threshold. For such columns, the permanence values are increased until the minimum number of connections are formed.",.,1,90
+val-638-87c5ea0e59,Returns a randomly generated permanence value for a synapses that is initialized in a connected state. The basic idea here is to initialize permanence values very close to synPermConnected so that a small number of learning steps could make it disconnected or connected.,.,1,45
+val-639-ba7fc73738,Returns a randomly generated permanence value for a synapses that is to be initialized in a non-connected state.,.,1,21
+val-640-a2b067d1a8,"Initializes the permanences of a column. The method returns a 1-D array the size of the input, where each entry in the array represents the initial permanence value between the input bit at the particular index in the array, and the column represented by the 'index' parameter.",.,1,55
+val-641-b837cc2038,Update boost factors when global inhibition is used,.,1,8
+val-642-7d5ea3adbc,Update boost factors when local inhibition is used,.,1,8
+val-643-bc9a9e5091,This function determines each column's overlap with the current input vector. The overlap of a column is the number of synapses for that column that are connected (permanence value is greater than '_synPermConnected') to input bits which are turned on. The implementation takes advantage of the SparseBinaryMatrix class to perform this calculation efficiently.,.,1,60
+val-644-5b10fcb278,Performs inhibition. This method calculates the necessary values needed to actually perform inhibition and then delegates the task of picking the active columns to helper functions.,.,1,28
+val-645-deed8c4283,Perform global inhibition. Performing global inhibition entails picking the top 'numActive' columns with the highest overlap score in the entire region. At most half of the columns in a local neighborhood are allowed to be active. Columns with an overlap score below the 'stimulusThreshold' are always inhibited.,.,1,55
+val-646-841a768549,Gets a neighborhood of columns.,.,1,6
+val-647-b88578ce3b,Gets a neighborhood of inputs.,.,1,6
+val-648-bf527a1834,Initialize the random seed,.,1,4
+val-649-1dc3a6b092,"This method overrides ValueGetterBase's ""pure virtual"" method. It returns the referenced value. The derived class is NOT responsible for fully resolving the reference'd value in the event the value resolves to another ValueGetterBase-based instance -- this is handled automatically within ValueGetterBase implementation.",.,1,50
+val-650-d600c75028,Factory function that creates typed Array or ArrayRef objects,.,1,9
+val-651-2391bdae51,Returns list of input names in spec.,.,1,8
+val-652-254d1e00bd,Returns list of output names in spec.,.,1,8
+val-653-13507422b6,"Returns functions to set/get the parameter. These are the strongly typed functions get/setParameterUInt32, etc. The return value is a pair: setfunc, getfunc If the parameter is not available on this region, setfunc/getfunc are None.",.,1,48
+val-654-8600bf5f89,Get parameter value,.,1,3
+val-655-ca38a3a923,Set parameter value,.,1,3
+val-656-145674442c,Get the collection of regions in a network,.,1,8
+val-657-e756c1a0fe,"Gets all region instances of a given class (for example, nupic.regions.sp_region.SPRegion).",.,1,22
+val-658-d2e618572a,Overrides :meth:`nupic.bindings.regions.PyRegion.PyRegion.getSpec`.,.,1,18
+val-659-c04f216033,Overrides :meth:`nupic.bindings.regions.PyRegion.PyRegion.initialize`.,.,1,18
+val-660-56ccbff2a5,Overrides :meth:`nupic.bindings.regions.PyRegion.PyRegion.setParameter`.,.,1,18
+val-661-f71fc01abf,Write state to proto object.,.,1,6
+val-662-df0adf3dad,Read state from proto object.,.,1,6
+val-663-b7fd4495ab,Process one input sample. This method is called by the runtime engine.,.,1,14
+val-664-981b26fd3d,Overrides :meth:`nupic.bindings.regions.PyRegion.PyRegion.getOutputElementCount`.,.,1,18
+val-665-71e4e480ab,Runs the OPF Model,.,1,4
+val-666-3600782eed,Main loop of the OPF Model Runner.,.,1,8
+val-667-12975b8460,Run final activities after a model has run. These include recording and logging the final score,.,1,17
+val-668-43fc46db21,"Create a checkpoint from the current model, and store it in a dir named after checkpoint GUID, and finally store the GUID in the Models DB",.,1,28
+val-669-b535cc4953,"Delete the stored checkpoint for the specified modelID. This function is called if the current model is now the best model, making the old model's checkpoint obsolete",.,1,29
+val-670-2c382c2a9d,"Creates the model's PredictionLogger object, which is an interface to write model results to a permanent storage location",.,1,19
+val-671-abe3c3d0b5,Get the label for the metric being optimized. This function also caches the label in the instance variable self._optimizedMetricLabel,.,1,22
+val-672-d30f6fa84d,Method which returns a dictionary of field statistics received from the input source.,.,1,14
+val-673-df7118c48c,Retrieves the current results and updates the model's record in the Model database.,.,1,14
+val-674-7b8c6178ba,Periodic check to see if this is the best model. This should only have an effect if this is the *first* model to report its progress,.,1,29
+val-675-7cda55b97d,"Reads the current ""best model"" for the job and returns whether or not the current model is better than the ""best model"" stored for the job",.,1,30
+val-676-c73748f754,Check if this is the best model If so: 1) Write it's checkpoint 2) Record this model as the best 3) Delete the previous best's output cache Otherwise: 1) Delete our output cache,.,1,39
+val-677-904bd7d90d,"Writes the results of one iteration of a model. The results are written to this ModelRunner's in-memory cache unless this model is the ""best model"" for the job. If this model is the ""best model"", the predictions are written out to a permanent store via a prediction output stream instance",.,1,59
+val-678-e7d1b5e9fb,Writes the contents of this model's in-memory prediction cache to a permanent store via the prediction output stream instance,.,1,21
+val-679-842aeac6c4,"Delete's the output cache associated with the given modelID. This actually clears up the resources associated with the cache, rather than deleting al the records in the cache",.,1,30
+val-680-7545ee6fca,Creates and returns a PeriodicActivityMgr instance initialized with our periodic activities,.,1,11
+val-681-bca2dbd5cc,Check if the cancelation flag has been set for this model in the Model DB,.,1,15
+val-682-9ade365939,Save the current metric value and see if the model's performance has 'leveled off.' We do this by looking at some number of previous number of recordings,.,1,30
+val-683-bf94533e9d,Sets the current model as orphaned. This is called when the scheduler is about to kill the process to reallocate the worker to a different process.,.,1,28
+val-684-d4008de65a,"Update the state in the job record with our local changes (if any). If we don't have the latest state in our priorStateJSON, then re-load in the latest state and return False. If we were successful writing out our changes, return True",.,1,50
+val-685-b7e155cdbf,Return the field contributions statistics.,.,1,6
+val-686-8443d5205f,Return the list of all swarms in the given sprint.,.,1,11
+val-687-08718385de,Return the list of all completed swarms.,.,1,8
+val-688-b53a3cad0e,Return the list of all completing swarms.,.,1,8
+val-689-0717e851bc,"Return the best model ID and it's errScore from the given sprint, which may still be in progress. This returns the best score from all models in the sprint which have matured so far.",.,1,37
+val-690-4ab7270378,"Change the given swarm's state to 'newState'. If 'newState' is 'completed', then bestModelId and bestErrScore must be provided.",.,1,27
+val-691-a97b5c0e3f,Return True if there are any more good sprints still being explored. A 'good' sprint is one that is earlier than where we detected an increase in error from sprint to subsequent sprint.,.,1,37
+val-692-7d5188f49f,Return True if the given sprint has completed.,.,1,9
+val-693-39c09a7c0f,Adds one encoder.,.,1,4
+val-694-a339c6ee69,Verify the validity of the node spec object,.,1,8
+val-695-fcfa28c38a,Convert the information of the node spec to a plain dict of basic types,.,1,14
+val-696-c5170d1d21,Chooses the best model for a given job.,.,1,9
+val-697-f6e07601cf,Create the encoder instance for our test and return it.,.,1,11
+val-698-df4e5a809b,Create the Network instance.,.,1,5
+val-699-86d3367743,Run the network and write output to writer.,.,1,9
+val-700-e9adb239d8,Validates control dictionary for the experiment context,.,1,7
+val-701-d75d6115fa,TODO: document :param stream,.,1,6
+val-702-4483d8602a,TODO: document,.,1,3
+val-703-620b57af52,TODO: document,.,1,3
+val-704-d94a6ddcf0,Create the Network instance.,.,1,5
+val-705-8c338eb32b,Run the network and write output to writer.,.,1,9
+val-706-7b41772271,"Generate a set of possible report keys for an experiment's results. A report key is a string of key names separated by colons, each key being one level deeper into the experiment results dict. For example, 'key1:key2'.",.,1,48
+val-707-e46c034140,Extract all items from the 'allKeys' list whose key matches one of the regular expressions passed in 'reportKeys'.,.,1,23
+val-708-755d876d32,Get a specific item by name out of the results dict.,.,1,12
+val-709-eebf97f918,Perform standard handling of an exception that occurs while running a model.,.,1,13
+val-710-ac01461778,Recursively copies a dict and returns the result.,.,1,9
+val-711-3bd8e9a6d3,Recursively applies f to the values in dict d.,.,1,10
+val-712-f0c540dbbf,"Return a clipped version of obj suitable for printing, This is useful when generating log messages by printing data structures, but don't want the message to be too long.",.,1,32
+val-713-9033446a23,"Validate a python value against json schema: validate(value, schemaPath) validate(value, schemaDict)",.,1,20
+val-714-cf44b478fd,Loads a json value from a file and converts it to the corresponding python object.,.,1,16
+val-715-316f377534,Return a JSON representation of obj with sorted keys on any embedded dicts. This insures that the same object will always be represented by the same string even if it contains dicts (where the sort order of the keys is normally undefined).,.,1,46
+val-716-bfafd8994f,Activity tick handler; services all activities,.,1,7
+val-717-15053a7946,Recursively updates the values in original with the values from updates.,.,1,12
+val-718-35cc8953fb,Compares two python dictionaries at the top level and return differences,.,1,11
+val-719-25e7d95ce7,Initialize the random seed,.,1,4
+val-720-9776131f21,"Generate a new and unique representation. Returns a numpy array of shape (n,).",.,1,18
+val-721-24369306a4,See method description in base.py,.,1,7
+val-722-d009802188,"Return the interal _topDownMappingM matrix used for handling the bucketInfo() and topDownCompute() methods. This is a matrix, one row per category (bucket) where each row contains the encoded output for that category.",.,1,41
+val-723-72f033018a,See the function description in base.py,.,1,8
+val-724-b7a0e6c6ee,See the function description in base.py,.,1,8
+val-725-315891ce78,See method description in base.py,.,1,7
+val-726-474703d41b,See method description in base.py,.,1,7
+val-727-5c3de5cf39,See method description in base.py,.,1,7
+val-728-cb2566c4cd,See method description in base.py,.,1,7
+val-729-4b16b91f44,Return the Spec for IdentityRegion.,.,1,6
+val-730-d59c0fe7f4,"Given model params, figure out the correct resolution for the RandomDistributed encoder. Modifies params in place.",.,1,19
+val-731-d59e8bd349,"Add the label labelName to each record with record ROWID in range from start to end, noninclusive of end.",.,1,21
+val-732-cef1b16c54,"Remove labels from each record with record ROWID in range from start to end, noninclusive of end. Removes all records if labelFilter is None, otherwise only removes the labels eqaul to labelFilter.",.,1,36
+val-733-5f69fc69df,This method will add the record to the KNN classifier.,.,1,11
+val-734-a44aeb021e,This method will remove the given records from the classifier.,.,1,11
+val-735-3d6a1c0eaa,This method will remove any stored records within the range from start to end. Noninclusive of end.,.,1,19
+val-736-3601ddc8ce,return the classified labeling of record,.,1,6
+val-737-1d2f414e33,Construct a _HTMClassificationRecord based on the current state of the htm_prediction_model of this classifier.,.,1,17
+val-738-3eb6f8cb31,Run an iteration of this anomaly classifier,.,1,7
+val-739-f16bac20cb,Sets the autoDetectWaitRecords.,.,1,4
+val-740-5613ad5824,Sets the autoDetectThreshold. TODO: Ensure previously classified points outside of classifier are valid.,.,1,16
+val-741-fe14d4c368,Build the additional specs in three groups (for the inspector),.,1,12
+val-742-4b71fa357f,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.initialize`.,.,1,19
+val-743-31ea55edcc,Allocate the spatial pooler instance.,.,1,6
+val-744-fe7623be7f,Run one iteration of SPRegion's compute,.,1,6
+val-745-5272cd142a,Do one iteration of inference and/or learning and return the result,.,1,13
+val-746-4885bfa0fd,"Doesn't include the spatial, temporal and other parameters",.,1,9
+val-747-29ca8b2527,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.getSpec`.,.,1,19
+val-748-d935b6e48c,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.getParameter`.,.,1,19
+val-749-8835f6d573,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.setParameter`.,.,1,19
+val-750-19c601c496,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.writeToProto`.,.,1,19
+val-751-b61df78a2b,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.readFromProto`.,.,1,19
+val-752-065060f96d,Initialize all ephemerals used by derived classes.,.,1,8
+val-753-a691a6af00,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.getParameterArrayCount`.,.,1,19
+val-754-4d23f137a0,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.getParameterArray`.,.,1,19
+val-755-ae88e1b2c1,"Figure out whether reset, sequenceId, both or neither are present in the data. Compute once instead of every time.",.,1,23
+val-756-a95a4e8d03,Return the class corresponding to the given temporalImp string,.,1,9
+val-757-dc40e7887a,Get the default arguments from the function and assign as instance vars.,.,1,13
+val-758-43655163d3,Build the additional specs in three groups (for the inspector),.,1,12
+val-759-54e56f1cb8,Overrides :meth:`~nupic.bindings.regions.PyRegion.initialize`.,.,1,17
+val-760-feb01889b9,Run one iteration of TMRegion's compute,.,1,6
+val-761-2cd432cf71,"Doesn't include the spatial, temporal and other parameters",.,1,9
+val-762-acc0490f9b,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.getSpec`.,.,1,19
+val-763-1527eff3a8,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.getParameter`.,.,1,19
+val-764-dc3fbdd42c,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.setParameter`.,.,1,19
+val-765-34d664495c,"Perform an internal optimization step that speeds up inference if we know learning will not be performed anymore. This call may, for example, remove all potential inputs to each column.",.,1,34
+val-766-7efe9c7c21,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.writeToProto`.,.,1,19
+val-767-beb0e05165,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.readFromProto`.,.,1,19
+val-768-55db42992d,Overrides :meth:`~nupic.bindings.regions.PyRegion.PyRegion.getOutputElementCount`.,.,1,19
+val-769-c4614b44fa,Computes the raw anomaly score.,.,1,6
+val-770-9bf691a6d2,Compute the anomaly score as the percent of active columns not predicted.,.,1,13
+val-771-6d483d3596,Adds a graph to the plot's figure.,.,1,8
+val-772-dc64d0b637,Adds a histogram to the plot's figure.,.,1,8
+val-773-8aa4268aab,Adds an image to the plot's figure.,.,1,8
+val-774-8e9a80d809,Adds a subplot to the plot's figure at specified position.,.,1,11
+val-775-2e63341b0d,Get version from local file.,.,1,6
+val-776-bfd5a40e7d,Make an attempt to determine if a pre-release version of nupic.bindings is installed already.,.,1,19
+val-777-a53ca82287,Read the requirements.txt file and parse into requirements for setup's install_requirements option.,.,1,16
+val-778-2f72daf0d9,Parses and validates the --description option args and executes the request,.,1,13
+val-779-6e15d64f8f,Parses and validates the --descriptionFromFile option and executes the request,.,1,12
+val-780-0c2be532a2,"Return (isInt, intValue) for a given floating point number.",.,1,13
+val-781-f57c4f7b50,Indent all lines in the given string,.,1,7
+val-782-009d2b7d10,"Generates the string representation of a MetricSpec object, and returns the metric key associated with the metric.",.,1,19
+val-783-ae58f4be26,Return a list of possible encoder parameter combinations for the given field and the default aggregation function to use. Each parameter combination is a dict defining the parameters for the encoder. Here is an example return value for the encoderChoicesList,.,1,42
+val-784-d3dbafa9bc,Generate the string that defines the permutations to apply for a given encoder.,.,1,14
+val-785-b0e36c97ac,Handle legacy options (TEMPORARY),.,1,6
+val-786-42240cc10f,"Checks to see if property is specified in 'options'. If not, reads the default value from the schema",.,1,22
+val-787-79be2168dc,Returns the experiment description schema. This implementation loads it in from file experimentDescriptionSchema.json.,.,1,17
+val-788-cd30b943eb,Generate the token substitution for metrics related fields. This includes: \$METRICS \$LOGGED_METRICS \$PERM_OPTIMIZE_SETTING,.,1,24
+val-789-61a838eabb,Generates the Metrics for a given InferenceType,.,1,7
+val-790-b4a68bc65a,Generates the non-default metrics specified by the expGenerator params,.,1,11
+val-791-cc5594be52,Gets the predicted field and it's datatype from the options dictionary,.,1,11
+val-792-7ae13f0869,Generates the token substitutions related to the predicted field and the supplemental arguments for prediction,.,1,15
+val-793-ca73fe4047,"Parses, validates, and executes command-line options",.,1,10
+val-794-8f4dbf8fec,Parses a textual datetime format and return a Python datetime object.,.,1,12
+val-795-c5d792f713,String to boolean,.,1,3
+val-796-cfe9b81d52,"Escape commas, tabs, newlines and dashes in a string",.,1,11
+val-797-119486cb2e,"Unescapes a string that may contain commas, tabs, newlines and dashes",.,1,13
+val-798-e6ae35c20a,Parses a string containing only 0's and 1's and return a Python list object.,.,1,19
+val-799-e4761b6290,"Parse a string of space-separated numbers, returning a Python list.",.,1,14
+val-800-e1285c332f,"Translate an index into coordinates, using the given coordinate system.",.,1,12
+val-801-e47900a0a3,"Translate coordinates into an index, using the given coordinate system.",.,1,12
+val-802-7b0541ec15,See `nupic.encoders.base.Encoder` for more information.,.,1,14
+val-803-9546583b99,"Returns coordinates around given coordinate, within given radius. Includes given coordinate.",.,1,14
+val-804-ed66d6bd6c,Returns the top W coordinates by order.,.,1,8
+val-805-eb96f5bc26,Hash a coordinate to a 64 bit integer.,.,1,9
+val-806-03be488cbb,Returns the order for a coordinate.,.,1,7
+val-807-68ba5dbfef,Maps the coordinate to a bit in the SDR.,.,1,10
+val-808-c128004864,Function for running binary search on a sorted list.,.,1,10
+val-809-54b8096bdf,Adds a new segment on a cell.,.,1,8
+val-810-6b519ee053,Destroys a segment.,.,1,4
+val-811-67030189db,Creates a new synapse on a segment.,.,1,8
+val-812-0c65464d8b,Destroys a synapse.,.,1,4
+val-813-f9f251a4f1,"Compute each segment's number of active synapses for a given input. In the returned lists, a segment's active synapse count is stored at index ``segment.flatIdx``.",.,1,34
+val-814-bfb88713bd,Returns the number of segments.,.,1,6
+val-815-ffff7c8d4d,Return a numeric key for sorting this segment. This can be used with the python built-in ``sorted()`` function.,.,1,28
+val-816-103dc92394,Writes serialized data to proto object.,.,1,7
+val-817-a5c4484414,Reads deserialized data from proto object,.,1,6
+val-818-2d92597640,"Retrieve the requested property as a string. If property does not exist, then KeyError will be raised.",.,1,20
+val-819-5dbe226a4e,"Retrieve the requested property and return it as a bool. If property does not exist, then KeyError will be raised. If the property value is neither 0 nor 1, then ValueError will be raised",.,1,38
+val-820-d58a501489,Set the value of the given configuration property.,.,1,9
+val-821-fbbaf8b455,Return a dict containing all of the configuration properties,.,1,9
+val-822-3c8b1153e2,Parse the given XML file and store all properties it describes.,.,1,12
+val-823-886da0d941,"Search the configuration path (specified via the NTA_CONF_PATH environment variable) for the given filename. If found, return the complete path to the file.",.,1,30
+val-824-c0463e8701,Return the list of paths to search for configuration files.,.,1,11
+val-825-cbe28244f3,Add noise to the given input.,.,1,7
+val-826-f936ffeb07,Generate a coincidence matrix. This is used to generate random inputs to the temporal learner and to compare the predicted output against.,.,1,24
+val-827-0687f98333,Generate a list of random sparse distributed vectors. This is used to generate training vectors to the spatial or temporal learner and to compare the predicted output against.,.,1,30
+val-828-6007f21b19,Generate a set of simple sequences. The elements of the sequences will be integers from 0 to 'nCoinc'-1. The length of each sequence will be randomly chosen from the 'seqLength' list.,.,1,40
+val-829-59977677cc,Generate a set of hub sequences. These are sequences which contain a hub element in the middle. The elements of the sequences will be integers from 0 to 'nCoinc'-1. The hub elements will only appear in the middle of each sequence. The length of each sequence will be randomly chosen from the 'seqLength' list.,.,1,65
+val-830-b8331d74fa,Generate a non overlapping coincidence matrix. This is used to generate random inputs to the temporal learner and to compare the predicted output against.,.,1,26
+val-831-a5cd78d19a,"Convert a list of sequences of pattern indices, and a pattern lookup table into a an array of patterns",.,1,20
+val-832-eed3cbd18b,"Given a synapse and a list of synapses, check whether this synapse exist in the list. A synapse is represented as [col, cell, permanence]. A synapse matches if col and cell are identical and the permanence value is within 0.001.",.,1,50
+val-833-929e901405,"Convert a list of sequences of pattern indices, and a pattern lookup table into a an array of patterns",.,1,20
+val-834-9c99076898,"Accumulate a list of values 'values' into the frequency counts 'freqCounts', and return the updated frequency counts",.,1,22
+val-835-e7c8dc2aa1,Returns 3 things for a vector: * the total on time * the number of runs * a list of the durations of each run.,.,1,27
+val-836-1c91910da7,"Helper function used by averageOnTimePerTimestep. 'durations' is a vector which must be the same len as vector. For each ""on"" in vector, it fills in the corresponding element of duration with the duration of that ""on"" signal up until that time",.,1,50
+val-837-fc613a3867,"Returns the average on-time, averaged over all on-time runs.",.,1,15
+val-838-34d94ff69f,"Generate a figure that shows each output over time. Time goes left to right, and each output is plotted on a different line, allowing you to see the overlap in the outputs, when they turn on/off, etc.",.,1,45
+val-839-2ce57e9324,This is usually used to display a histogram of the on-times encountered in a particular output.,.,1,19
+val-840-8bbc01c1ba,Returns the stability for the population averaged over multiple time steps,.,1,11
+val-841-903fb9f0c8,Compute the saturation for a continuous level. This breaks the level into multiple regions and computes the saturation level for each region.,.,1,24
+val-842-6c68250ab8,Pretty print a numpy matrix using the given format string for each value. Return the string representation,.,1,18
+val-843-fa1aac02bf,Generates a random sample from the discrete probability distribution and returns its value and the log of the probability of sampling that value.,.,1,24
+val-844-8e1b2cea7e,Form of distribution must be an array of counts in order of self.keys.,.,1,16
+val-845-a0fc0da6af,Generates a random sample from the Poisson probability distribution and returns its value and the log of the probability of sampling that value.,.,1,24
+val-846-43589e1e0d,Link sensor region to other region so that it can pass it data.,.,1,14
+val-847-733c987f73,Create a feed-forward link between 2 regions: regionName1 -> regionName2,.,1,16
+val-848-409e945b71,Create a reset link from a sensor region: sensorRegionName -> regionName,.,1,13
+val-849-4522671fd1,Create required links from a sensor region to a classifier region.,.,1,12
+val-850-046dd8270f,Create and initialize a network.,.,1,6
+val-851-c1cadbf8b9,Get prediction results for all prediction steps.,.,1,8
+val-852-c43d5f88c7,"Loads all the parameters for this dummy model. For any paramters specified as lists, read the appropriate value for this model using the model index",.,1,27
+val-853-38c7d0e1f3,Computes the amount of time (if any) to delay the run of this model. This can be determined by two mutually exclusive parameters: delay and sleepModelRange.,.,1,31
+val-854-5330e7fda7,Protected function that can be overridden by subclasses. Its main purpose is to allow the the OPFDummyModelRunner to override this with deterministic values,.,1,24
+val-855-2b05493114,Runs the given OPF task against the given Model instance,.,1,10
+val-856-814e465311,"Creates the model's PredictionLogger object, which is an interface to write model results to a permanent storage location",.,1,19
+val-857-c6eb4bbd6a,Checks to see if the model should exit based on the exitAfter dummy parameter,.,1,14
+val-858-a2cdbc1ed6,Returns a description of the dataset,.,1,6
+val-859-7b6f1dabc3,Set the random seed and the numpy seed,.,1,8
+val-860-f7b9987822,Add a single field to the dataset.,.,1,8
+val-861-33c78355f0,Add multiple fields to the dataset.,.,1,7
+val-862-7e801b7b86,Initialize field using relevant encoder parameters.,.,1,7
+val-863-56eb4bf4ee,Set flag for field at index. Flags are special characters such as 'S' for sequence or 'T' for timestamp.,.,1,25
+val-864-ecb6a5f65b,Generate a record. Each value is stored in its respective field.,.,1,13
+val-865-c4a7dc7173,Returns the nth record,.,1,4
+val-866-fd52cad1f8,Returns all the records,.,1,4
+val-867-05fd7e737f,Encode a record as a sparse distributed representation,.,1,8
+val-868-2214c96c04,Add 'value' to the field i.,.,1,9
+val-869-297d8e86b7,Add values to the field i.,.,1,7
+val-870-7f1b34b1d2,Returns the sdr for jth value at column i,.,1,9
+val-871-06d61aaac8,Returns the nth encoding with the predictedField zeroed out,.,1,9
+val-872-c2bcf4ec4a,Returns the cumulative n for all the fields in the dataset,.,1,11
+val-873-4d06e8008d,Returns the cumulative w for all the fields in the dataset,.,1,11
+val-874-a04080be64,Returns the nth encoding,.,1,4
+val-875-6f14291af6,Returns encodings for all the records,.,1,6
+val-876-af5634239b,Deletes all the values in the dataset,.,1,7
+val-877-e498d60d90,Value is encoded as a sdr using the encoding parameters of the Field,.,1,13
+val-878-2da43b281a,Set up the dataTypes and initialize encoders,.,1,7
+val-879-1b89793f29,Initialize the encoders,.,1,3
+val-880-e905c04fd4,See method description in base.py,.,1,7
+val-881-67f6a2a859,See method description in base.py,.,1,7
+val-882-ba904efc59,See the function description in base.py,.,1,8
+val-883-ea6978755d,See the function description in base.py,.,1,8
+val-884-0aded1dc97,See the function description in base.py,.,1,8
+val-885-1ca48d630a,See the function description in base.py,.,1,8
+val-886-48900b3a25,See the function description in base.py,.,1,8
+val-887-49d81906c6,Loads the experiment description file from the path.,.,1,9
+val-888-fb53bbac59,Loads the experiment description python script from the given experiment directory.,.,1,12
+val-889-7191f4a46a,param module: imported description.py module,.,1,8
+val-890-70126a726e,Loads a description file and returns it as a module.,.,1,11
+val-891-4eb66efede,"Return the modelID of the model with the given paramsHash, or None if not found.",.,1,17
+val-892-221e8fcab1,Return the total # of models we have in our database (if swarmId is None) or in a specific swarm.,.,1,23
+val-893-915ebded92,"Return the model ID of the model with the best result so far and it's score on the optimize metric. If swarm is None, then it returns the global best, otherwise it returns the best for the given swarm for all generatons up to and including genIdx.",.,1,51
+val-894-a28c95c52a,Return particle info for a specific modelId.,.,1,8
+val-895-6ac9f79a71,Return a list of particleStates for all particles in the given swarm generation that have been orphaned.,.,1,18
+val-896-709af7ab6e,Return a list of swarm generations that have completed and the best (minimal) errScore seen for each of them.,.,1,22
+val-897-5e6463a03b,"Return the generation index of the first generation in the given swarm that does not have numParticles particles in it, either still in the running state or completed. This does not include orphaned particles.",.,1,37
+val-898-d0b21f0ef3,Return a dict of the errors obtained on models that were run with each value from a PermuteChoice variable.,.,1,20
+val-899-f0a9ced623,Generate stream definition based on,.,1,5
+val-900-32f990e725,Deletes temporary system objects/files.,.,1,7
+val-901-4544805525,"If there are any models that haven't been updated in a while, consider them dead, and mark them as hidden in our resultsDB. We also change the paramsHash and particleHash of orphaned models so that we can re-generate that particle and/or model again if we desire.",.,1,54
+val-902-5c022c1830,"Periodically, check to see if we should remove a certain field combination from evaluation (because it is doing so poorly) or move on to the next sprint (add in more fields).",.,1,37
+val-903-da32220d53,"Test if it's OK to exit this worker. This is only called when we run out of prospective new models to evaluate. This method sees if all models have matured yet. If not, it will sleep for a bit and return False. This will indicate to the hypersearch worker that we should keep running, and check again later. This gives this worker a chance to pick up and adopt any model which may become orphaned by another worker before it matures.",.,1,89
+val-904-851060d559,Run the given model.,.,1,5
+val-905-22b1d1fcdc,"Escape commas, tabs, newlines and dashes in a string",.,1,11
+val-906-0c90fc0261,Return true if the engine services are running,.,1,8
+val-907-c7bc0c2542,"Starts a swarm, given an dictionary configuration. @param swarmConfig {dict} A complete [swarm description]( object. @param outDir {string} Optional path to write swarm details (defaults to current working directory). @param outputLabel {string} Optional label for output (defaults to ""default""). @param permWorkDir {string} Optional location of working directory (defaults to current working directory). @param verbosity {int} Optional (1,2,3) increasing verbosity of output.",.,1,100
+val-908-6567adeb43,"Starts a swarm, given a path to a JSON file containing configuration.",.,1,14
+val-909-0c5e6e5792,"Starts a swarm, given a path to a permutations.py script.",.,1,14
+val-910-35a6a8f354,Back up a file,.,1,4
+val-911-0616d2de5a,Creates an iterator that returns ModelInfo elements for the given modelIDs,.,1,11
+val-912-4f94a04847,Pick up the latest search from a saved jobID and monitor it to completion,.,1,14
+val-913-7bdd2eca23,Launch worker processes to execute the given command line,.,1,9
+val-914-77ba83209a,Instantiates a _HyperSearchJob instance from info saved in file,.,1,9
+val-915-c2dc325017,Saves the given _HyperSearchJob instance's jobID to file,.,1,8
+val-916-307ed04299,Loads a saved jobID from file,.,1,6
+val-917-a1d23e97b7,Returns filepath where to store HyperSearch JobID,.,1,7
+val-918-ebd2bf908f,Emit model info to csv file,.,1,6
+val-919-d0484be338,"Backs up old report csv file; - opens the report csv file in append or overwrite mode (per self.__replaceReport); - emits column fields; - sets up self.__sortedVariableNames, self.__csvFileObj, self.__backupCSVPath, and self.__reportCSVPath",.,1,49
+val-920-3faa9b81b7,,.,1,0
+val-921-b4da4b53b6,Queuries DB for model IDs of all currently instantiated models associated with this HyperSearch job.,.,1,16
+val-922-48138878b9,Constructs a dictionary of HyperSearch parameters suitable for converting to json and passing as the params argument to ClientJobsDAO.jobInsert(),.,1,23
+val-923-48a0a420bb,Retrives the optimization key name and optimization function.,.,1,9
+val-924-f9741a57b6,,.,1,0
+val-925-10bfe64204,,.,1,0
+val-926-1dc38e4bf4,Unwraps self.__rawInfo.params into the equivalent python dictionary and caches it in self.__cachedParams. Returns the unwrapped params,.,1,23
+val-927-89baaeb67e,Retrives a dictionary of metrics that combines all report and optimization metrics,.,1,12
+val-928-6ddc216c5c,Unwraps self.__rawInfo.results and caches it in self.__cachedResults; Returns the unwrapped params,.,1,18
+val-929-db98c0cd24,Returns the next n values for the distribution as a list.,.,1,12
+val-930-c97c80176c,Returns the periodic checks to see if the model should continue running.,.,1,13
+val-931-d8b26bbbbc,Open the underlying file stream This only supports 'file://' prefixed paths.,.,1,17
+val-932-d2a178aa80,Returns combined data from all sources (values only).,.,1,11
+val-933-f6619dd2a2,Iterates through stream to calculate total records after aggregation. This will alter the bookmark state.,.,1,17
+val-934-7f77104cc7,TODO: This method needs to be enhanced to get the stats on the *aggregated* records.,.,1,19
+val-935-6797ba3f15,Return a pattern for a number.,.,1,7
+val-936-2d05732bd9,Add noise to pattern.,.,1,5
+val-937-39aaa46b5c,Return the set of pattern numbers that match a bit.,.,1,11
+val-938-f4facf95ca,"Return a map from number to matching on bits, for all numbers that match a set of bits.",.,1,20
+val-939-5926f252e3,Generates set of random patterns.,.,1,6
+val-940-b76a8b1877,Gets a value of `w` for use in generating a pattern.,.,1,14
+val-941-3b3590eb00,Generates set of consecutive patterns.,.,1,6
+val-942-9b3c5068d6,Return the inference value from one input sample. The actual learning happens in compute().,.,1,18
+val-943-179a17a012,"Perform inference for a single step. Given an SDR input and a weight matrix, return a predicted distribution.",.,1,21
+val-944-8b75170f7f,Calculate error signal,.,1,3
+val-945-d0166eef16,Sort in memory chunk of records,.,1,6
+val-946-211133f5fa,Merge sorted chunk files into a sorted output file,.,1,9
+val-947-7c7300ed70,"Feeds input record through TM, performing inference and learning. Updates member variables with new state.",.,1,18
+val-948-c278c4450e,Deserialize from proto instance.,.,1,5
+val-949-74310c26dc,Populate serialization proto instance.,.,1,5
+val-950-3c90c1eeb0,"profiling performance of TemporalMemory (TM) using the python cProfile module and ordered by cumulative time, see how to run on command-line above.",.,1,28
+val-951-5deaafe380,See `nupic.encoders.base.Encoder` for more information.,.,1,14
+val-952-5556303f61,Returns coordinate for given GPS position.,.,1,7
+val-953-09b7135323,Returns radius for given speed.,.,1,6
+val-954-9b40e6b7c6,This method returns search description. See the following file for the schema of the dictionary this method returns: py/nupic/swarming/exp_generator/experimentDescriptionSchema.json,.,1,32
+val-955-cc2bed6d5f,See method description in base.py,.,1,7
+val-956-34f3791792,Read serialized object from file.,.,1,6
+val-957-db5af5c786,Write serialized object to file.,.,1,6
+val-958-5314de859b,param proto: capnp TwoGramModelProto message reader,.,1,7
+val-959-b7c143a77a,param proto: capnp TwoGramModelProto message builder,.,1,7
+val-960-905c9e7c14,Decorator for functions that require anomaly models.,.,1,8
+val-961-92b973bfc2,"Remove labels from the anomaly classifier within this model. Removes all records if ``labelFilter==None``, otherwise only removes the labels equal to ``labelFilter``.",.,1,36
+val-962-9c92fe1812,Add labels from the anomaly classifier within this model.,.,1,10
+val-963-4d94c84fa2,Get labels from the anomaly classifier within this model.,.,1,10
+val-964-38dade8807,inputRecord - dict containing the input to the sensor,.,1,9
+val-965-6a4169931c,inputRecord - dict containing the input to the sensor,.,1,9
+val-966-a56a2aa421,"Compute Anomaly score, if required",.,1,6
+val-967-07caa46d32,"Remove entries with 0 likelihood or likelihood less than minLikelihoodThreshold, but don't leave an empty dict.",.,1,18
+val-968-9417b9e7bd,Only returns data for a stat called ``numRunCalls``. :return,.,1,15
+val-969-221fe6a670,Returns reference to the network's Classifier region,.,1,7
+val-970-988f044488,Create a CLA network and return it.,.,1,8
+val-971-2e64ccf660,param proto: capnp HTMPredictionModelProto message builder,.,1,7
+val-972-abba824e41,param proto: capnp HTMPredictionModelProto message reader,.,1,7
+val-973-2851eaa115,[virtual method override] This method is called during serialization with an external directory path that can be used to bypass pickle for saving large binary states.,.,1,29
+val-974-695998a61b,[virtual method override] This method is called during deserialization (after __setstate__) with an external directory path that can be used to bypass pickle for loading large binary states.,.,1,33
+val-975-c1ae4dc963,Attaches an 'AnomalyClassifier' region to the network. Will remove current 'AnomalyClassifier' region if it exists.,.,1,21
+val-976-64c7e768db,extraDataDir: Model's extra data directory path Returns: Absolute directory path for saving CLA Network,.,1,16
+val-977-51102d189c,Mangles the given mangled (private) member name; a mangled member name is one whose name begins with two or more underscores and ends with one or zero underscores.,.,1,32
+val-978-7bab0d59fd,"Set the radius, resolution and range. These values are updated when minval and/or maxval change.",.,1,20
+val-979-e9087a8871,TODO: document,.,1,3
+val-980-40dc9c693d,[overrides nupic.encoders.scalar.ScalarEncoder.getBucketIndices],.,1,12
+val-981-6b99ffdb83,[overrides nupic.encoders.scalar.ScalarEncoder.encodeIntoArray],.,1,12
+val-982-266d8a645f,[overrides nupic.encoders.scalar.ScalarEncoder.getBucketInfo],.,1,12
+val-983-bb0829a712,[overrides nupic.encoders.scalar.ScalarEncoder.topDownCompute],.,1,12
+val-984-40f3629227,Record the best score for a swarm's generation index (x) Returns list of swarmIds to terminate.,.,1,19
+val-985-f346063efc,See comments in base class.,.,1,6
+val-986-9f90774dab,See comments in base class.,.,1,6
+val-987-b40896d71c,See comments in base class.,.,1,6
+val-988-884ee61603,See comments in base class.,.,1,6
+val-989-53c0bf08bf,See comments in base class.,.,1,6
+val-990-78a8982f64,See comments in base class.,.,1,6
+val-991-3edfcc0da6,See comments in base class.,.,1,6
+val-992-265d325a73,See comments in base class.,.,1,6
+val-993-58c773764b,See comments in base class.,.,1,6
+val-994-337268a0cf,See comments in base class.,.,1,6
+val-995-3e7235ed06,Setup our resultsPerChoice history based on the passed in resultsPerChoice.,.,1,11
+val-996-c7aed86164,See comments in base class.,.,1,6
+val-997-b513a3e700,See comments in base class.,.,1,6
+val-998-de643464d0,Return a dict that can be used to construct this encoder. This dict can be passed directly to the addMultipleEncoders() method of the multi encoder.,.,1,29
+val-999-5ad61f8606,Translates the given metrics value to JSON string,.,1,8

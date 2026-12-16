@@ -1,0 +1,7 @@
+config,batch_size,target_width,decoder_input_width,label_width,loss_valid_tokens,pad_labels,rows_with_exactly_one_eos,shift_contract_ok,eos_preserved
+ast_only,2,38,37,37,67,7,2,True,True
+ast_only,2,64,63,63,86,40,2,True,True
+ast_only,2,64,63,63,126,0,2,True,True
+ast_dataflow,2,38,37,37,67,7,2,True,True
+ast_dataflow,2,64,63,63,86,40,2,True,True
+ast_dataflow,2,64,63,63,126,0,2,True,True

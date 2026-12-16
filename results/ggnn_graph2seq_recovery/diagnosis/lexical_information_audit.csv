@@ -1,0 +1,3 @@
+variant,graphs_audited,node_tokens_nonempty,node_token_unk_count,node_token_unk_pct,target_tokens,target_unk_count,target_unk_pct,identifier_count,identifier_unk_count,identifier_unk_pct,identifier_subtoken_recoverable_count,identifier_subtoken_recoverable_pct
+ast_only,100,3402,821,24.13286302175191,2606,47,1.8035303146584805,2657,539,20.286036883703424,2467,92.84907790741438
+ast_dataflow,100,3402,821,24.13286302175191,2606,47,1.8035303146584805,2657,539,20.286036883703424,2467,92.84907790741438

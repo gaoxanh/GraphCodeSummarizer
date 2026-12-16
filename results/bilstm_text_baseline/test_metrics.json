@@ -1,0 +1,19 @@
+{
+  "model": "BiLSTM + Bahdanau Attention + GRU",
+  "test_samples": 20868,
+  "BLEU_4": 0.000253302713042369,
+  "METEOR": 0.06939015628804428,
+  "ROUGE_1": 0.17006216024010695,
+  "ROUGE_2": 0.031454379973233366,
+  "ROUGE_L": 0.15639736396046552,
+  "EOS_termination_rate": 0.9799214107724746,
+  "unique_prediction_rate": 0.2088364960705386,
+  "top1_prediction_share": 0.025397738163695612,
+  "mean_prediction_length": 9.902865631589036,
+  "mean_reference_length": 25.218899750814643,
+  "empty_prediction_rate": 0.0023480927736246886,
+  "checkpoint_epoch": 3,
+  "checkpoint_val_loss": 5.027049704383408,
+  "inference_minutes": 64.84675678809484,
+  "metric_protocol": "NLTK corpus BLEU-4 with smoothing method1; mean sentence METEOR; mean sentence ROUGE F1 with stemming"
+}

@@ -1,0 +1,47 @@
+{
+  "configs": [
+    "ast_only",
+    "ast_dataflow"
+  ],
+  "max_val_batches": 200,
+  "audit_batch_size": 4,
+  "graph_rows": 1600,
+  "batch_rows": 400,
+  "attention_rows": 12800,
+  "representation_summary": {
+    "ast_dataflow": {
+      "mean_pairwise_cosine": 0.6121231783181429,
+      "mean_pairwise_distance": 0.38787681961432097,
+      "centered_mean_dim_std": 0.4797958515584469,
+      "effective_rank": 6.301719109416008
+    },
+    "ast_only": {
+      "mean_pairwise_cosine": 0.6334343128651381,
+      "mean_pairwise_distance": 0.36656568935140965,
+      "centered_mean_dim_std": 0.46108773853629825,
+      "effective_rank": 6.394345277547837
+    }
+  },
+  "batch_summary": {
+    "ast_dataflow": {
+      "nearest_centroid_cosine": 0.9957328394055367,
+      "graph_repr_mean_norm": 13.194355053901672
+    },
+    "ast_only": {
+      "nearest_centroid_cosine": 0.9959249722957612,
+      "graph_repr_mean_norm": 13.016014094352721
+    }
+  },
+  "attention_summary": {
+    "ast_dataflow": {
+      "attention_entropy_norm": 0.900678241616115,
+      "attention_max_weight": 0.03841417387866386,
+      "attention_top5_mass": 0.18945516130464968
+    },
+    "ast_only": {
+      "attention_entropy_norm": 0.8954355475306511,
+      "attention_max_weight": 0.040370827312945036,
+      "attention_top5_mass": 0.19808996796258727
+    }
+  }
+}

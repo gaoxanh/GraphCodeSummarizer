@@ -1,0 +1,3 @@
+﻿variant,paired_samples,17C_unique_ratio_pct,18C_unique_ratio_pct,17C_top1_share_pct,18C_top1_share_pct,17C_entropy_bits,18C_entropy_bits,17C_mean_jaccard,18C_mean_jaccard
+AST-only,100,5.0,1.0,66.0,100.0,1.2409478178003817,-0.0,0.9414141414141414,1.0
+AST + Data Flow,100,2.0,5.0,89.0,39.0,0.499915958164528,2.030091145562815,0.9258333333333333,0.692953823953824

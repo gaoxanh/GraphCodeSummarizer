@@ -1,0 +1,14 @@
+{
+  "checkpoint_epoch": 10,
+  "n_samples": 1000,
+  "BLEU4": 3.7108652615710705e-15,
+  "ROUGE1": 0.0,
+  "ROUGE2": 0.0,
+  "ROUGEL": 0.0,
+  "unique_prediction_rate": 0.001,
+  "top1_prediction_share": 1.0,
+  "prediction_entropy_bits": -1.4428232973175175e-12,
+  "mean_prediction_tokens": 1.0,
+  "mean_reference_tokens": 15.858,
+  "empty_prediction_rate": 0.0
+}

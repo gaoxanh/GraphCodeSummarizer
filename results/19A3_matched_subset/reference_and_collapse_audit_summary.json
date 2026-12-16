@@ -1,0 +1,13 @@
+{
+  "n_common_test_ids": 20868,
+  "reference_equal_bilstm_ast_rate": 0.0040253018976423235,
+  "reference_equal_bilstm_astdf_rate": 0.0040253018976423235,
+  "bilstm_mean_reference_tokens": 14.487636572742955,
+  "ast_mean_reference_tokens": 14.121477860839564,
+  "jsonl_mean_reference_tokens": 14.495543415756181,
+  "ast_unique_prediction_rate": 9.584052137243626e-05,
+  "astdf_unique_prediction_rate": 9.584052137243626e-05,
+  "ast_top1_share": 0.6621621621621622,
+  "astdf_top1_share": 0.6928311290013418,
+  "ast_astdf_exact_prediction_agreement": 0.9619513130151428
+}

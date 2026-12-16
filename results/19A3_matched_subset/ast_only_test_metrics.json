@@ -1,0 +1,20 @@
+{
+  "BLEU_4": 0.0035280722297188847,
+  "METEOR": 0.10423848008794552,
+  "ROUGE_1": 0.1418751860011305,
+  "ROUGE_2": 0.023071975555135578,
+  "ROUGE_L": 0.13308160054005527,
+  "unique_prediction_rate": 9.584052137243626e-05,
+  "top1_prediction_share": 0.6621621621621622,
+  "mean_prediction_length": 7.0,
+  "mean_reference_length": 14.121477860839564,
+  "empty_prediction_rate": 0.0,
+  "model": "Graph2Seq ast_only",
+  "graph_config": "ast_only",
+  "test_samples": 20868,
+  "checkpoint_epoch": 3,
+  "checkpoint_val_loss": 5.691968871467209,
+  "EOS_termination_rate": 1.0,
+  "inference_minutes": 3.5907999833424884,
+  "metric_protocol": "NLTK corpus BLEU-4 smoothing method1; mean sentence METEOR; mean sentence ROUGE F1 with stemming"
+}

@@ -1,0 +1,4 @@
+split,sampled_examples,mean_summary_tokens,median_summary_tokens,p95_summary_tokens,UNK_rate_pct,unique_target_tokens,total_non_special_tokens
+train,200,26.775,21.0,62.0,1.3071895424836601,792,5355
+val,200,43.465,60.0,62.0,1.8175543540779937,969,8693
+test,200,28.045,18.0,62.0,1.3727937243715458,885,5609
