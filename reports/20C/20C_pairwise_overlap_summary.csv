@@ -1,0 +1,16 @@
+split_pair,fingerprint,unique_hashes_a,unique_hashes_b,shared_unique_hashes,rows_a_affected,rows_b_affected
+train-val,Raw code – exact,388605,21410,0,0,0
+train-val,Raw code – normalized,388605,21410,0,0,0
+train-val,Cleaned code – exact,388594,21410,0,0,0
+train-val,Cleaned code – normalized,388594,21410,0,0,0
+train-val,Summary – normalized,367373,20647,280,611,343
+train-test,Raw code – exact,388605,20869,0,0,0
+train-test,Raw code – normalized,388605,20869,0,0,0
+train-test,Cleaned code – exact,388594,20869,0,0,0
+train-test,Cleaned code – normalized,388594,20869,0,0,0
+train-test,Summary – normalized,367373,20186,405,660,485
+val-test,Raw code – exact,21410,20869,0,0,0
+val-test,Raw code – normalized,21410,20869,0,0,0
+val-test,Cleaned code – exact,21410,20869,0,0,0
+val-test,Cleaned code – normalized,21410,20869,0,0,0
+val-test,Summary – normalized,20647,20186,20,29,22

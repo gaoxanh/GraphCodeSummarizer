@@ -1,0 +1,26 @@
+[
+  {
+    "split": "train",
+    "requested": 1000,
+    "success": 999,
+    "failed": 1,
+    "ast_file": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/graph_data/pilot/train_ast_only.jsonl",
+    "ast_dataflow_file": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/graph_data/pilot/train_ast_dataflow.jsonl"
+  },
+  {
+    "split": "val",
+    "requested": 200,
+    "success": 200,
+    "failed": 0,
+    "ast_file": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/graph_data/pilot/val_ast_only.jsonl",
+    "ast_dataflow_file": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/graph_data/pilot/val_ast_dataflow.jsonl"
+  },
+  {
+    "split": "test",
+    "requested": 200,
+    "success": 200,
+    "failed": 0,
+    "ast_file": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/graph_data/pilot/test_ast_only.jsonl",
+    "ast_dataflow_file": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/graph_data/pilot/test_ast_dataflow.jsonl"
+  }
+]

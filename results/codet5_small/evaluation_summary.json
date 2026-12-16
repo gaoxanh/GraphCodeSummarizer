@@ -1,0 +1,11 @@
+{
+  "model": "Salesforce/codet5-small",
+  "train_samples": 29863,
+  "validation_samples": 1994,
+  "original_test_samples": 20868,
+  "empty_test_targets": 32,
+  "evaluated_test_samples": 20836,
+  "unique_prediction_rate": 0.9333365329237857,
+  "top1_prediction_share": 0.002879631407179881,
+  "checkpoint": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/checkpoints/codet5_small/best_model"
+}

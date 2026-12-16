@@ -1,0 +1,57 @@
+{
+  "created_by": "Note 14",
+  "graph_root": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/pyg_graph_dataset",
+  "vocab_dir": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/pyg_graph_dataset/metadata/vocab",
+  "batch_size_default": 32,
+  "seed": 42,
+  "streaming": true,
+  "one_shard_at_a_time": true,
+  "batch_buffer_crosses_shard_boundaries": true,
+  "node_type_source_of_truth": "Note 11 metadata/node_type_vocab.json",
+  "node_type_ids_preserved": true,
+  "node_type_padding_idx": 0,
+  "node_type_embedding_rows": 133,
+  "node_token_vocab_size": 50000,
+  "target_vocab_size": 30000,
+  "summary_tokenizer": "same regex as Note 13 Fixed",
+  "edge_types": {
+    "Child": 0,
+    "Parent": 1,
+    "NextToken": 2,
+    "LastWrite": 3
+  },
+  "ast_only_contains_lastwrite": false,
+  "target_padding_id": 0,
+  "smoke_results": {
+    "ast_only": {
+      "graphs": 32,
+      "nodes": 5709,
+      "edges": 11788,
+      "target_shape": [
+        32,
+        183
+      ],
+      "edge_types_present": [
+        0,
+        1,
+        2
+      ]
+    },
+    "ast_dataflow": {
+      "graphs": 32,
+      "nodes": 5709,
+      "edges": 12571,
+      "target_shape": [
+        32,
+        183
+      ],
+      "edge_types_present": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "smoke_sample_ids_aligned": true
+}

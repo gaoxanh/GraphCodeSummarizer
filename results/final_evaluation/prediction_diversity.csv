@@ -1,0 +1,5 @@
+Model,N,Unique predictions,Unique prediction rate,Top-1 prediction share,Empty prediction rate,Most common prediction
+BiLSTM,20836,4356,0.20906124016125935,0.025388750239969286,0.002351698982530236,returns a list of all the given ids .
+Graph2Seq_AST,20836,2,9.59877135726627e-05,0.6620272605106546,0.0,return the given of the given .
+Graph2Seq_AST_DataFlow,20836,2,9.59877135726627e-05,0.692791322710693,0.0,return the given of the given .
+CodeT5,20836,19447,0.9333365329237857,0.002879631407179881,0.0,Main entry point.

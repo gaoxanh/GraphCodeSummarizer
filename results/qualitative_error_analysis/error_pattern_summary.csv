@@ -1,0 +1,5 @@
+model,empty_outputs,one_word_outputs,over_25_words,generic_phrase_rate,unique_outputs,most_common_output,most_common_output_share
+BiLSTM,49,80,45,0.1887598387406412,4356,returns a list of all the given ids .,0.025388750239969286
+Graph2Seq_AST,0,0,0,0.0,2,return the given of the given .,0.6620272605106546
+Graph2Seq_AST_DF,0,0,0,0.0,2,return the given of the given .,0.692791322710693
+CodeT5,0,103,11,0.0760702630063352,19447,Main entry point.,0.002879631407179881

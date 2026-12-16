@@ -1,0 +1,3315 @@
+sample_id,source_code,num_nodes,num_edges,num_control_nodes,num_function_nodes,num_class_nodes,num_call_nodes,num_lastwrite,code_structure_score,dataflow_score,case_candidate_score,reference,BiLSTM_prediction,Graph2Seq_AST_prediction,Graph2Seq_AST_DF_prediction,CodeT5_prediction
+test-2845-bb79ff9ba6,"def compare(self, other, report_missing=True, report_difference=False, show=10, orderby=None, column_names=None):
+    if column_names is None:
+        column_names = self.get_column_names(virtual=False)
+        for other_column_name in other.get_column_names(virtual=False):
+            if other_column_name not in column_names:
+                column_names.append(other_column_name)
+    different_values = []
+    missing = []
+    type_mismatch = []
+    meta_mismatch = []
+    assert len(self) == len(other)
+    if orderby:
+        index1 = np.argsort(self.columns[orderby])
+        index2 = np.argsort(other.columns[orderby])
+    for column_name in column_names:
+        if column_name not in self.get_column_names(virtual=False):
+            missing.append(column_name)
+            if report_missing:
+                print('%s missing from this DataFrame' % column_name)
+        elif column_name not in other.get_column_names(virtual=False):
+            missing.append(column_name)
+            if report_missing:
+                print('%s missing from other DataFrame' % column_name)
+        else:
+            ucd1 = self.ucds.get(column_name)
+            ucd2 = other.ucds.get(column_name)
+            if ucd1 != ucd2:
+                print('ucd mismatch : %r vs %r for %s' % (ucd1, ucd2, column_name))
+                meta_mismatch.append(column_name)
+            unit1 = self.units.get(column_name)
+            unit2 = other.units.get(column_name)
+            if unit1 != unit2:
+                print('unit mismatch : %r vs %r for %s' % (unit1, unit2, column_name))
+                meta_mismatch.append(column_name)
+            type1 = self.dtype(column_name)
+            if type1 != str_type:
+                type1 = type1.type
+            type2 = other.dtype(column_name)
+            if type2 != str_type:
+                type2 = type2.type
+            if type1 != type2:
+                print('different dtypes: %s vs %s for %s' % (self.dtype(column_name), other.dtype(column_name), column_name))
+                type_mismatch.append(column_name)
+            else:
+                a = self.evaluate(column_name)
+                b = other.evaluate(column_name)
+                if orderby:
+                    a = a[index1]
+                    b = b[index2]
+
+                def normalize(ar):
+                    if ar.dtype == str_type:
+                        return ar
+                    if ar.dtype.kind == 'f' and hasattr(ar, 'mask'):
+                        mask = ar.mask
+                        ar = ar.copy()
+                        ar[mask] = np.nan
+                    if ar.dtype.kind in 'SU':
+                        if hasattr(ar, 'mask'):
+                            data = ar.data
+                        else:
+                            data = ar
+                        values = [value.strip() for value in data.tolist()]
+                        if hasattr(ar, 'mask'):
+                            ar = np.ma.masked_array(values, ar.mask)
+                        else:
+                            ar = np.array(values)
+                    return ar
+
+                def equal_mask(a, b):
+                    a = normalize(a)
+                    b = normalize(b)
+                    boolean_mask = a == b
+                    if self.dtype(column_name) != str_type and self.dtype(column_name).kind == 'f':
+                        boolean_mask |= np.isnan(a) & np.isnan(b)
+                    return boolean_mask
+                boolean_mask = equal_mask(a, b)
+                all_equal = np.all(boolean_mask)
+                if not all_equal:
+                    count = np.sum(~boolean_mask)
+                    print('%s does not match for both DataFrames, %d rows are diffent out of %d' % (column_name, count, len(self)))
+                    different_values.append(column_name)
+                    if report_difference:
+                        indices = np.arange(len(self))[~boolean_mask]
+                        values1 = self.columns[column_name][:][~boolean_mask]
+                        values2 = other.columns[column_name][:][~boolean_mask]
+                        print('\tshowing difference for the first 10')
+                        for i in range(min(len(values1), show)):
+                            try:
+                                diff = values1[i] - values2[i]
+                            except:
+                                diff = 'does not exists'
+                            print('%s[%d] == %s != %s other.%s[%d] (diff = %s)' % (column_name, indices[i], values1[i], values2[i], column_name, indices[i], diff))
+    return (different_values, missing, type_mismatch, meta_mismatch)",868,1770,26,3,0,56,0,9.0,138,14.934473933130691,"Compare two DataFrames and report their difference, use with care for large DataFrames",returns the value of the given object .,return a list of the given .,return the given of the given .,Compare two DataFrame.
+test-2756-e5b17f1999,"def limits(self, expression, value=None, square=False, selection=None, delay=False, shape=None):
+    if expression == []:
+        return [] if shape is None else ([], [])
+    waslist, [expressions] = vaex.utils.listify(expression)
+    expressions = _ensure_strings_from_expressions(expressions)
+    selection = _ensure_strings_from_expressions(selection)
+    if value is None:
+        value = '99.73%'
+    if _is_limit(value) or not _issequence(value):
+        values = (value,) * len(expressions)
+    else:
+        values = value
+    initial_expressions, initial_values = (expressions, values)
+    expression_values = dict()
+    expression_shapes = dict()
+    for i, (expression, value) in enumerate(zip(expressions, values)):
+        if _issequence(expression):
+            expressions = expression
+            nested = True
+        else:
+            expressions = [expression]
+            nested = False
+        if _is_limit(value) or not _issequence(value):
+            values = (value,) * len(expressions)
+        else:
+            values = value
+        for j, (expression, value) in enumerate(zip(expressions, values)):
+            if shape is not None:
+                if _issequence(shape):
+                    shapes = shape
+                else:
+                    shapes = (shape,) * (len(expressions) if nested else len(initial_expressions))
+            shape_index = j if nested else i
+            if not _is_limit(value):
+                expression_values[expression, value] = None
+            if self.is_category(expression):
+                N = self._categories[_ensure_string_from_expression(expression)]['N']
+                expression_shapes[expression] = min(N, shapes[shape_index] if shape is not None else default_shape)
+            else:
+                expression_shapes[expression] = shapes[shape_index] if shape is not None else default_shape
+    limits_list = []
+    for expression, value in expression_values.keys():
+        if self.is_category(expression):
+            N = self._categories[_ensure_string_from_expression(expression)]['N']
+            limits = [-0.5, N - 0.5]
+        elif isinstance(value, six.string_types):
+            if value == 'minmax':
+                limits = self.minmax(expression, selection=selection, delay=True)
+            else:
+                match = re.match('([\\d.]*)(\\D*)', value)
+                if match is None:
+                    raise ValueError('do not understand limit specifier %r, examples are 90%, 3sigma')
+                else:
+                    number, type = match.groups()
+                    import ast
+                    number = ast.literal_eval(number)
+                    type = type.strip()
+                    if type in ['s', 'sigma']:
+                        limits = self.limits_sigma(number)
+                    elif type in ['ss', 'sigmasquare']:
+                        limits = self.limits_sigma(number, square=True)
+                    elif type in ['%', 'percent']:
+                        limits = self.limits_percentage(expression, number, delay=False)
+                    elif type in ['%s', '%square', 'percentsquare']:
+                        limits = self.limits_percentage(expression, number, square=True, delay=True)
+        elif value is None:
+            limits = self.limits_percentage(expression, square=square, delay=True)
+        else:
+            limits = value
+        limits_list.append(limits)
+        if limits is None:
+            raise ValueError('limit %r not understood' % value)
+        expression_values[expression, value] = limits
+        logger.debug('!!!!!!!!!! limits: %r %r', limits, np.array(limits).shape)
+
+        @delayed
+        def echo(limits):
+            logger.debug('>>>>>>>> limits: %r %r', limits, np.array(limits).shape)
+        echo(limits)
+    limits_list = delayed_args(*limits_list)
+
+    @delayed
+    def finish(limits_list):
+        limits_outer = []
+        shapes_list = []
+        for expression, value in zip(initial_expressions, initial_values):
+            if _issequence(expression):
+                expressions = expression
+                waslist2 = True
+            else:
+                expressions = [expression]
+                waslist2 = False
+            if _is_limit(value) or not _issequence(value):
+                values = (value,) * len(expressions)
+            else:
+                values = value
+            limits = []
+            shapes = []
+            for expression, value in zip(expressions, values):
+                if not _is_limit(value):
+                    value = expression_values[expression, value]
+                    if not _is_limit(value):
+                        value = value.get()
+                limits.append(value)
+                shapes.append(expression_shapes[expression])
+            if waslist2:
+                limits_outer.append(limits)
+                shapes_list.append(shapes)
+            else:
+                limits_outer.append(limits[0])
+                shapes_list.append(shapes[0])
+        if shape:
+            return (vaex.utils.unlistify(waslist, limits_outer), vaex.utils.unlistify(waslist, shapes_list))
+        else:
+            return vaex.utils.unlistify(waslist, limits_outer)
+    return self._delay(delay, finish(limits_list))",995,2043,30,3,0,66,0,9.0,127,14.852030263919616,"Calculate the [min, max] range for expression, as described by value, which is '99.7%' by default.",set the value of the given value .,return a list of the given .,return a list of the given .,Returns a list of limits for the given expression.
+test-11111-e2b8984f03,"def calculate_cache_access(self):
+    element_size = self.kernel.datatypes_size[self.kernel.datatype]
+    results = {'dimensions': {}}
+
+    def sympy_compare(a, b):
+        c = 0
+        for i in range(min(len(a), len(b))):
+            s = a[i] - b[i]
+            if sympy.simplify(s > 0):
+                c = -1
+            elif sympy.simplify(s == 0):
+                c = 0
+            else:
+                c = 1
+            if c != 0:
+                break
+        return c
+    accesses = defaultdict(list)
+    sympy_accesses = defaultdict(list)
+    for var_name in self.kernel.variables:
+        for r in self.kernel.sources.get(var_name, []):
+            if r is None:
+                continue
+            accesses[var_name].append(r)
+            sympy_accesses[var_name].append(self.kernel.access_to_sympy(var_name, r))
+        for w in self.kernel.destinations.get(var_name, []):
+            if w is None:
+                continue
+            accesses[var_name].append(w)
+            sympy_accesses[var_name].append(self.kernel.access_to_sympy(var_name, w))
+        accesses[var_name].sort(key=cmp_to_key(sympy_compare), reverse=True)
+    results['accesses'] = accesses
+    results['sympy_accesses'] = sympy_accesses
+    for dimension in range(1, len(list(self.kernel.get_loop_stack())) + 1):
+        results['dimensions'][dimension] = {}
+        slices = defaultdict(list)
+        slices_accesses = defaultdict(list)
+        for var_name in accesses:
+            for a in accesses[var_name]:
+                slice_id = tuple([var_name, tuple(a[:-dimension])])
+                slices[slice_id].append(a)
+                slices_accesses[slice_id].append(self.kernel.access_to_sympy(var_name, a))
+        results['dimensions'][dimension]['slices'] = slices
+        results['dimensions'][dimension]['slices_accesses'] = slices_accesses
+        slices_distances = defaultdict(list)
+        for k, v in slices_accesses.items():
+            for i in range(1, len(v)):
+                slices_distances[k].append((v[i] - v[i - 1]).simplify())
+        results['dimensions'][dimension]['slices_distances'] = slices_distances
+        for dist in chain(*slices_distances.values()):
+            if any([s not in self.kernel.constants.keys() for s in dist.free_symbols]):
+                raise ValueError('Some distances are not based on constants: ' + str(dist))
+        slices_sum = sum([sum(dists) for dists in slices_distances.values()])
+        results['dimensions'][dimension]['slices_sum'] = slices_sum
+
+        def FuckedUpMax(*args):
+            if len(args) == 1:
+                return args[0]
+            args = [a.expand() for a in args]
+            max_symbols = max([len(a.free_symbols) for a in args])
+            args = list(filter(lambda a: len(a.free_symbols) == max_symbols, args))
+            if max_symbols == 0:
+                return sympy.Max(*args)
+            max_coeffs = 0
+            for a in args:
+                for s in a.free_symbols:
+                    max_coeffs = max(max_coeffs, len(sympy.Poly(a, s).all_coeffs()))
+
+            def coeff_filter(a):
+                return max(0, 0, *[len(sympy.Poly(a, s).all_coeffs()) for s in a.free_symbols]) == max_coeffs
+            args = list(filter(coeff_filter, args))
+            m = sympy.Max(*args)
+            return m
+        slices_max = FuckedUpMax(sympy.Integer(0), *[FuckedUpMax(*dists) for dists in slices_distances.values()])
+        results['dimensions'][dimension]['slices_max'] = slices_max
+        slices_count = len(slices_accesses)
+        results['dimensions'][dimension]['slices_count'] = slices_count
+        cache_requirement_bytes = (slices_sum + slices_max * slices_count) * element_size
+        results['dimensions'][dimension]['cache_requirement_bytes'] = cache_requirement_bytes
+        csim = self.machine.get_cachesim(self._args.cores)
+        results['dimensions'][dimension]['caches'] = {}
+        for cl in csim.levels(with_mem=False):
+            cache_equation = sympy.Eq(cache_requirement_bytes, cl.size())
+            if len(self.kernel.constants.keys()) <= 1:
+                inequality = sympy.solve(sympy.LessThan(cache_requirement_bytes, cl.size()), *self.kernel.constants.keys())
+            else:
+                inequality = sympy.LessThan(cache_requirement_bytes, cl.size())
+            try:
+                eq = sympy.solve(inequality, *self.kernel.constants.keys(), dict=True)
+            except NotImplementedError:
+                eq = None
+            results['dimensions'][dimension]['caches'][cl.name] = {'cache_size': cl.size(), 'equation': cache_equation, 'lt': inequality, 'eq': eq}
+    return results",1082,2225,24,4,0,83,0,9.0,116,14.762173934797756,Apply layer condition model to calculate cache accesses.,returns the list of all the items in the given list .,return a list of the given .,return the given of the given .,Calculate the accesses and slices.
+test-10136-82ca5c3a3e,"def _poly(self, clade, merge_compressed):
+    from .branch_len_interpolator import BranchLenInterpolator
+    zero_branch_slope = self.gtr.mu * self.seq_len
+
+    def _c_gain(t, n1, n2, parent):
+        cg2 = n2.branch_length_interpolator(parent.time_before_present - n2.time_before_present) - n2.branch_length_interpolator(t - n2.time_before_present)
+        cg1 = n1.branch_length_interpolator(parent.time_before_present - n1.time_before_present) - n1.branch_length_interpolator(t - n1.time_before_present)
+        cg_new = -zero_branch_slope * (parent.time_before_present - t)
+        return -(cg2 + cg1 + cg_new)
+
+    def cost_gain(n1, n2, parent):
+        try:
+            cg = sciopt.minimize_scalar(_c_gain, bounds=[max(n1.time_before_present, n2.time_before_present), parent.time_before_present], method='Bounded', args=(n1, n2, parent))
+            return (cg['x'], -cg['fun'])
+        except:
+            self.logger('TreeTime._poly.cost_gain: optimization of gain failed', 3, warn=True)
+            return (parent.time_before_present, 0.0)
+
+    def merge_nodes(source_arr, isall=False):
+        mergers = np.array([[cost_gain(n1, n2, clade) if i1 < i2 else (0.0, -1.0) for i1, n1 in enumerate(source_arr)] for i2, n2 in enumerate(source_arr)])
+        LH = 0
+        while len(source_arr) > 1 + int(isall):
+            new_positions = mergers[:, :, 0]
+            cost_gains = mergers[:, :, 1]
+            np.fill_diagonal(cost_gains, -100000000000.0)
+            idxs = np.unravel_index(cost_gains.argmax(), cost_gains.shape)
+            if idxs[0] == idxs[1] or cost_gains.max() < 0:
+                self.logger('TreeTime._poly.merge_nodes: node is not fully resolved ' + clade.name, 4)
+                return LH
+            n1, n2 = (source_arr[idxs[0]], source_arr[idxs[1]])
+            LH += cost_gains[idxs]
+            new_node = Phylo.BaseTree.Clade()
+            new_node.time_before_present = new_positions[idxs]
+            new_node.branch_length = clade.time_before_present - new_node.time_before_present
+            new_node.clades = [n1, n2]
+            n1.branch_length = new_node.time_before_present - n1.time_before_present
+            n2.branch_length = new_node.time_before_present - n2.time_before_present
+            new_node.up = clade
+            n1.up = new_node
+            n2.up = new_node
+            if hasattr(clade, 'cseq'):
+                new_node.cseq = clade.cseq
+                self._store_compressed_sequence_to_node(new_node)
+            new_node.mutations = []
+            new_node.mutation_length = 0.0
+            new_node.branch_length_interpolator = BranchLenInterpolator(new_node, self.gtr, one_mutation=self.one_mutation, branch_length_mode=self.branch_length_mode)
+            clade.clades.remove(n1)
+            clade.clades.remove(n2)
+            clade.clades.append(new_node)
+            self.logger('TreeTime._poly.merge_nodes: creating new node as child of ' + clade.name, 3)
+            self.logger('TreeTime._poly.merge_nodes: Delta-LH = ' + str(cost_gains[idxs].round(3)), 3)
+            if len(source_arr) > 2:
+                for ii in np.sort(idxs)[::-1]:
+                    tmp_ind = np.arange(mergers.shape[0]) != ii
+                    mergers = mergers[tmp_ind].swapaxes(0, 1)
+                    mergers = mergers[tmp_ind].swapaxes(0, 1)
+                source_arr.remove(n1)
+                source_arr.remove(n2)
+                new_gains = np.array([[cost_gain(n1, new_node, clade) for n1 in source_arr]])
+                mergers = np.vstack((mergers, new_gains)).swapaxes(0, 1)
+                source_arr.append(new_node)
+                new_gains = np.array([[cost_gain(n1, new_node, clade) for n1 in source_arr]])
+                mergers = np.vstack((mergers, new_gains)).swapaxes(0, 1)
+            else:
+                source_arr.remove(n1)
+                source_arr.remove(n2)
+                source_arr.append(new_node)
+                mergers = np.array([[cost_gain(n1, n2, clade) for n1 in source_arr] for n2 in source_arr])
+        return LH
+    stretched = [c for c in clade.clades if c.mutation_length < c.clock_length]
+    compressed = [c for c in clade.clades if c not in stretched]
+    if len(stretched) == 1 and merge_compressed is False:
+        return 0.0
+    LH = merge_nodes(stretched, isall=len(stretched) == len(clade.clades))
+    if merge_compressed and len(compressed) > 1:
+        LH += merge_nodes(compressed, isall=len(compressed) == len(clade.clades))
+    return LH",1003,2064,9,4,0,58,0,9.0,113,14.736198448394497,"Function to resolve polytomies for a given parent node. If the number of the direct decendants is less than three (not a polytomy), does nothing. Otherwise, for each pair of nodes, assess the possible LH increase which could be gained by merging the two nodes. The increase in the LH is basically the tradeoff between the gain of the LH due to the changing the branch lenghts towards the optimal values and the decrease due to the introduction of the new branch with zero optimal length.",set the given value of the given model .,return the given of the given .,return the given of the given .,Compute the cost gain for the tree.
+test-17704-4035f19de3,"def read_inp(path):
+
+    def lineInfo(line):
+        out = {'type': 'data'}
+        if line[0] == '*':
+            if line[1] == '*':
+                out['type'] = 'comment'
+                out['text'] = line[2:]
+            else:
+                out['type'] = 'command'
+                words = line[1:].split(',')
+                out['value'] = words[0].strip()
+                out['options'] = {}
+                for word in words[1:]:
+                    key, value = [s.strip() for s in word.split('=')]
+                    out['options'][key] = value
+        return out
+
+    def elementMapper(inpeltype):
+        if inpeltype == 't3d2':
+            return 'Line2'
+        if inpeltype[:3] in ['cps', 'cpe', 'cax']:
+            if inpeltype[3] == '3':
+                return 'tri3'
+            if inpeltype[3] == '4':
+                return 'quad4'
+        if inpeltype[:3] in ['c3d']:
+            if inpeltype[3] == '4':
+                return 'tetra4'
+            if inpeltype[3] == '5':
+                return 'pyra5'
+            if inpeltype[3] == '6':
+                return 'prism6'
+            if inpeltype[3] == '8':
+                return 'hexa8'
+    nlabels = []
+    coords = []
+    nsets = {}
+    elabels = []
+    etypes = []
+    connectivity = []
+    esets = {}
+    surfaces = {}
+    lines = np.array([l.strip().lower() for l in open(path).readlines()])
+    lines = [line for line in lines if len(line) != 0]
+    env, setlabel = (None, None)
+    for line in lines:
+        d = lineInfo(line)
+        if d['type'] == 'command':
+            env = d['value']
+            if env == 'node':
+                opt = d['options']
+                currentset = None
+                if 'nset' in opt.keys():
+                    currentset = opt['nset']
+                    nsets[currentset] = []
+            if env == 'element':
+                opt = d['options']
+                eltype = elementMapper(opt['type'])
+                currentset = None
+                if 'elset' in opt.keys():
+                    currentset = opt['elset']
+                    esets[currentset] = []
+            if env == 'nset':
+                opt = d['options']
+                currentset = opt['nset']
+                nsets[currentset] = []
+            if env == 'elset':
+                opt = d['options']
+                currentset = opt['elset']
+                esets[currentset] = []
+            if env == 'surface':
+                opt = d['options']
+                currentsurface = opt['name']
+                if opt['type'] == 'element':
+                    surfaces[currentsurface] = []
+        if d['type'] == 'data':
+            words = line.strip().split(',')
+            if env == 'node':
+                label = int(words[0])
+                nlabels.append(label)
+                coords.append(np.array([np.float64(w) for w in words[1:4]]))
+                if currentset != None:
+                    nsets[currentset].append(label)
+            if env == 'element':
+                label = int(words[0])
+                elabels.append(label)
+                connectivity.append(np.array([np.int32(w) for w in words[1:] if len(w) != 0]))
+                etypes.append(eltype)
+                if currentset != None:
+                    esets[currentset].append(label)
+            if env == 'nset':
+                nsets[currentset] += [int(w) for w in words if len(w) != 0]
+            if env == 'elset':
+                esets[currentset] += [int(w) for w in words if len(w) != 0]
+            if env == 'surface':
+                if opt['type'] == 'element':
+                    surfaces[currentsurface].append([w.strip() for w in words])
+    surfaces2 = {}
+    for tag, surface in surfaces.items():
+        surfaces2[tag] = []
+        for sdata in surface:
+            labels = esets[sdata[0]]
+            face = int(sdata[1].split('s')[1].strip()) - 1
+            for label in labels:
+                surfaces2[tag].append((label, face))
+    return Mesh(nlabels=nlabels, coords=coords, nsets=nsets, elabels=elabels, etypes=etypes, connectivity=connectivity, esets=esets)",960,2024,34,3,0,42,0,9.0,97,14.584967478670572,Reads Abaqus inp file,parse a list of all the given ids .,return a list of the given .,return a list of the given .,Read an input file.
+test-14028-928b9d7819,"def attendee_data(request, form, user_id=None):
+    status_display = {commerce.Cart.STATUS_ACTIVE: 'Unpaid', commerce.Cart.STATUS_PAID: 'Paid', commerce.Cart.STATUS_RELEASED: 'Refunded'}
+    output = []
+    by_category = form.cleaned_data['group_by'] == forms.GroupByForm.GROUP_BY_CATEGORY
+    products = form.cleaned_data['product']
+    categories = form.cleaned_data['category']
+    fields = form.cleaned_data['fields']
+    name_field = AttendeeProfile.name_field()
+    items = commerce.ProductItem.objects.filter(Q(product__in=products) | Q(product__category__in=categories)).exclude(cart__status=commerce.Cart.STATUS_RELEASED).select_related('cart', 'cart__user', 'product', 'product__category').order_by('cart__status')
+    links = []
+    invoice_mailout = reverse(views.invoice_mailout, args=[])
+    invoice_mailout += '?' + request.META['QUERY_STRING']
+    links += [(invoice_mailout + '&status=1', 'Send invoice reminders'), (invoice_mailout + '&status=2', 'Send mail for paid invoices')]
+    if items.count() > 0:
+        output.append(Links('Actions', links))
+    related_fields = set((field for field in fields if isinstance(AttendeeProfile._meta.get_field(field), RelatedField)))
+    profiles = AttendeeProfile.objects.filter(attendee__user__cart__productitem__in=items).select_related('attendee__user').prefetch_related(*related_fields)
+    by_user = {}
+    for profile in profiles:
+        by_user[profile.attendee.user] = profile
+    cart = 'attendee__user__cart'
+    cart_status = cart + '__status'
+    product = cart + '__productitem__product'
+    product_name = product + '__name'
+    category = product + '__category'
+    category_name = category + '__name'
+    if by_category:
+        grouping_fields = (category, category_name)
+        order_by = (category,)
+        first_column = 'Category'
+        group_name = lambda i: '%s' % (i[category_name],)
+    else:
+        grouping_fields = (product, product_name, category_name)
+        order_by = (category,)
+        first_column = 'Product'
+        group_name = lambda i: '%s - %s' % (i[category_name], i[product_name])
+    for field in fields:
+        concrete_field = AttendeeProfile._meta.get_field(field)
+        field_verbose = concrete_field.verbose_name
+        if field in related_fields:
+            all_ids = profiles.order_by(field).values(field)
+            all_ids = [i[field] for i in all_ids if i[field] is not None]
+            model = concrete_field.related_model
+            all_objects = model.objects.filter(id__in=all_ids)
+            all_objects_by_id = dict(((i.id, i) for i in all_objects))
+
+            def display_field(value):
+                if value in all_objects_by_id:
+                    return all_objects_by_id[value]
+                else:
+                    return None
+        else:
+
+            def display_field(value):
+                return value
+        status_count = lambda status: Case(When(attendee__user__cart__status=status, then=Value(1)), default=Value(0), output_field=models.fields.IntegerField())
+        paid_count = status_count(commerce.Cart.STATUS_PAID)
+        unpaid_count = status_count(commerce.Cart.STATUS_ACTIVE)
+        groups = profiles.order_by(*order_by + (field,)).values(*grouping_fields + (field,)).annotate(paid_count=Sum(paid_count), unpaid_count=Sum(unpaid_count))
+        output.append(ListReport('Grouped by %s' % field_verbose, [first_column, field_verbose, 'paid', 'unpaid'], [(group_name(group), display_field(group[field]), group['paid_count'] or 0, group['unpaid_count'] or 0) for group in groups]))
+    field_names = [AttendeeProfile._meta.get_field(field).verbose_name for field in fields]
+
+    def display_field(profile, field):
+        field_type = AttendeeProfile._meta.get_field(field)
+        attr = getattr(profile, field)
+        if isinstance(field_type, models.ManyToManyField):
+            return [str(i) for i in attr.all()] or ''
+        else:
+            return attr
+    headings = ['User ID', 'Name', 'Email', 'Product', 'Item Status']
+    headings.extend(field_names)
+    data = []
+    for item in items:
+        profile = by_user[item.cart.user]
+        line = [item.cart.user.id, getattr(profile, name_field), profile.attendee.user.email, item.product, status_display[item.cart.status]] + [display_field(profile, field) for field in fields]
+        data.append(line)
+    output.append(AttendeeListReport('Attendees by item with profile data', headings, data, link_view=attendee))
+    return output",919,1896,8,4,0,50,0,9.0,96,14.574710978503383,Lists attendees for a given product/category selection along with profile data.,get the list of all the given ids .,return the given of the given .,return the given of the given .,Returns the attendee data for the given user.
+test-13254-10ddb954b3,"def from_file(self, ifile, codec='ascii'):
+    if ifile.read(12) == b'ooBinaryFile':
+
+        def bin2str(ifile):
+            textlen = struct.unpack('>h', ifile.read(2))[0]
+            if textlen >= 0:
+                return ifile.read(textlen).decode('ascii')
+            elif textlen == -1:
+                textlen = struct.unpack('>h', ifile.read(2))[0]
+                data = ifile.read(textlen * 2)
+                fun = unichr if 'unichr' in __builtins__ else chr
+                charlist = (data[i:i + 2] for i in range(0, len(data), 2))
+                return u''.join((fun(struct.unpack('>h', i)[0]) for i in charlist))
+        ifile.read(ord(ifile.read(1)))
+        self.xmin = struct.unpack('>d', ifile.read(8))[0]
+        self.xmax = struct.unpack('>d', ifile.read(8))[0]
+        ifile.read(1)
+        self.tier_num = struct.unpack('>i', ifile.read(4))[0]
+        for i in range(self.tier_num):
+            tier_type = ifile.read(ord(ifile.read(1))).decode('ascii')
+            name = bin2str(ifile)
+            tier = Tier(0, 0, name=name, tier_type=tier_type)
+            self.tiers.append(tier)
+            tier.xmin = struct.unpack('>d', ifile.read(8))[0]
+            tier.xmax = struct.unpack('>d', ifile.read(8))[0]
+            nint = struct.unpack('>i', ifile.read(4))[0]
+            for i in range(nint):
+                x1 = struct.unpack('>d', ifile.read(8))[0]
+                if tier.tier_type == 'IntervalTier':
+                    x2 = struct.unpack('>d', ifile.read(8))[0]
+                text = bin2str(ifile)
+                if tier.tier_type == 'IntervalTier':
+                    tier.intervals.append((x1, x2, text))
+                elif tier.tier_type == 'TextTier':
+                    tier.intervals.append((x1, text))
+                else:
+                    raise Exception('Tiertype does not exist.')
+    else:
+
+        def nn(ifile, pat):
+            line = next(ifile).decode(codec)
+            return pat.search(line).group(1)
+        regfloat = re.compile('([\\d.]+)\\s*$', flags=re.UNICODE)
+        regint = re.compile('([\\d]+)\\s*$', flags=re.UNICODE)
+        regstr = re.compile('""(.*)""\\s*$', flags=re.UNICODE)
+        (next(ifile), next(ifile), next(ifile))
+        self.xmin = float(nn(ifile, regfloat))
+        self.xmax = float(nn(ifile, regfloat))
+        line = next(ifile)
+        short = line.strip() == b'<exists>'
+        self.tier_num = int(nn(ifile, regint))
+        not short and next(ifile)
+        for i in range(self.tier_num):
+            not short and next(ifile)
+            tier_type = nn(ifile, regstr)
+            name = nn(ifile, regstr)
+            tier = Tier(0, 0, name=name, tier_type=tier_type)
+            self.tiers.append(tier)
+            tier.xmin = float(nn(ifile, regfloat))
+            tier.xmax = float(nn(ifile, regfloat))
+            for i in range(int(nn(ifile, regint))):
+                not short and next(ifile)
+                x1 = float(nn(ifile, regfloat))
+                if tier.tier_type == 'IntervalTier':
+                    x2 = float(nn(ifile, regfloat))
+                    t = nn(ifile, regstr)
+                    tier.intervals.append((x1, x2, t))
+                elif tier.tier_type == 'TextTier':
+                    t = nn(ifile, regstr)
+                    tier.intervals.append((x1, t))",857,1780,12,3,0,87,0,9.0,96,14.574710978503383,Read textgrid from stream.,return a list of the given object .,return a list of the given .,return the given of the given .,Read a Tier from a binary file.
+test-13180-665d87b9f2,"def build_list(li_nodes, meta_data):
+    ol_dict = {}
+    current_ilvl = -1
+    current_numId = -1
+    current_ol = None
+    root_ol = None
+    visited_nodes = []
+    list_contents = []
+
+    def _build_li(list_contents):
+        data = '<br />'.join((t for t in list_contents if t is not None))
+        return etree.XML('<li>%s</li>' % data)
+
+    def _build_non_li_content(el, meta_data):
+        w_namespace = get_namespace(el, 'w')
+        if el.tag == '%stbl' % w_namespace:
+            new_el, visited_nodes = build_table(el, meta_data)
+            return (etree.tostring(new_el), visited_nodes)
+        elif el.tag == '%sp' % w_namespace:
+            return (get_element_content(el, meta_data), [el])
+        if has_text(el):
+            raise UnintendedTag('Did not expect %s' % el.tag)
+
+    def _merge_lists(ilvl, current_ilvl, ol_dict, current_ol):
+        for i in reversed(range(ilvl, current_ilvl)):
+            if i not in ol_dict:
+                continue
+            if ol_dict[i] is not current_ol:
+                if ol_dict[i] is current_ol:
+                    continue
+                ol_dict[i][-1].append(current_ol)
+                current_ol = ol_dict[i]
+        for key in list(ol_dict):
+            if key > ilvl:
+                del ol_dict[key]
+        return current_ol
+    for li_node in li_nodes:
+        w_namespace = get_namespace(li_node, 'w')
+        if not is_li(li_node, meta_data):
+            new_el, el_visited_nodes = _build_non_li_content(li_node, meta_data)
+            list_contents.append(new_el)
+            visited_nodes.extend(el_visited_nodes)
+            continue
+        if list_contents:
+            li_el = _build_li(list_contents)
+            list_contents = []
+            current_ol.append(li_el)
+        list_contents.append(get_element_content(li_node, meta_data))
+        ilvl = get_ilvl(li_node, w_namespace)
+        numId = get_numId(li_node, w_namespace)
+        list_type = get_ordered_list_type(meta_data, numId, ilvl)
+        if ilvl > current_ilvl or numId != current_numId:
+            ol_dict[ilvl] = create_list(list_type)
+            current_ol = ol_dict[ilvl]
+            current_ilvl = ilvl
+            current_numId = numId
+        else:
+            current_ol = _merge_lists(ilvl=ilvl, current_ilvl=current_ilvl, ol_dict=ol_dict, current_ol=current_ol)
+        if root_ol is None:
+            root_ol = current_ol
+        if ilvl in ol_dict:
+            current_ol = ol_dict[ilvl]
+        elif current_ol is not root_ol:
+            root_ol[-1].append(current_ol)
+            current_ol = create_list(list_type)
+        visited_nodes.extend(list(li_node.iter()))
+    if list_contents:
+        li_el = _build_li(list_contents)
+        list_contents = []
+        current_ol.append(li_el)
+    current_ol = _merge_lists(ilvl=0, current_ilvl=current_ilvl, ol_dict=ol_dict, current_ol=current_ol)
+    return (root_ol, visited_nodes)",573,1172,17,4,0,34,0,9.0,96,14.574710978503383,Build the list structure and return the root list,return a list of all the given ids .,return a list of the given .,return a list of the given .,Build a list of lists.
+test-7170-4423f9fde3,"def getMac256Hash(challenge, appId='msmsgs@msnmsgr.com', key='Q1P7W2E4J9R8U3S5'):
+    clearText = challenge + appId
+    clearText += '0' * (8 - len(clearText) % 8)
+
+    def int32ToHexString(n):
+        hexChars = '0123456789abcdef'
+        hexString = ''
+        for i in range(4):
+            hexString += hexChars[n >> i * 8 + 4 & 15]
+            hexString += hexChars[n >> i * 8 & 15]
+        return hexString
+
+    def int64Xor(a, b):
+        sA = '{0:b}'.format(a)
+        sB = '{0:b}'.format(b)
+        sC = ''
+        sD = ''
+        diff = abs(len(sA) - len(sB))
+        for i in range(diff):
+            sD += '0'
+        if len(sA) < len(sB):
+            sD += sA
+            sA = sD
+        elif len(sB) < len(sA):
+            sD += sB
+            sB = sD
+        for i in range(len(sA)):
+            sC += '0' if sA[i] == sB[i] else '1'
+        return int(sC, 2)
+
+    def cS64(pdwData, pInHash):
+        MODULUS = 2147483647
+        CS64_a = pInHash[0] & MODULUS
+        CS64_b = pInHash[1] & MODULUS
+        CS64_c = pInHash[2] & MODULUS
+        CS64_d = pInHash[3] & MODULUS
+        CS64_e = 242854337
+        pos = 0
+        qwDatum = 0
+        qwMAC = 0
+        qwSum = 0
+        for i in range(len(pdwData) // 2):
+            qwDatum = int(pdwData[pos])
+            pos += 1
+            qwDatum *= CS64_e
+            qwDatum = qwDatum % MODULUS
+            qwMAC += qwDatum
+            qwMAC *= CS64_a
+            qwMAC += CS64_b
+            qwMAC = qwMAC % MODULUS
+            qwSum += qwMAC
+            qwMAC += int(pdwData[pos])
+            pos += 1
+            qwMAC *= CS64_c
+            qwMAC += CS64_d
+            qwMAC = qwMAC % MODULUS
+            qwSum += qwMAC
+        qwMAC += CS64_b
+        qwMAC = qwMAC % MODULUS
+        qwSum += CS64_d
+        qwSum = qwSum % MODULUS
+        return [qwMAC, qwSum]
+    cchClearText = len(clearText) // 4
+    pClearText = []
+    for i in range(cchClearText):
+        pClearText = pClearText[:i] + [0] + pClearText[i:]
+        for pos in range(4):
+            pClearText[i] += ord(clearText[4 * i + pos]) * 256 ** pos
+    sha256Hash = [0, 0, 0, 0]
+    hash = hashlib.sha256((challenge + key).encode('utf-8')).hexdigest().upper()
+    for i in range(len(sha256Hash)):
+        sha256Hash[i] = 0
+        for pos in range(4):
+            dpos = 8 * i + pos * 2
+            sha256Hash[i] += int(hash[dpos:dpos + 2], 16) * 256 ** pos
+    macHash = cS64(pClearText, sha256Hash)
+    macParts = [macHash[0], macHash[1], macHash[0], macHash[1]]
+    return ''.join(map(int32ToHexString, map(int64Xor, sha256Hash, macParts)))",729,1519,10,4,0,35,0,9.0,95,14.564348191467836,"Generate the lock-and-key response, needed to acquire registration tokens.",returns a list of tuples of the given number of the given number of the given .,return a list of the given .,return a list of the given .,Get the MAC256 hash for the given challenge.
+test-13269-91c5db5aee,"def to_eaf(file_path, eaf_obj, pretty=True):
+
+    def rm_none(x):
+        try:
+            basestring
+
+            def isstr(s):
+                return isinstance(s, basestring)
+        except NameError:
+
+            def isstr(s):
+                return isinstance(s, str)
+        return {k: v if isstr(v) else str(v) for k, v in x.items() if v is not None}
+    ADOCUMENT = etree.Element('ANNOTATION_DOCUMENT', eaf_obj.adocument)
+    for m in eaf_obj.licenses:
+        n = etree.SubElement(ADOCUMENT, 'LICENSE', {'LICENSE_URL': m[1]})
+        n.text = m[0]
+    HEADER = etree.SubElement(ADOCUMENT, 'HEADER', eaf_obj.header)
+    for m in eaf_obj.media_descriptors:
+        etree.SubElement(HEADER, 'MEDIA_DESCRIPTOR', rm_none(m))
+    for m in eaf_obj.linked_file_descriptors:
+        etree.SubElement(HEADER, 'LINKED_FILE_DESCRIPTOR', rm_none(m))
+    for k, v in eaf_obj.properties:
+        etree.SubElement(HEADER, 'PROPERTY', {'NAME': k}).text = str(v)
+    TIME_ORDER = etree.SubElement(ADOCUMENT, 'TIME_ORDER')
+    for t in sorted(eaf_obj.timeslots.items(), key=lambda x: int(x[0][2:])):
+        etree.SubElement(TIME_ORDER, 'TIME_SLOT', rm_none({'TIME_SLOT_ID': t[0], 'TIME_VALUE': t[1]}))
+    for t in sorted(eaf_obj.tiers.items(), key=lambda x: x[1][3]):
+        tier = etree.SubElement(ADOCUMENT, 'TIER', rm_none(t[1][2]))
+        for a in t[1][0].items():
+            ann = etree.SubElement(tier, 'ANNOTATION')
+            alan = etree.SubElement(ann, 'ALIGNABLE_ANNOTATION', rm_none({'ANNOTATION_ID': a[0], 'TIME_SLOT_REF1': a[1][0], 'TIME_SLOT_REF2': a[1][1], 'SVG_REF': a[1][3]}))
+            etree.SubElement(alan, 'ANNOTATION_VALUE').text = a[1][2]
+        for a in t[1][1].items():
+            ann = etree.SubElement(tier, 'ANNOTATION')
+            rean = etree.SubElement(ann, 'REF_ANNOTATION', rm_none({'ANNOTATION_ID': a[0], 'ANNOTATION_REF': a[1][0], 'PREVIOUS_ANNOTATION': a[1][2], 'SVG_REF': a[1][3]}))
+            etree.SubElement(rean, 'ANNOTATION_VALUE').text = a[1][1]
+    for l in eaf_obj.linguistic_types.values():
+        etree.SubElement(ADOCUMENT, 'LINGUISTIC_TYPE', rm_none(l))
+    for lc, (cc, vr) in eaf_obj.locales.items():
+        etree.SubElement(ADOCUMENT, 'LOCALE', rm_none({'LANGUAGE_CODE': lc, 'COUNTRY_CODE': cc, 'VARIANT': vr}))
+    for lid, (ldef, label) in eaf_obj.languages.items():
+        etree.SubElement(ADOCUMENT, 'LANGUAGE', rm_none({'LANG_ID': lid, 'LANG_DEF': ldef, 'LANG_LABEL': label}))
+    for l in eaf_obj.constraints.items():
+        etree.SubElement(ADOCUMENT, 'CONSTRAINT', rm_none({'STEREOTYPE': l[0], 'DESCRIPTION': l[1]}))
+    for cvid, (descriptions, cv_entries, ext_ref) in eaf_obj.controlled_vocabularies.items():
+        cv = etree.SubElement(ADOCUMENT, 'CONTROLLED_VOCABULARY', rm_none({'CV_ID': cvid, 'EXT_REF': ext_ref}))
+        for lang_ref, description in descriptions:
+            des = etree.SubElement(cv, 'DESCRIPTION', {'LANG_REF': lang_ref})
+            if description:
+                des.text = description
+        for cveid, (values, ext_ref) in cv_entries.items():
+            cem = etree.SubElement(cv, 'CV_ENTRY_ML', rm_none({'CVE_ID': cveid, 'EXT_REF': ext_ref}))
+            for value, lang_ref, description in values:
+                val = etree.SubElement(cem, 'CVE_VALUE', rm_none({'LANG_REF': lang_ref, 'DESCRIPTION': description}))
+                val.text = value
+    for l in eaf_obj.lexicon_refs.values():
+        etree.SubElement(ADOCUMENT, 'LEXICON_REF', rm_none(l))
+    for eid, (etype, value) in eaf_obj.external_refs.items():
+        etree.SubElement(ADOCUMENT, 'EXTERNAL_REF', rm_none({'EXT_REF_ID': eid, 'TYPE': etype, 'VALUE': value}))
+    if pretty:
+        indent(ADOCUMENT)
+    if file_path == '-':
+        try:
+            sys.stdout.write(etree.tostring(ADOCUMENT, encoding='unicode'))
+        except LookupError:
+            sys.stdout.write(etree.tostring(ADOCUMENT, encoding='UTF-8'))
+    else:
+        if os.access(file_path, os.F_OK):
+            os.rename(file_path, '{}.bak'.format(file_path))
+        etree.ElementTree(ADOCUMENT).write(file_path, xml_declaration=True, encoding='UTF-8')",955,2012,26,4,0,71,0,9.0,93,14.543294782270003,Write an Eaf object to file.,parse a list of all files in the given .,return a list of the given .,return the given of the given .,Converts an EAF object to a XML document.
+test-19062-2c18905a6b,"def cache(descriptor=None, *, store: IStore=None):
+    if descriptor is None:
+        return functools.partial(cache, store=store)
+    hasattrs = {'get': hasattr(descriptor, '__get__'), 'set': hasattr(descriptor, '__set__'), 'del': hasattr(descriptor, '__delete__')}
+    descriptor_name = get_descriptor_name(descriptor)
+
+    class CacheDescriptor(ICacheDescriptor):
+
+        def __init__(self):
+            if descriptor_name is not None:
+                self.__name__ = descriptor_name
+    cache_descriptor = CacheDescriptor()
+    if store is None:
+        store = FieldStore(cache_descriptor)
+    elif not isinstance(store, IStore):
+        raise TypeError(f'store must be a {IStore}.')
+    if hasattrs['get']:
+
+        def get(self, obj, objtype):
+            if obj is None:
+                return descriptor.__get__(obj, objtype)
+            value = store.get(self, obj, defval=NOVALUE)
+            if value is NOVALUE:
+                value = descriptor.__get__(obj, objtype)
+                store.set(self, obj, value)
+            return value
+        CacheDescriptor.__get__ = get
+    if hasattrs['set']:
+
+        def set(self, obj, value):
+            store.pop(self, obj)
+            descriptor.__set__(obj, value)
+        CacheDescriptor.__set__ = set
+    if hasattrs['del']:
+
+        def delete(self, obj):
+            store.pop(self, obj)
+            descriptor.__delete__(obj)
+        CacheDescriptor.__delete__ = delete
+    return cache_descriptor",277,578,9,5,1,17,0,10.0,32,14.49650756146648,usage,return a dict of the object .,return a list of the given .,return a list of the given .,Create a cache descriptor.
+test-1592-e0d5613e2f,"def _build_word_char_embeddings(self):
+    projection_dim = self.options['lstm']['projection_dim']
+    cnn_options = self.options['char_cnn']
+    filters = cnn_options['filters']
+    n_filters = sum((f[1] for f in filters))
+    max_chars = cnn_options['max_characters_per_token']
+    char_embed_dim = cnn_options['embedding']['dim']
+    n_chars = cnn_options['n_characters']
+    if n_chars != 262:
+        raise Exception('Set n_characters=262 after training see a                             https://github.com/allenai/bilm-tf/blob/master/README.md')
+    if cnn_options['activation'] == 'tanh':
+        activation = tf.nn.tanh
+    elif cnn_options['activation'] == 'relu':
+        activation = tf.nn.relu
+    with tf.device('/cpu:0'):
+        self.embedding_weights = tf.get_variable('char_embed', [n_chars, char_embed_dim], dtype=DTYPE, initializer=tf.random_uniform_initializer(-1.0, 1.0))
+        self.char_embedding = tf.nn.embedding_lookup(self.embedding_weights, self.ids_placeholder)
+
+    def make_convolutions(inp):
+        with tf.variable_scope('CNN'):
+            convolutions = []
+            for i, (width, num) in enumerate(filters):
+                if cnn_options['activation'] == 'relu':
+                    w_init = tf.random_uniform_initializer(minval=-0.05, maxval=0.05)
+                elif cnn_options['activation'] == 'tanh':
+                    w_init = tf.random_normal_initializer(mean=0.0, stddev=np.sqrt(1.0 / (width * char_embed_dim)))
+                w = tf.get_variable('W_cnn_%s' % i, [1, width, char_embed_dim, num], initializer=w_init, dtype=DTYPE)
+                b = tf.get_variable('b_cnn_%s' % i, [num], dtype=DTYPE, initializer=tf.constant_initializer(0.0))
+                conv = tf.nn.conv2d(inp, w, strides=[1, 1, 1, 1], padding='VALID') + b
+                conv = tf.nn.max_pool(conv, [1, 1, max_chars - width + 1, 1], [1, 1, 1, 1], 'VALID')
+                conv = activation(conv)
+                conv = tf.squeeze(conv, squeeze_dims=[2])
+                convolutions.append(conv)
+        return tf.concat(convolutions, 2)
+    embedding = make_convolutions(self.char_embedding)
+    n_highway = cnn_options.get('n_highway')
+    use_highway = n_highway is not None and n_highway > 0
+    use_proj = n_filters != projection_dim
+    if use_highway or use_proj:
+        batch_size_n_tokens = tf.shape(embedding)[0:2]
+        embedding = tf.reshape(embedding, [-1, n_filters])
+    if use_proj:
+        assert n_filters > projection_dim
+        with tf.variable_scope('CNN_proj'):
+            W_proj_cnn = tf.get_variable('W_proj', [n_filters, projection_dim], initializer=tf.random_normal_initializer(mean=0.0, stddev=np.sqrt(1.0 / n_filters)), dtype=DTYPE)
+            b_proj_cnn = tf.get_variable('b_proj', [projection_dim], initializer=tf.constant_initializer(0.0), dtype=DTYPE)
+
+    def high(x, ww_carry, bb_carry, ww_tr, bb_tr):
+        carry_gate = tf.nn.sigmoid(tf.matmul(x, ww_carry) + bb_carry)
+        transform_gate = tf.nn.relu(tf.matmul(x, ww_tr) + bb_tr)
+        return carry_gate * transform_gate + (1.0 - carry_gate) * x
+    if use_highway:
+        highway_dim = n_filters
+        for i in range(n_highway):
+            with tf.variable_scope('CNN_high_%s' % i):
+                W_carry = tf.get_variable('W_carry', [highway_dim, highway_dim], initializer=tf.random_normal_initializer(mean=0.0, stddev=np.sqrt(1.0 / highway_dim)), dtype=DTYPE)
+                b_carry = tf.get_variable('b_carry', [highway_dim], initializer=tf.constant_initializer(-2.0), dtype=DTYPE)
+                W_transform = tf.get_variable('W_transform', [highway_dim, highway_dim], initializer=tf.random_normal_initializer(mean=0.0, stddev=np.sqrt(1.0 / highway_dim)), dtype=DTYPE)
+                b_transform = tf.get_variable('b_transform', [highway_dim], initializer=tf.constant_initializer(0.0), dtype=DTYPE)
+            embedding = high(embedding, W_carry, b_carry, W_transform, b_transform)
+    if use_proj:
+        embedding = tf.matmul(embedding, W_proj_cnn) + b_proj_cnn
+    if use_highway or use_proj:
+        shp = tf.concat([batch_size_n_tokens, [projection_dim]], axis=0)
+        embedding = tf.reshape(embedding, shp)
+    self.embedding = embedding",887,1851,16,3,0,50,0,9.0,86,14.465908118654584,options contains key 'char_cnn': {,returns the number of the model .,return a list of the given .,return a list of the given .,Build char embeddings.
+test-1647-cd32b93b4e,"def make_module_spec(options, weight_file):
+
+    def module_fn():
+        _bos_id = 256
+        _eos_id = 257
+        _bow_id = 258
+        _eow_id = 259
+        _pad_id = 260
+        _max_word_length = 50
+        _parallel_iterations = 10
+        _max_batch_size = 1024
+        id_dtype = tf.int32
+        id_nptype = np.int32
+        max_word_length = tf.constant(_max_word_length, dtype=id_dtype, name='max_word_length')
+        version = tf.constant('from_dp_1', dtype=tf.string, name='version')
+
+        def _make_bos_eos(c):
+            r = np.zeros([_max_word_length], dtype=id_nptype)
+            r[:] = _pad_id
+            r[0] = _bow_id
+            r[1] = c
+            r[2] = _eow_id
+            return tf.constant(r, dtype=id_dtype)
+        bos_ids = _make_bos_eos(_bos_id)
+        eos_ids = _make_bos_eos(_eos_id)
+
+        def token2ids(token):
+            with tf.name_scope('token2ids_preprocessor'):
+                char_ids = tf.decode_raw(token, tf.uint8, name='decode_raw2get_char_ids')
+                char_ids = tf.cast(char_ids, tf.int32, name='cast2int_token')
+                char_ids = tf.strided_slice(char_ids, [0], [max_word_length - 2], [1], name='slice2resized_token')
+                ids_num = tf.shape(char_ids)[0]
+                fill_ids_num = _max_word_length - 2 - ids_num
+                pads = tf.fill([fill_ids_num], _pad_id)
+                bow_token_eow_pads = tf.concat([[_bow_id], char_ids, [_eow_id], pads], 0, name='concat2bow_token_eow_pads')
+                return bow_token_eow_pads
+
+        def sentence_tagging_and_padding(sen_dim):
+            with tf.name_scope('sentence_tagging_and_padding_preprocessor'):
+                sen = sen_dim[0]
+                dim = sen_dim[1]
+                extra_dim = tf.shape(sen)[0] - dim
+                sen = tf.slice(sen, [0, 0], [dim, max_word_length], name='slice2sen')
+                bos_sen_eos = tf.concat([[bos_ids], sen, [eos_ids]], 0, name='concat2bos_sen_eos')
+                bos_sen_eos_plus_one = bos_sen_eos + 1
+                bos_sen_eos_pads = tf.pad(bos_sen_eos_plus_one, [[0, extra_dim], [0, 0]], 'CONSTANT', name='pad2bos_sen_eos_pads')
+                return bos_sen_eos_pads
+        tokens = tf.placeholder(shape=(None, None), dtype=tf.string, name='ph2tokens')
+        sequence_len = tf.placeholder(shape=(None,), dtype=tf.int32, name='ph2sequence_len')
+        tok_shape = tf.shape(tokens)
+        line_tokens = tf.reshape(tokens, shape=[-1], name='reshape2line_tokens')
+        with tf.device('/cpu:0'):
+            tok_ids = tf.map_fn(token2ids, line_tokens, dtype=tf.int32, back_prop=False, parallel_iterations=_parallel_iterations, name='map_fn2get_tok_ids')
+        tok_ids = tf.reshape(tok_ids, [tok_shape[0], tok_shape[1], -1], name='reshape2tok_ids')
+        with tf.device('/cpu:0'):
+            sen_ids = tf.map_fn(sentence_tagging_and_padding, (tok_ids, sequence_len), dtype=tf.int32, back_prop=False, parallel_iterations=_parallel_iterations, name='map_fn2get_sen_ids')
+        bilm = BidirectionalLanguageModel(options, str(weight_file), max_batch_size=_max_batch_size)
+        embeddings_op = bilm(sen_ids)
+        elmo_output = weight_layers('elmo_output', embeddings_op, l2_coef=0.0)
+        weighted_op = elmo_output['weighted_op']
+        mean_op = elmo_output['mean_op']
+        word_emb = elmo_output['word_emb']
+        lstm_outputs1 = elmo_output['lstm_outputs1']
+        lstm_outputs2 = elmo_output['lstm_outputs2']
+        hub.add_signature('tokens', {'tokens': tokens, 'sequence_len': sequence_len}, {'elmo': weighted_op, 'default': mean_op, 'word_emb': word_emb, 'lstm_outputs1': lstm_outputs1, 'lstm_outputs2': lstm_outputs2, 'version': version})
+        def_strings = tf.placeholder(shape=None, dtype=tf.string)
+        def_tokens_sparse = tf.string_split(def_strings)
+        def_tokens_dense = tf.sparse_to_dense(sparse_indices=def_tokens_sparse.indices, output_shape=def_tokens_sparse.dense_shape, sparse_values=def_tokens_sparse.values, default_value='')
+        def_mask = tf.not_equal(def_tokens_dense, '')
+        def_int_mask = tf.cast(def_mask, dtype=tf.int32)
+        def_sequence_len = tf.reduce_sum(def_int_mask, axis=-1)
+        def_tok_shape = tf.shape(def_tokens_dense)
+        def_line_tokens = tf.reshape(def_tokens_dense, shape=[-1], name='reshape2line_tokens')
+        with tf.device('/cpu:0'):
+            def_tok_ids = tf.map_fn(token2ids, def_line_tokens, dtype=tf.int32, back_prop=False, parallel_iterations=_parallel_iterations, name='map_fn2get_tok_ids')
+        def_tok_ids = tf.reshape(def_tok_ids, [def_tok_shape[0], def_tok_shape[1], -1], name='reshape2tok_ids')
+        with tf.device('/cpu:0'):
+            def_sen_ids = tf.map_fn(sentence_tagging_and_padding, (def_tok_ids, def_sequence_len), dtype=tf.int32, back_prop=False, parallel_iterations=_parallel_iterations, name='map_fn2get_sen_ids')
+        def_embeddings_op = bilm(def_sen_ids)
+        def_elmo_output = weight_layers('elmo_output', def_embeddings_op, l2_coef=0.0, reuse=True)
+        def_weighted_op = def_elmo_output['weighted_op']
+        def_mean_op = def_elmo_output['mean_op']
+        def_word_emb = def_elmo_output['word_emb']
+        def_lstm_outputs1 = def_elmo_output['lstm_outputs1']
+        def_lstm_outputs2 = def_elmo_output['lstm_outputs2']
+        hub.add_signature('default', {'strings': def_strings}, {'elmo': def_weighted_op, 'default': def_mean_op, 'word_emb': def_word_emb, 'lstm_outputs1': def_lstm_outputs1, 'lstm_outputs2': def_lstm_outputs2, 'version': version})
+    return hub.create_module_spec(module_fn)",1002,2112,6,5,0,49,0,9.0,85,14.454347296253507,Makes a module spec.,create a new dataframe from a given model .,return a list of the given .,return a list of the given .,Create a module spec.
+test-13524-a1e210ce35,"def node_to_text(self, node, prev_node_hint=None):
+    if node is None:
+        return ''
+    if node.isNodeType(latexwalker.LatexCharsNode):
+        if not self.strict_latex_spaces['between-latex-constructs'] and len(node.chars.strip()) == 0:
+            return ''
+        return node.chars
+    if node.isNodeType(latexwalker.LatexCommentNode):
+        if self.keep_comments:
+            if self.strict_latex_spaces['after-comment']:
+                return '%' + node.comment + '\n'
+            else:
+                return '%' + node.comment + node.comment_post_space
+        elif self.strict_latex_spaces['after-comment']:
+            return ''
+        else:
+            return node.comment_post_space
+    if node.isNodeType(latexwalker.LatexGroupNode):
+        contents = self._groupnodecontents_to_text(node)
+        if self.keep_braced_groups and len(contents) >= self.keep_braced_groups_minlen:
+            return '{' + contents + '}'
+        return contents
+
+    def apply_simplify_repl(node, simplify_repl, nodelistargs, what):
+        if callable(simplify_repl):
+            if 'l2tobj' in getfullargspec(simplify_repl)[0]:
+                return simplify_repl(node, l2tobj=self)
+            return simplify_repl(node)
+        if '%' in simplify_repl:
+            try:
+                return simplify_repl % tuple([self._groupnodecontents_to_text(nn) for nn in nodelistargs])
+            except (TypeError, ValueError):
+                logger.warning('WARNING: Error in configuration: {} failed its substitution!'.format(what))
+                return simplify_repl
+        return simplify_repl
+    if node.isNodeType(latexwalker.LatexMacroNode):
+        macroname = node.macroname.rstrip('*')
+        if macroname in self.macro_dict:
+            mac = self.macro_dict[macroname]
+        else:
+            mac = self.macro_dict['']
+
+        def get_macro_str_repl(node, macroname, mac):
+            if mac.simplify_repl:
+                return apply_simplify_repl(node, mac.simplify_repl, node.nodeargs, what=""macro '%s'"" % macroname)
+            if mac.discard:
+                return ''
+            a = node.nodeargs
+            if node.nodeoptarg:
+                a.prepend(node.nodeoptarg)
+            return ''.join([self._groupnodecontents_to_text(n) for n in a])
+        macrostr = get_macro_str_repl(node, macroname, mac)
+        return macrostr
+    if node.isNodeType(latexwalker.LatexEnvironmentNode):
+        envname = node.envname.rstrip('*')
+        if envname in self.env_dict:
+            envdef = self.env_dict[envname]
+        else:
+            envdef = self.env_dict['']
+        if envdef.simplify_repl:
+            return apply_simplify_repl(node, envdef.simplify_repl, node.nodelist, what=""environment '%s'"" % envname)
+        if envdef.discard:
+            return ''
+        return self._nodelistcontents_to_text(node.nodelist)
+    if node.isNodeType(latexwalker.LatexMathNode):
+        if self.keep_inline_math:
+            return latexwalker.math_node_to_latex(node)
+        else:
+            with _PushEquationContext(self):
+                return self._nodelistcontents_to_text(node.nodelist)
+    logger.warning('LatexNodes2Text.node_to_text(): Unknown node: %r', node)
+    return ''",549,1134,26,3,0,31,0,9.0,74,14.31748811353631,Return the textual representation of the given `node`.,check if the given node is a valid node .,return the given of the given .,return the given of the given .,Convert a node to text.
+test-15817-04d666fa0c,"def keys_to_values(self, axes, size=None):
+    if len(axes) == 0:
+        return self
+    kmask = self.kmask(axes)
+    if size is None:
+        size = self.kshape[kmask]
+    newplan = r_[size, self.plan]
+    newsplit = self._split - len(axes)
+    newshape = tuple(r_[self.kshape[~kmask], self.kshape[kmask], self.vshape].astype(int).tolist())
+    newpadding = r_[zeros(len(axes), dtype=int), self.padding]
+    result = self._constructor(None, shape=newshape, split=newsplit, dtype=self.dtype, plan=newplan, padding=newpadding, ordered=True)
+    split = self.split
+
+    def _relabel(record):
+        k, data = record
+        keys, chks = (asarray(k[:split], 'int'), k[split:])
+        movingkeys, stationarykeys = (keys[kmask], keys[~kmask])
+        newchks = [int(m) for m in movingkeys / size]
+        labels = mod(movingkeys, size)
+        return (tuple(stationarykeys) + tuple(newchks) + tuple(chks) + tuple(labels), data)
+    rdd = self._rdd.map(_relabel)
+    nchunks = result.getnumber(result.plan, result.vshape)
+    npartitions = int(prod(result.kshape) * prod(nchunks))
+    ranges = tuple(result.kshape) + tuple(nchunks)
+    n = len(axes)
+    if n == 0:
+        s = slice(None)
+    else:
+        s = slice(-n)
+    partitioner = lambda k: ravel_multi_index(k[s], ranges)
+    rdd = rdd.partitionBy(numPartitions=npartitions, partitionFunc=partitioner)
+    uniform = result.uniform
+
+    def _rebuild(it):
+        ordered = sorted(it, key=lambda kv: kv[0][n:])
+        keys, data = zip(*ordered)
+        k = keys[0][s]
+        labels = asarray([x[-n:] for x in keys])
+        if uniform:
+            labelshape = tuple(size)
+        else:
+            labelshape = tuple(amax(labels, axis=0) - amin(labels, axis=0) + 1)
+        valshape = data[0].shape
+        fullshape = labelshape + valshape
+        yield (k, asarray(data).reshape(fullshape))
+    result._rdd = rdd.mapPartitions(_rebuild)
+    if array_equal(self.vshape, [1]):
+        result._rdd = result._rdd.mapValues(lambda v: squeeze(v))
+        result._shape = result.shape[:-1]
+        result._plan = result.plan[:-1]
+    return result",650,1322,5,3,0,41,0,9.0,72,14.290459441148391,Move indices in the keys into the values.,returns the number of the given data .,return a list of the given .,return a list of the given .,Convert keys to values.
+test-9955-549af2dc96,"def factorize(self, niter=10, compute_w=True, compute_h=True, compute_err=True, show_progress=False):
+    if not hasattr(self, 'W'):
+        self.init_w()
+    if not hasattr(self, 'H'):
+        self.init_h()
+
+    def separate_positive(m):
+        return (np.abs(m) + m) / 2.0
+
+    def separate_negative(m):
+        return (np.abs(m) - m) / 2.0
+    if show_progress:
+        self._logger.setLevel(logging.INFO)
+    else:
+        self._logger.setLevel(logging.ERROR)
+    XtX = np.dot(self.data[:, :].T, self.data[:, :])
+    XtX_pos = separate_positive(XtX)
+    XtX_neg = separate_negative(XtX)
+    self.ferr = np.zeros(niter)
+    for i in range(niter):
+        XtX_neg_x_W = np.dot(XtX_neg, self.G)
+        XtX_pos_x_W = np.dot(XtX_pos, self.G)
+        if compute_h:
+            H_x_WT = np.dot(self.H.T, self.G.T)
+            ha = XtX_pos_x_W + np.dot(H_x_WT, XtX_neg_x_W)
+            hb = XtX_neg_x_W + np.dot(H_x_WT, XtX_pos_x_W) + 10 ** (-9)
+            self.H = (self.H.T * np.sqrt(ha / hb)).T
+        if compute_w:
+            HT_x_H = np.dot(self.H, self.H.T)
+            wa = np.dot(XtX_pos, self.H.T) + np.dot(XtX_neg_x_W, HT_x_H)
+            wb = np.dot(XtX_neg, self.H.T) + np.dot(XtX_pos_x_W, HT_x_H) + 10 ** (-9)
+            self.G *= np.sqrt(wa / wb)
+            self.W = np.dot(self.data[:, :], self.G)
+        if compute_err:
+            self.ferr[i] = self.frobenius_norm()
+            self._logger.info('Iteration ' + str(i + 1) + '/' + str(niter) + ' FN:' + str(self.ferr[i]))
+        else:
+            self._logger.info('Iteration ' + str(i + 1) + '/' + str(niter))
+        if i > 1 and compute_err:
+            if self.converged(i):
+                self.ferr = self.ferr[:i]
+                break",538,1109,9,3,0,35,0,9.0,65,14.189654742026425,Factorize s.t. WH = data,set the data for the given time .,return the given of the given .,return the given of the given .,Factorize the model.
+test-12287-e85b0848bc,"def create_app(app_name, config={}, db=None, celery=None):
+    track_mode = os.environ['FANTASY_TRACK_MODE'] == 'yes'
+    if track_mode:
+        print('(00/14)fantasy track mode active...')
+    active_db = os.environ['FANTASY_ACTIVE_DB'] == 'yes'
+    if track_mode:
+        print('(01/14)hacking webargs...')
+    from webargs.flaskparser import parser
+    from . import error_handler, hacker, cli
+    hacker.hack_webargs()
+    migrations_root = os.path.join(os.environ.get('FANTASY_MIGRATION_PATH', os.getcwd()), 'migrations')
+    if track_mode:
+        print('(02/14)initial app...')
+    mod = importlib.import_module(app_name)
+    app = FantasyFlask(__name__, root_path=os.path.dirname(mod.__file__))
+    if track_mode:
+        print('(03/14)update app.config...')
+    if config:
+        app.config.update(config)
+    config_module = os.environ.get('FANTASY_SETTINGS_MODULE', None)
+    if track_mode:
+        print('       found config module %s,try load it...' % config_module)
+    if config_module:
+        app.config.from_object(config_module)
+    if track_mode:
+        print('(04/14)confirm celery...')
+    if celery:
+        app.celery = celery
+        pass
+    if track_mode:
+        print('(05/14)bind app context...')
+    with app.app_context():
+        if track_mode:
+            print('(06/14)confirm db handle...')
+        if db is None:
+            global _db
+            app.db = _db
+        else:
+            app.db = db
+        if track_mode:
+            print('(07/14)confirm cache...')
+        if os.environ['FANTASY_ACTIVE_CACHE'] != 'no':
+            from flask_caching import Cache
+            app.cache = Cache(app, config=app.config)
+            pass
+        if track_mode:
+            print('(08/14)confirm sentry...')
+        if os.environ.get('FANTASY_ACTIVE_SENTRY') != 'no':
+            from raven.contrib.flask import Sentry
+            Sentry(app)
+            pass
+        if track_mode:
+            print('(09/14)active app...')
+        if hasattr(mod, 'run_app'):
+            run_app = getattr(mod, 'run_app')
+            try:
+                run_app(app)
+            except Exception as e:
+                if hasattr(app, 'sentry'):
+                    app.sentry.handle_exception(e)
+                    pass
+                import sys
+                import traceback
+                traceback.print_exc()
+                sys.exit(-1)
+            pass
+        if active_db and app.db:
+            if track_mode:
+                print('(10/14)trigger auto migrate...')
+            smart_database(app)
+            smart_migrate(app, migrations_root)
+            smart_account(app)
+            app.db.init_app(app)
+
+            @app.teardown_request
+            def session_clear(exception=None):
+                if exception and app.db.session.is_active:
+                    app.db.session.rollback()
+                    app.db.session.remove()
+            pass
+        if track_mode:
+            print('(11/14)bind error handle...')
+
+        @parser.error_handler
+        def h_webargs(error):
+            return error_handler.webargs_error(error)
+
+        @app.errorhandler(422)
+        def h_422(error):
+            return error_handler.http422(error)
+
+        @app.errorhandler(500)
+        def h_500(error):
+            return error_handler.http500(error)
+        if hasattr(mod, 'error_handler'):
+            error_handle = getattr(mod, 'error_handle')
+            error_handle(app)
+            pass
+        if track_mode:
+            print('(12/14)bind admin handle...')
+        if hasattr(mod, 'run_admin'):
+            import flask_admin
+            admin = flask_admin.Admin(name=os.environ.get('FANTASY_ADMIN_NAME', 'Admin'), template_mode=os.environ.get('FANTASY_ADMIN_TEMPLATE_MODE', 'bootstrap3'))
+            run_admin = getattr(mod, 'run_admin')
+            run_admin(admin)
+            admin.init_app(app)
+            pass
+        pass
+    if track_mode:
+        print('(13/14)bind ff command...')
+    app.cli.add_command(cli.ff)
+    if track_mode:
+        print('(14/14)bind cli command...')
+    if hasattr(mod, 'run_cli'):
+        run_cli = getattr(mod, 'run_cli')
+        run_cli(app)
+        pass
+    return app",678,1430,32,5,0,62,0,9.0,64,14.174387269895636,App Factory 工具,get the current configuration for the given file .,return the given of the given .,return the given of the given .,Create an instance of FantasyFlask.
+test-20772-838b8c97a3,"def find_best_string(query, corpus, step=4, flex=3, case_sensitive=False):
+
+    def ratio(a, b):
+        return SequenceMatcher(None, a, b).ratio()
+
+    def scan_corpus(step):
+        match_values = []
+        m = 0
+        while m + qlen - step <= len(corpus):
+            match_values.append(ratio(query, corpus[m:m - 1 + qlen]))
+            m += step
+        return match_values
+
+    def index_max(v):
+        return max(range(len(v)), key=v.__getitem__)
+
+    def adjust_left_right_positions():
+        p_l, bp_l = [pos] * 2
+        p_r, bp_r = [pos + qlen] * 2
+        bmv_l = match_values[round_decimal(p_l / step)]
+        bmv_r = match_values[round_decimal(p_r / step)]
+        for f in range(flex):
+            ll = ratio(query, corpus[p_l - f:p_r])
+            if ll > bmv_l:
+                bmv_l = ll
+                bp_l = p_l - f
+            lr = ratio(query, corpus[p_l + f:p_r])
+            if lr > bmv_l:
+                bmv_l = lr
+                bp_l = p_l + f
+            rl = ratio(query, corpus[p_l:p_r - f])
+            if rl > bmv_r:
+                bmv_r = rl
+                bp_r = p_r - f
+            rr = ratio(query, corpus[p_l:p_r + f])
+            if rr > bmv_r:
+                bmv_r = rr
+                bp_r = p_r + f
+        return (bp_l, bp_r, ratio(query, corpus[bp_l:bp_r]))
+    if not case_sensitive:
+        query = query.lower()
+        corpus = corpus.lower()
+    qlen = len(query)
+    if flex >= qlen / 2:
+        print('Warning: flex exceeds length of query / 2. Setting to default.')
+        flex = 3
+    match_values = scan_corpus(step)
+    pos = index_max(match_values) * step
+    pos_left, pos_right, match_value = adjust_left_right_positions()
+    return (corpus[pos_left:pos_right].strip(), match_value)",473,963,8,5,0,24,0,9.0,62,14.143134726391533,Return best matching substring of corpus.,returns a list of all the given ids .,return a list of the given .,return a list of the given .,Find the best string in a corpus.
+test-17895-4a9e5ecf5a,"def stream_item_roundtrip_xpaths(si, quick=False):
+
+    def debug(s):
+        logger.warning(s)
+
+    def print_window(token, size=200):
+        coffset = token.offsets[OffsetType.CHARS]
+        start = max(0, coffset.first - size)
+        end = min(len(html), coffset.first + coffset.length + size)
+        debug('-' * 49)
+        debug(coffset)
+        debug('window size: %d' % size)
+        debug(html[start:end])
+        debug('-' * 49)
+
+    def debug_all(token, xprange, expected, err=None, got=None):
+        debug('-' * 79)
+        if err is not None:
+            debug(err)
+        debug(xprange)
+        debug('expected: ""%s""' % expected)
+        if got is not None:
+            debug('got: ""%s""' % got)
+        debug('token value: ""%s""' % unicode(token.token, 'utf-8'))
+        print_window(token, size=10)
+        print_window(token, size=30)
+        print_window(token, size=100)
+        print_window(token, size=200)
+        debug('-' * 79)
+
+    def slice_clean_visible(token):
+        coffset = token.offsets[OffsetType.CHARS]
+        return cleanvis[coffset.first:coffset.first + coffset.length]
+
+    def test_token(token):
+        coffset = token.offsets.get(OffsetType.CHARS)
+        if coffset is None:
+            return False
+        xoffset = token.offsets.get(OffsetType.XPATH_CHARS)
+        if xoffset is None:
+            return False
+        crange = (coffset.first, coffset.first + coffset.length)
+        xprange = XpathRange.from_offset(xoffset)
+        expected = slice_clean_visible(token)
+        if expected != unicode(token.token, 'utf-8'):
+            return False
+        try:
+            got = xprange.slice_node(html_root)
+        except InvalidXpathError as err:
+            debug_all(token, xprange, expected, err=err)
+            raise XpathMismatchError(html, cleanvis, xprange, crange)
+        if expected != got:
+            debug_all(token, xprange, expected, got=got)
+            raise XpathMismatchError(html, cleanvis, xprange, crange)
+        return True
+    cleanvis = unicode(si.body.clean_visible, 'utf-8')
+    html = unicode(si.body.clean_html, 'utf-8')
+    html_root = XpathRange.html_node(html)
+    total, has_valid_xpath = (0, 0)
+    for sentences in si.body.sentences.itervalues():
+        for sentence in sentences:
+            if quick:
+                for i in xrange(len(sentence.tokens) - 1, -1, -1):
+                    if test_token(sentence.tokens[i]):
+                        break
+            else:
+                for token in sentence.tokens:
+                    total += 1
+                    if test_token(token):
+                        has_valid_xpath += 1
+    if not quick:
+        logger.info('stream item %s: %d/%d tokens with valid xpaths', si.stream_id, has_valid_xpath, total)",586,1223,16,6,0,40,0,9.0,61,14.127134385045093,Roundtrip all Xpath offsets in the given stream item.,"check if the given is a valid , or none if it is not .",return a list of the given .,return a list of the given .,Stream item roundtrip xpaths.
+test-2700-2cd9a6bdab,"def value_counts(self, dropna=False, dropnull=True, ascending=False, progress=False):
+    from pandas import Series
+    dtype = self.dtype
+    transient = self.transient or self.ds.filtered or self.ds.is_masked(self.expression)
+    if self.dtype == str_type and (not transient):
+        ar = self.ds.columns[self.expression]
+        if not isinstance(ar, ColumnString):
+            transient = True
+    counter_type = counter_type_from_dtype(self.dtype, transient)
+    counters = [None] * self.ds.executor.thread_pool.nthreads
+
+    def map(thread_index, i1, i2, ar):
+        if counters[thread_index] is None:
+            counters[thread_index] = counter_type()
+        if dtype == str_type:
+            previous_ar = ar
+            ar = _to_string_sequence(ar)
+            if not transient:
+                assert ar is previous_ar.string_sequence
+        if np.ma.isMaskedArray(ar):
+            mask = np.ma.getmaskarray(ar)
+            counters[thread_index].update(ar, mask)
+        else:
+            counters[thread_index].update(ar)
+        return 0
+
+    def reduce(a, b):
+        return a + b
+    self.ds.map_reduce(map, reduce, [self.expression], delay=False, progress=progress, name='value_counts', info=True, to_numpy=False)
+    counters = [k for k in counters if k is not None]
+    counter0 = counters[0]
+    for other in counters[1:]:
+        counter0.merge(other)
+    value_counts = counter0.extract()
+    index = np.array(list(value_counts.keys()))
+    counts = np.array(list(value_counts.values()))
+    order = np.argsort(counts)
+    if not ascending:
+        order = order[::-1]
+    counts = counts[order]
+    index = index[order]
+    if not dropna or not dropnull:
+        index = index.tolist()
+        counts = counts.tolist()
+        if not dropna and counter0.nan_count:
+            index = [np.nan] + index
+            counts = [counter0.nan_count] + counts
+        if not dropnull and counter0.null_count:
+            index = ['null'] + index
+            counts = [counter0.null_count] + counts
+    return Series(counts, index=index)",503,1032,11,3,0,22,0,9.0,61,14.127134385045093,Computes counts of unique values.,returns a list of all the given values .,return the given of the given .,return the given of the given .,Return the value counts for this expression.
+test-11815-5d752baae9,"def _copy_from(self, node, copy_leaves=True, overwrite=False, with_links=True):
+
+    def _copy_skeleton(node_in, node_out):
+        new_annotations = node_out.v_annotations
+        node_in._annotations = new_annotations
+        node_in.v_comment = node_out.v_comment
+
+    def _add_leaf(leaf):
+        leaf_full_name = leaf.v_full_name
+        try:
+            found_leaf = self.f_get(leaf_full_name, with_links=False, shortcuts=False, auto_load=False)
+            if overwrite:
+                found_leaf.__setstate__(leaf.__getstate__())
+            return found_leaf
+        except AttributeError:
+            pass
+        if copy_leaves is True or (copy_leaves == 'explored' and leaf.v_is_parameter and leaf.v_explored):
+            new_leaf = self.f_add_leaf(cp.copy(leaf))
+        else:
+            new_leaf = self.f_add_leaf(leaf)
+        if new_leaf.v_is_parameter and new_leaf.v_explored:
+            self._explored_parameters[new_leaf.v_full_name] = new_leaf
+        return new_leaf
+
+    def _add_group(group):
+        group_full_name = group.v_full_name
+        try:
+            found_group = self.f_get(group_full_name, with_links=False, shortcuts=False, auto_load=False)
+            if overwrite:
+                _copy_skeleton(found_group, group)
+            return found_group
+        except AttributeError:
+            pass
+        new_group = self.f_add_group(group_full_name)
+        _copy_skeleton(new_group, group)
+        return new_group
+    is_run = self._is_run
+    self._is_run = False
+    try:
+        if node.v_is_leaf:
+            return _add_leaf(node)
+        elif node.v_is_group:
+            other_root = node.v_root
+            if other_root is self:
+                raise RuntimeError('You cannot copy a given tree to itself!')
+            result = _add_group(node)
+            nodes_iterator = node.f_iter_nodes(recursive=True, with_links=with_links)
+            has_links = []
+            if node._links:
+                has_links.append(node)
+            for child in nodes_iterator:
+                if child.v_is_leaf:
+                    _add_leaf(child)
+                else:
+                    _add_group(child)
+                    if child._links:
+                        has_links.append(child)
+            if with_links:
+                for current in has_links:
+                    mine = self.f_get(current.v_full_name, with_links=False, shortcuts=False, auto_load=False)
+                    my_link_set = set(mine._links.keys())
+                    other_link_set = set(current._links.keys())
+                    new_links = other_link_set - my_link_set
+                    for link in new_links:
+                        where_full_name = current._links[link].v_full_name
+                        mine.f_add_link(link, where_full_name)
+            return result
+        else:
+            raise RuntimeError('You shall not pass!')
+    except Exception:
+        self._is_run = is_run",457,940,20,4,0,25,0,9.0,60,14.11087386417331,Pass a ``node`` to insert the full tree to the trajectory.,sets the given node .,return the given of the given .,return the given of the given .,Copy a node into a new node.
+test-4581-454a6d2473,"def __fetch_pre1_27(self, from_date=None):
+
+    def fetch_incremental_changes(namespaces_contents):
+        npages = 0
+        tpages = 0
+        pages_done = []
+        rccontinue = ''
+        hole_created = True
+        while rccontinue is not None:
+            raw_pages = self.client.get_recent_pages(namespaces_contents, rccontinue)
+            data_json = json.loads(raw_pages)
+            if 'query-continue' in data_json:
+                rccontinue = data_json['query-continue']['recentchanges']['rccontinue']
+            elif 'continue' in data_json:
+                rccontinue = data_json['continue']['rccontinue']
+            else:
+                rccontinue = None
+            pages_json = data_json['query']['recentchanges']
+            for page in pages_json:
+                page_ts = dateutil.parser.parse(page['timestamp'])
+                if from_date >= page_ts:
+                    logger.debug('All recent changes newer than %s processed.', from_date)
+                    rccontinue = None
+                    hole_created = False
+                    break
+                if page['pageid'] in pages_done:
+                    logger.debug('Page %s already processed; skipped', page['pageid'])
+                    continue
+                tpages += 1
+                pages_done.append(page['pageid'])
+                page_reviews = self.__get_page_reviews(page)
+                if not page_reviews:
+                    logger.warning('Revisions not found in %s [page id: %s], page skipped', page['title'], page['pageid'])
+                    continue
+                yield page_reviews
+                npages += 1
+        if hole_created:
+            logger.error('Incremental update NOT completed. Hole in history created.')
+        logger.info('Total number of pages: %i, skipped %i', tpages, tpages - npages)
+
+    def fetch_all_pages(namespaces_contents):
+        npages = 0
+        tpages = 0
+        pages_done = []
+        for ns in namespaces_contents:
+            apcontinue = ''
+            logger.debug('Getting pages for namespace: %s', ns)
+            while apcontinue is not None:
+                raw_pages = self.client.get_pages(ns, apcontinue)
+                data_json = json.loads(raw_pages)
+                if 'query-continue' in data_json:
+                    apcontinue = data_json['query-continue']['allpages']['apcontinue']
+                elif 'continue' in data_json:
+                    apcontinue = data_json['continue']['apcontinue']
+                else:
+                    apcontinue = None
+                pages_json = data_json['query']['allpages']
+                for page in pages_json:
+                    if page['pageid'] in pages_done:
+                        logger.debug('Page %s already processed; skipped', page['pageid'])
+                        continue
+                    tpages += 1
+                    pages_done.append(page['pageid'])
+                    page_reviews = self.__get_page_reviews(page)
+                    if not page_reviews:
+                        logger.warning('Revisions not found in %s [page id: %s], page skipped', page['title'], page['pageid'])
+                        continue
+                    yield page_reviews
+                    npages += 1
+        logger.info('Total number of pages: %i, skipped %i', tpages, tpages - npages)
+    logger.info(""Looking for pages at url '%s'"", self.url)
+    if from_date:
+        if (datetime_utcnow() - from_date).days >= MAX_RECENT_DAYS:
+            cause = ""Can't get incremental pages older than %i days."" % MAX_RECENT_DAYS
+            cause += ' Do a complete analysis without from_date for older changes.'
+            raise BackendError(cause=cause)
+    namespaces_contents = self.__get_namespaces_contents()
+    if not from_date:
+        return fetch_all_pages(namespaces_contents)
+    else:
+        return fetch_incremental_changes(namespaces_contents)",553,1171,18,3,0,24,0,9.0,59,14.094344562222101,Fetch the pages from the backend url.,get the list of all the given ids .,return a list of the given .,return a list of the given .,Fetch all recent changes for pre1-27.
+test-15816-84cc009448,"def unchunk(self):
+    plan, padding, vshape, split = (self.plan, self.padding, self.vshape, self.split)
+    nchunks = self.getnumber(plan, vshape)
+    full_shape = concatenate((nchunks, plan))
+    n = len(vshape)
+    perm = concatenate(list(zip(range(n), range(n, 2 * n))))
+    if self.uniform:
+
+        def _unchunk(it):
+            ordered = sorted(it, key=lambda kv: kv[0][split:])
+            keys, values = zip(*ordered)
+            yield (keys[0][:split], asarray(values).reshape(full_shape).transpose(perm).reshape(vshape))
+    else:
+
+        def _unchunk(it):
+            ordered = sorted(it, key=lambda kv: kv[0][split:])
+            keys, values = zip(*ordered)
+            k_chks = [k[split:] for k in keys]
+            arr = empty(nchunks, dtype='object')
+            for i, d in zip(k_chks, values):
+                arr[i] = d
+            yield (keys[0][:split], allstack(arr.tolist()))
+    if self.padded:
+        removepad = self.removepad
+        rdd = self._rdd.map(lambda kv: (kv[0], removepad(kv[0][split:], kv[1], nchunks, padding, axes=range(n))))
+    else:
+        rdd = self._rdd
+    if array_equal(self.plan, self.vshape):
+        rdd = rdd.map(lambda kv: (kv[0][:split], kv[1]))
+        ordered = self._ordered
+    else:
+        ranges = self.kshape
+        npartitions = int(prod(ranges))
+        if len(self.kshape) == 0:
+            partitioner = lambda k: 0
+        else:
+            partitioner = lambda k: ravel_multi_index(k[:split], ranges)
+        rdd = rdd.partitionBy(numPartitions=npartitions, partitionFunc=partitioner).mapPartitions(_unchunk)
+        ordered = True
+    if array_equal(self.vshape, [1]):
+        rdd = rdd.mapValues(lambda v: squeeze(v))
+        newshape = self.shape[:-1]
+    else:
+        newshape = self.shape
+    return BoltArraySpark(rdd, shape=newshape, split=self._split, dtype=self.dtype, ordered=ordered)",540,1103,6,3,0,35,0,9.0,57,14.060443010546418,"Convert a chunked array back into a full array with (key,value) pairs where key is a tuple of indices, and value is an ndarray.",returns the list of the given ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` `,return the given of the given .,return the given of the given .,Unchunk the data.
+test-13259-3b6fb9d456,"def to_file(self, filepath, codec='utf-8', mode='normal'):
+    self.tier_num = len(self.tiers)
+    if mode in ['binary', 'b']:
+        with open(filepath, 'wb') as f:
+
+            def writebstr(s):
+                try:
+                    bstr = s.encode('ascii')
+                except UnicodeError:
+                    f.write(b'\xff\xff')
+                    bstr = b''.join((struct.pack('>h', ord(c)) for c in s))
+                f.write(struct.pack('>h', len(s)))
+                f.write(bstr)
+            f.write(b'ooBinaryFile\x08TextGrid')
+            f.write(struct.pack('>d', self.xmin))
+            f.write(struct.pack('>d', self.xmax))
+            f.write(b'\x01')
+            f.write(struct.pack('>i', self.tier_num))
+            for tier in self.tiers:
+                f.write(chr(len(tier.tier_type)).encode('ascii'))
+                f.write(tier.tier_type.encode('ascii'))
+                writebstr(tier.name)
+                f.write(struct.pack('>d', tier.xmin))
+                f.write(struct.pack('>d', tier.xmax))
+                ints = tier.get_all_intervals()
+                f.write(struct.pack('>i', len(ints)))
+                itier = tier.tier_type == 'IntervalTier'
+                for c in ints:
+                    f.write(struct.pack('>d', c[0]))
+                    itier and f.write(struct.pack('>d', c[1]))
+                    writebstr(c[2 if itier else 1])
+    elif mode in ['normal', 'n', 'short', 's']:
+        with codecs.open(filepath, 'w', codec) as f:
+            short = mode[0] == 's'
+
+            def wrt(indent, prefix, value, ff=''):
+                indent = 0 if short else indent
+                prefix = '' if short else prefix
+                if value is not None or not short:
+                    s = u'{{}}{{}}{}\n'.format(ff)
+                    f.write(s.format(' ' * indent, prefix, value))
+            f.write(u'File type = ""ooTextFile""\nObject class = ""TextGrid""\n\n')
+            wrt(0, u'xmin = ', self.xmin, '{:f}')
+            wrt(0, u'xmax = ', self.xmax, '{:f}')
+            wrt(0, u'tiers? ', u'<exists>', '{}')
+            wrt(0, u'size = ', self.tier_num, '{:d}')
+            wrt(0, u'item []:', None)
+            for tnum, tier in enumerate(self.tiers, 1):
+                wrt(4, u'item [{:d}]:'.format(tnum), None)
+                wrt(8, u'class = ', tier.tier_type, '""{}""')
+                wrt(8, u'name = ', tier.name, '""{}""')
+                wrt(8, u'xmin = ', tier.xmin, '{:f}')
+                wrt(8, u'xmax = ', tier.xmax, '{:f}')
+                if tier.tier_type == 'IntervalTier':
+                    ints = tier.get_all_intervals()
+                    wrt(8, u'intervals: size = ', len(ints), '{:d}')
+                    for i, c in enumerate(ints):
+                        wrt(8, 'intervals [{:d}]:'.format(i + 1), None)
+                        wrt(12, 'xmin = ', c[0], '{:f}')
+                        wrt(12, 'xmax = ', c[1], '{:f}')
+                        wrt(12, 'text = ', c[2].replace('""', '""""'), '""{}""')
+                elif tier.tier_type == 'TextTier':
+                    wrt(8, u'points: size = ', len(tier.intervals), '{:d}')
+                    for i, c in enumerate(tier.get_intervals()):
+                        wrt(8, 'points [{:d}]:'.format(i + 1), None)
+                        wrt(12, 'number = ', c[0], '{:f}')
+                        wrt(12, 'mark = ', c[1].replace('""', '""""'), '""{}""')
+    else:
+        raise Exception('Unknown mode')",756,1632,14,3,0,76,0,9.0,56,14.04305126783455,Write the object to a file.,write a file to a file .,return the given of the given .,return the given of the given .,Write the grid to a file.
+test-7100-98a826df58,"def json_encode(func):
+
+    def func_wrapper(self, indent, utf8):
+        if utf8:
+            encoding = '\\x%02x'
+        else:
+            encoding = '\\u%04x'
+        hex_regex = re.compile('(\\\\\\\\x[a-fA-F0-9]{2})')
+        unicode_regex = re.compile('(\\\\u[a-fA-F0-9]{4})')
+
+        def encode_decode_all(d, _decode=True):
+            if type(d) == dict:
+                for k in d:
+                    if type(d[k]) in [dict, list]:
+                        if _decode:
+                            d[k] = encode_decode_all(d[k])
+                        else:
+                            d[k] = encode_decode_all(d[k], _decode=False)
+                    elif type(d[k]) == str:
+                        if _decode:
+                            d[k] = decode(d[k])
+                        else:
+                            d[k] = encode(d[k])
+            elif type(d) == list:
+                arr = []
+                for e in d:
+                    if type(e) == str:
+                        if _decode:
+                            arr.append(decode(e))
+                        else:
+                            arr.append(encode(e))
+                    elif type(e) in [dict, list]:
+                        if _decode:
+                            arr.append(encode_decode_all(e))
+                        else:
+                            arr.append(encode_decode_all(e, _decode=False))
+                    else:
+                        arr.append(e)
+                return arr
+            elif _decode:
+                return decode(d)
+            else:
+                return encode(d)
+            return d
+
+        def decode(x):
+            tmp = ''.join((encoding % ord(c) if c not in p else c for c in x))
+            if sys.version_info >= (3, 0):
+                return str(tmp)
+            else:
+                for encoded in unicode_regex.findall(tmp):
+                    tmp = tmp.replace(encoded, encoded.decode('unicode_escape'))
+                return unicode(tmp)
+
+        def encode(x):
+            for encoded in hex_regex.findall(x):
+                if sys.version_info >= (3, 0):
+                    x = x.replace(encoded, bytes(str(encoded).replace('\\\\x', '\\x'), 'utf-8').decode('unicode_escape'))
+                else:
+                    x = x.replace(encoded, str(encoded).replace('\\\\x', '\\x').decode('string_escape'))
+            return x
+        if indent:
+            return encode_decode_all('{0}'.format(json.dumps(encode_decode_all(func(self)), indent=5)), _decode=False)
+        else:
+            return encode_decode_all('{0}'.format(json.dumps(encode_decode_all(func(self)))), _decode=False)
+    return func_wrapper",503,1036,19,5,0,50,0,9.0,56,14.04305126783455,"Decorator used to change the return value from PJFFactory.fuzzed, it makes the structure printable",return a list of all the given in the given ` ` . ` ` .,return a list of the given .,return a list of the given .,Return a JSON encoded string.
+test-17337-86d5c22b94,"def check(self, ndict: dict, info='') -> bool:
+
+    def iscycle(thing, ndict: dict, info: str) -> bool:
+        idthing = id(thing)
+        ndict[info] = idthing
+        if idthing not in ndict:
+            ndict[idthing] = '%s:%s no cycle' % (type(thing), info)
+            return False
+        else:
+            ndict[idthing] += '\n%s:%s cycle' % (type(thing), info)
+            return True
+
+    def recurs(thing, ndict: dict, info: str) -> bool:
+        if not iscycle(thing, ndict, info):
+            res = False
+            if isinstance(thing, list):
+                idx = 0
+                for i in thing:
+                    res |= recurs(i, ndict, '%s[%d]' % (info, idx))
+                    idx += 1
+            elif isinstance(thing, Node):
+                res |= thing.check(ndict, info)
+            elif isinstance(thing, dict):
+                for k, v in thing.items():
+                    res |= recurs(v, ndict, '%s[%s]' % (info, k))
+            return res
+        return True
+    if len(ndict) == 0:
+        ndict['self'] = id(self)
+        info = 'self'
+    if not iscycle(self, ndict, info):
+        res = False
+        if len(self) > 0:
+            if hasattr(self, 'keys'):
+                keys = list(self.keys())
+                for k in keys:
+                    ndict['[' + repr(k) + ']'] = id(self[k])
+                    res |= recurs(self[k], ndict, '%s[%s]' % (info, k))
+        keys = list(vars(self).keys())
+        for k in keys:
+            ndict['.' + k] = id(getattr(self, k))
+            res |= recurs(getattr(self, k), ndict, '%s.%s' % (info, k))
+        return res
+    return True",414,852,13,3,0,28,0,9.0,56,14.04305126783455,"Debug method, help detect cycle and/or other incoherence in a tree of Node",check if the given is a valid .,return a list of the given .,return a list of the given .,Check if this node is a cycle.
+test-5966-f3cec659cd,"def replicated(*decArgs, **decKwargs):
+
+    def replicatedImpl(func):
+
+        def newFunc(self, *args, **kwargs):
+            if kwargs.pop('_doApply', False):
+                return func(self, *args, **kwargs)
+            else:
+                if isinstance(self, SyncObj):
+                    applier = self._applyCommand
+                    funcName = self._getFuncName(func.__name__)
+                    funcID = self._methodToID[funcName]
+                elif isinstance(self, SyncObjConsumer):
+                    consumerId = id(self)
+                    funcName = self._syncObj._getFuncName((consumerId, func.__name__))
+                    funcID = self._syncObj._methodToID[consumerId, funcName]
+                    applier = self._syncObj._applyCommand
+                else:
+                    raise SyncObjException('Class should be inherited from SyncObj or SyncObjConsumer')
+                callback = kwargs.pop('callback', None)
+                if kwargs:
+                    cmd = (funcID, args, kwargs)
+                elif args and (not kwargs):
+                    cmd = (funcID, args)
+                else:
+                    cmd = funcID
+                sync = kwargs.pop('sync', False)
+                if callback is not None:
+                    sync = False
+                if sync:
+                    asyncResult = AsyncResult()
+                    callback = asyncResult.onResult
+                timeout = kwargs.pop('timeout', None)
+                applier(pickle.dumps(cmd), callback, _COMMAND_TYPE.REGULAR)
+                if sync:
+                    res = asyncResult.event.wait(timeout)
+                    if not res:
+                        raise SyncObjException('Timeout')
+                    if not asyncResult.error == 0:
+                        raise SyncObjException(asyncResult.error)
+                    return asyncResult.result
+        func_dict = newFunc.__dict__ if is_py3 else newFunc.func_dict
+        func_dict['replicated'] = True
+        func_dict['ver'] = int(decKwargs.get('ver', 0))
+        func_dict['origName'] = func.__name__
+        callframe = sys._getframe(1 if decKwargs else 2)
+        namespace = callframe.f_locals
+        newFuncName = func.__name__ + '_v' + str(func_dict['ver'])
+        namespace[newFuncName] = __copy_func(newFunc, newFuncName)
+        functools.update_wrapper(newFunc, func)
+        return newFunc
+    if len(decArgs) == 1 and len(decKwargs) == 0 and callable(decArgs[0]):
+        return replicatedImpl(decArgs[0])
+    return replicatedImpl",448,926,11,3,0,27,0,9.0,52,13.970291913552122,"Replicated decorator. Use it to mark your class members that modifies a class state. Function will be called asynchronously. Function accepts flowing additional parameters (optional): 'callback': callback(result, failReason), failReason - `FAIL_REASON <#pysyncobj.FAIL_REASON>`_. 'sync': True - to block execution and wait for result, False - async call. If callback is passed, 'sync' option is ignored. 'timeout': if 'sync' is enabled, and no result is available for 'timeout' seconds - SyncObjException will be raised. These parameters are reserved and should not be used in kwargs of your replicated method.",return a list of all the given arguments .,return the given of the given .,return the given of the given .,Replicated function.
+test-14429-57f2ada55a,"def get_async_monoprice(port_url, loop):
+    lock = asyncio.Lock()
+
+    def locked_coro(coro):
+
+        @asyncio.coroutine
+        @wraps(coro)
+        def wrapper(*args, **kwargs):
+            with (yield from lock):
+                return (yield from coro(*args, **kwargs))
+        return wrapper
+
+    class MonopriceAsync(Monoprice):
+
+        def __init__(self, monoprice_protocol):
+            self._protocol = monoprice_protocol
+
+        @locked_coro
+        @asyncio.coroutine
+        def zone_status(self, zone: int):
+            string = (yield from self._protocol.send(_format_zone_status_request(zone), skip=6))
+            return ZoneStatus.from_string(string)
+
+        @locked_coro
+        @asyncio.coroutine
+        def set_power(self, zone: int, power: bool):
+            yield from self._protocol.send(_format_set_power(zone, power))
+
+        @locked_coro
+        @asyncio.coroutine
+        def set_mute(self, zone: int, mute: bool):
+            yield from self._protocol.send(_format_set_mute(zone, mute))
+
+        @locked_coro
+        @asyncio.coroutine
+        def set_volume(self, zone: int, volume: int):
+            yield from self._protocol.send(_format_set_volume(zone, volume))
+
+        @locked_coro
+        @asyncio.coroutine
+        def set_treble(self, zone: int, treble: int):
+            yield from self._protocol.send(_format_set_treble(zone, treble))
+
+        @locked_coro
+        @asyncio.coroutine
+        def set_bass(self, zone: int, bass: int):
+            yield from self._protocol.send(_format_set_bass(zone, bass))
+
+        @locked_coro
+        @asyncio.coroutine
+        def set_balance(self, zone: int, balance: int):
+            yield from self._protocol.send(_format_set_balance(zone, balance))
+
+        @locked_coro
+        @asyncio.coroutine
+        def set_source(self, zone: int, source: int):
+            yield from self._protocol.send(_format_set_source(zone, source))
+
+        @locked_coro
+        @asyncio.coroutine
+        def restore_zone(self, status: ZoneStatus):
+            yield from self._protocol.send(_format_set_power(status.zone, status.power))
+            yield from self._protocol.send(_format_set_mute(status.zone, status.mute))
+            yield from self._protocol.send(_format_set_volume(status.zone, status.volume))
+            yield from self._protocol.send(_format_set_treble(status.zone, status.treble))
+            yield from self._protocol.send(_format_set_bass(status.zone, status.bass))
+            yield from self._protocol.send(_format_set_balance(status.zone, status.balance))
+            yield from self._protocol.send(_format_set_source(status.zone, status.source))
+
+    class MonopriceProtocol(asyncio.Protocol):
+
+        def __init__(self, loop):
+            super().__init__()
+            self._loop = loop
+            self._lock = asyncio.Lock()
+            self._transport = None
+            self._connected = asyncio.Event(loop=loop)
+            self.q = asyncio.Queue(loop=loop)
+
+        def connection_made(self, transport):
+            self._transport = transport
+            self._connected.set()
+            _LOGGER.debug('port opened %s', self._transport)
+
+        def data_received(self, data):
+            asyncio.ensure_future(self.q.put(data), loop=self._loop)
+
+        @asyncio.coroutine
+        def send(self, request: bytes, skip=0):
+            yield from self._connected.wait()
+            result = bytearray()
+            with (yield from self._lock):
+                self._transport.serial.reset_output_buffer()
+                self._transport.serial.reset_input_buffer()
+                while not self.q.empty():
+                    self.q.get_nowait()
+                self._transport.write(request)
+                try:
+                    while True:
+                        result += (yield from asyncio.wait_for(self.q.get(), TIMEOUT, loop=self._loop))
+                        if len(result) > skip and result[-LEN_EOL:] == EOL:
+                            ret = bytes(result)
+                            _LOGGER.debug('Received ""%s""', ret)
+                            return ret.decode('ascii')
+                except asyncio.TimeoutError:
+                    _LOGGER.error(""Timeout during receiving response for command '%s', received='%s'"", request, result)
+                    raise
+    _, protocol = (yield from create_serial_connection(loop, functools.partial(MonopriceProtocol, loop), port_url, baudrate=9600))
+    return MonopriceAsync(protocol)",796,1623,7,17,2,60,0,11.0,6,13.945910149055313,"Return asynchronous version of Monoprice interface :param port_url: serial port, i.e. '/dev/ttyUSB0' :return: asynchronous implementation of Monoprice interface",add a new to the given .,return the given of the given .,return the given of the given .,Get a monoprice async function.
+test-8432-82af2f850b,"def cache(requires=None, disabled=False, applied_on_method=False, check_param=True, limit=None):
+    if not requires:
+        requires = []
+    elif isinstance(requires, collections.Callable):
+        requires = [requires]
+    if not isinstance(check_param, (bool, str)):
+        raise TypeError(""'check_param' must be a str (name of the param to check) or a bool"")
+    if limit is not None and (not isinstance(limit, int)):
+        raise TypeError(""'limit' must be an int (number of cache entries to keep) or None"")
+    if not hasattr(cache, 'funcs_references'):
+        cache.funcs_references = {}
+    if not hasattr(cache, 'dependencies'):
+        cache.dependencies = {}
+    if not hasattr(cache, 'memories'):
+        cache.memories = {}
+
+    def decorator(func):
+        cache.funcs_references[func.__name__] = get_orig_function(func)
+        dependencies_names = []
+        for requirement in requires:
+            if isinstance(requirement, collections.Callable):
+                req_name = requirement.__name__
+                cache.funcs_references[req_name] = get_orig_function(requirement)
+            elif requirement not in cache.funcs_references:
+                req_name = requirement
+                cache.funcs_references[req_name] = None
+            dependencies_names.append(req_name)
+        cache.dependencies[func.__name__] = dependencies_names
+
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            current_memory = cache.memories.get(current_thread().name)
+            if disabled is True or current_memory is None:
+                return func(*args, **kwargs)
+            concatenated_source_code = ''
+            dependencies = resolve_dependencies(func.__name__, cache.dependencies)
+            for func_name in dependencies:
+                function = cache.funcs_references[func_name]
+                if function is None:
+                    raise Exception(f""Can't get source code of function '{func_name}'"")
+                source_code = get_func_sourcecode(function)
+                concatenated_source_code += source_code
+            md5_hash = md5(str.encode(concatenated_source_code)).hexdigest()
+            tmp_extra_kwargs = {'__func_dependencies_hash__': md5_hash, '__original_func_name__': func.__name__}
+            if check_param is True:
+                kwargs.update(tmp_extra_kwargs)
+                if applied_on_method:
+                    self_arg, args = (args[0], args[1:])
+
+                @wraps(func)
+                def f(*args, **kwargs):
+                    for k in tmp_extra_kwargs.keys():
+                        del kwargs[k]
+                    if applied_on_method:
+                        args = (self_arg,) + args
+                    return func(*args, **kwargs)
+                f = current_memory.cache(f)
+                result = f(*args, **kwargs)
+            else:
+                if isinstance(check_param, str):
+                    check_only_param_value = get_param_value_from_func_call(param_name=check_param, func=func, call_args=args, call_kwargs=kwargs)
+                    tmp_extra_kwargs['__check_only__'] = check_only_param_value
+
+                @wraps(func)
+                def f(**tmp_extra_kwargs):
+                    return func(*args, **kwargs)
+                f = current_memory.cache(f)
+                result = f(**tmp_extra_kwargs)
+            if limit is not None:
+                clean_cachedir_old_entries(f.store_backend, func.__name__, limit)
+            return result
+        return wrapper
+    return decorator",581,1198,19,5,0,35,0,9.0,48,13.891820298110627,Avoid to recompute a function if its parameters and its source code doesnt have changed.,create a new instance from a json file .,return a list of the given .,return a list of the given .,Return the source code of a function.
+test-17364-2ad35f67a1,"def checktypes(func):
+    sig = inspect.signature(func)
+    types = {}
+    for param in sig.parameters.values():
+        param_type = param.annotation
+        if param_type is param.empty or not inspect.isclass(param_type):
+            continue
+        types[param.name] = param_type
+        if param.default is not param.empty and (not isinstance(param.default, param_type)):
+            raise ValueError('{func}: wrong type of a default value for {arg!r}'.format(func=func.__qualname__, arg=param.name))
+
+    def check_type(sig, arg_name, arg_type, arg_value):
+        if not isinstance(arg_value, arg_type):
+            raise ValueError('{func}: wrong type of {arg!r} argument, {exp!r} expected, got {got!r}'.format(func=func.__qualname__, arg=arg_name, exp=arg_type.__name__, got=type(arg_value).__name__))
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        ba = sig.bind(*args, **kwargs)
+        for arg_name, arg in ba.arguments.items():
+            try:
+                type_ = types[arg_name]
+            except KeyError:
+                continue
+            else:
+                param = sig.parameters[arg_name]
+                if param.kind == param.VAR_POSITIONAL:
+                    for value in arg:
+                        check_type(sig, arg_name, type_, value)
+                elif param.kind == param.VAR_KEYWORD:
+                    for subname, value in arg.items():
+                        check_type(sig, arg_name + ':' + subname, type_, value)
+                else:
+                    check_type(sig, arg_name, type_, arg)
+        result = func(*ba.args, **ba.kwargs)
+        return_type = sig.return_annotation
+        if return_type is not sig.empty and isinstance(return_type, type) and (not isinstance(result, return_type)):
+            raise ValueError('{func}: wrong return type, {exp} expected, got {got}'.format(func=func.__qualname__, exp=return_type.__name__, got=type(result).__name__))
+        return result
+    return wrapper",384,779,12,3,0,23,0,9.0,48,13.891820298110627,Decorator to verify arguments and return types.,decorator for a given function .,return the given of the given .,return the given of the given .,Checks the types of a function.
+test-15376-1671f01c6c,"def select_content_type(requested, available):
+
+    class Match(object):
+        WILDCARD, PARTIAL, FULL_TYPE = (2, 1, 0)
+
+        def __init__(self, candidate, pattern):
+            self.candidate = candidate
+            self.pattern = pattern
+            if pattern.content_type == pattern.content_subtype == '*':
+                self.match_type = self.WILDCARD
+            elif pattern.content_subtype == '*':
+                self.match_type = self.PARTIAL
+            else:
+                self.match_type = self.FULL_TYPE
+            self.parameter_distance = len(self.candidate.parameters)
+            for key, value in candidate.parameters.items():
+                if key in pattern.parameters:
+                    if pattern.parameters[key] == value:
+                        self.parameter_distance -= 1
+                    else:
+                        self.parameter_distance += 1
+
+    def extract_quality(obj):
+        return getattr(obj, 'quality', 1.0)
+    matches = []
+    for pattern in sorted(requested, key=extract_quality, reverse=True):
+        for candidate in sorted(available):
+            if _content_type_matches(candidate, pattern):
+                if candidate == pattern:
+                    if extract_quality(pattern) == 0.0:
+                        raise errors.NoMatch
+                    return (candidate, pattern)
+                matches.append(Match(candidate, pattern))
+    if not matches:
+        raise errors.NoMatch
+    matches = sorted(matches, key=attrgetter('match_type', 'parameter_distance'))
+    return (matches[0].candidate, matches[0].pattern)",280,578,11,3,1,11,0,10.0,17,13.890371757896165,Selects the best content type.,returns a list of all the given ids .,return the given of the given .,return the given of the given .,Select the content type matching the given requested and available.
+test-20518-c692a4fb2d,"def generic(func):
+    _sentinel = object()
+
+    def _by_class(*args, **kw):
+        cls = args[0].__class__
+        for t in type(cls.__name__, (cls, object), {}).__mro__:
+            f = _gbt(t, _sentinel)
+            if f is not _sentinel:
+                return f(*args, **kw)
+        else:
+            return func(*args, **kw)
+    _by_type = {object: func}
+    try:
+        _by_type[InstanceType] = _by_class
+    except NameError:
+        pass
+    _gbt = _by_type.get
+
+    def when_type(*types):
+        for t in types:
+            if not isinstance(t, classtypes):
+                raise TypeError('%r is not a type or class' % (t,))
+
+        def decorate(f):
+            for t in types:
+                if _by_type.setdefault(t, f) is not f:
+                    raise TypeError('%r already has method for type %r' % (func, t))
+            return f
+        return decorate
+    _by_object = {}
+    _gbo = _by_object.get
+
+    def when_object(*obs):
+
+        def decorate(f):
+            for o in obs:
+                if _by_object.setdefault(id(o), (o, f))[1] is not f:
+                    raise TypeError('%r already has method for object %r' % (func, o))
+            return f
+        return decorate
+
+    def dispatch(*args, **kw):
+        f = _gbo(id(args[0]), _sentinel)
+        if f is _sentinel:
+            for t in type(args[0]).__mro__:
+                f = _gbt(t, _sentinel)
+                if f is not _sentinel:
+                    return f(*args, **kw)
+            else:
+                return func(*args, **kw)
+        else:
+            return f[1](*args, **kw)
+    dispatch.__name__ = func.__name__
+    dispatch.__dict__ = func.__dict__.copy()
+    dispatch.__doc__ = func.__doc__
+    dispatch.__module__ = func.__module__
+    dispatch.when_type = when_type
+    dispatch.when_object = when_object
+    dispatch.default = func
+    dispatch.has_object = lambda o: id(o) in _by_object
+    dispatch.has_type = lambda t: t in _by_type
+    return dispatch",433,885,13,7,0,21,0,9.0,47,13.87120101090789,Create a simple generic function,return a list of all the given arguments .,return a list of the given .,return a list of the given .,Decorator for generic methods.
+test-701-491c3567fd,"def _process_backfill_task_instances(self, ti_status, executor, pickle_id, start_date=None, session=None):
+    executed_run_dates = []
+    while (len(ti_status.to_run) > 0 or len(ti_status.running) > 0) and len(ti_status.deadlocked) == 0:
+        self.log.debug('*** Clearing out not_ready list ***')
+        ti_status.not_ready.clear()
+
+        @provide_session
+        def _per_task_process(task, key, ti, session=None):
+            ti.refresh_from_db()
+            task = self.dag.get_task(ti.task_id)
+            ti.task = task
+            ignore_depends_on_past = self.ignore_first_depends_on_past and ti.execution_date == (start_date or ti.start_date)
+            self.log.debug('Task instance to run %s state %s', ti, ti.state)
+            if ti.state == State.SUCCESS:
+                ti_status.succeeded.add(key)
+                self.log.debug(""Task instance %s succeeded. Don't rerun."", ti)
+                ti_status.to_run.pop(key)
+                if key in ti_status.running:
+                    ti_status.running.pop(key)
+                return
+            elif ti.state == State.SKIPPED:
+                ti_status.skipped.add(key)
+                self.log.debug(""Task instance %s skipped. Don't rerun."", ti)
+                ti_status.to_run.pop(key)
+                if key in ti_status.running:
+                    ti_status.running.pop(key)
+                return
+            elif ti.state == State.NONE:
+                self.log.warning('FIXME: task instance {} state was set to None externally. This should not happen')
+                ti.set_state(State.SCHEDULED, session=session)
+            if self.rerun_failed_tasks:
+                if ti.state in (State.FAILED, State.UPSTREAM_FAILED):
+                    self.log.error('Task instance {ti} with state {state}'.format(ti=ti, state=ti.state))
+                    if key in ti_status.running:
+                        ti_status.running.pop(key)
+                    ti.set_state(State.SCHEDULED, session=session)
+            elif ti.state in (State.FAILED, State.UPSTREAM_FAILED):
+                self.log.error('Task instance {ti} with {state} state'.format(ti=ti, state=ti.state))
+                ti_status.failed.add(key)
+                ti_status.to_run.pop(key)
+                if key in ti_status.running:
+                    ti_status.running.pop(key)
+                return
+            backfill_context = DepContext(deps=RUN_DEPS, ignore_depends_on_past=ignore_depends_on_past, ignore_task_deps=self.ignore_task_deps, flag_upstream_failed=True)
+            if ti.are_dependencies_met(dep_context=backfill_context, session=session, verbose=self.verbose):
+                ti.refresh_from_db(lock_for_update=True, session=session)
+                if ti.state in (State.SCHEDULED, State.UP_FOR_RETRY, State.UP_FOR_RESCHEDULE):
+                    if executor.has_task(ti):
+                        self.log.debug('Task Instance %s already in executor waiting for queue to clear', ti)
+                    else:
+                        self.log.debug('Sending %s to executor', ti)
+                        ti.state = State.QUEUED
+                        ti.queued_dttm = timezone.utcnow() if not ti.queued_dttm else ti.queued_dttm
+                        session.merge(ti)
+                        cfg_path = None
+                        if executor.__class__ in (executors.LocalExecutor, executors.SequentialExecutor):
+                            cfg_path = tmp_configuration_copy()
+                        executor.queue_task_instance(ti, mark_success=self.mark_success, pickle_id=pickle_id, ignore_task_deps=self.ignore_task_deps, ignore_depends_on_past=ignore_depends_on_past, pool=self.pool, cfg_path=cfg_path)
+                        ti_status.running[key] = ti
+                        ti_status.to_run.pop(key)
+                session.commit()
+                return
+            if ti.state == State.UPSTREAM_FAILED:
+                self.log.error('Task instance %s upstream failed', ti)
+                ti_status.failed.add(key)
+                ti_status.to_run.pop(key)
+                if key in ti_status.running:
+                    ti_status.running.pop(key)
+                return
+            if ti.state == State.UP_FOR_RETRY:
+                self.log.debug('Task instance %s retry period not expired yet', ti)
+                if key in ti_status.running:
+                    ti_status.running.pop(key)
+                ti_status.to_run[key] = ti
+                return
+            if ti.state == State.UP_FOR_RESCHEDULE:
+                self.log.debug('Task instance %s reschedule period not expired yet', ti)
+                if key in ti_status.running:
+                    ti_status.running.pop(key)
+                ti_status.to_run[key] = ti
+                return
+            self.log.debug('Adding %s to not_ready', ti)
+            ti_status.not_ready.add(key)
+        non_pool_slots = conf.getint('core', 'non_pooled_backfill_task_slot_count')
+        try:
+            for task in self.dag.topological_sort():
+                for key, ti in list(ti_status.to_run.items()):
+                    if task.task_id != ti.task_id:
+                        continue
+                    if task.pool:
+                        pool = session.query(models.Pool).filter(models.Pool.pool == task.pool).first()
+                        if not pool:
+                            raise PoolNotFound('Unknown pool: {}'.format(task.pool))
+                        open_slots = pool.open_slots(session=session)
+                        if open_slots <= 0:
+                            raise NoAvailablePoolSlot('Not scheduling since there are %s open slots in pool %s'.format(open_slots, task.pool))
+                    else:
+                        if non_pool_slots <= 0:
+                            raise NoAvailablePoolSlot('Not scheduling since there are no non_pooled_backfill_task_slot_count.')
+                        non_pool_slots -= 1
+                    num_running_tasks = DAG.get_num_task_instances(self.dag_id, states=(State.QUEUED, State.RUNNING))
+                    if num_running_tasks >= self.dag.concurrency:
+                        raise DagConcurrencyLimitReached('Not scheduling since concurrency limit is reached.')
+                    _per_task_process(task, key, ti)
+        except (NoAvailablePoolSlot, DagConcurrencyLimitReached) as e:
+            self.log.debug(e)
+        self.heartbeat()
+        executor.heartbeat()
+        if ti_status.not_ready and ti_status.not_ready == set(ti_status.to_run) and (len(ti_status.running) == 0):
+            self.log.warning('Deadlock discovered for ti_status.to_run=%s', ti_status.to_run.values())
+            ti_status.deadlocked.update(ti_status.to_run.values())
+            ti_status.to_run.clear()
+        self._manage_executor_state(ti_status.running)
+        self._update_counters(ti_status=ti_status)
+        _dag_runs = ti_status.active_runs[:]
+        for run in _dag_runs:
+            run.update_state(session=session)
+            if run.state in State.finished():
+                ti_status.finished_runs += 1
+                ti_status.active_runs.remove(run)
+                executed_run_dates.append(run.execution_date)
+        self._log_progress(ti_status)
+    return executed_run_dates",1251,2552,34,2,0,82,0,8.0,128,13.859812404361673,Process a set of task instances from a set of dag runs. Special handling is done to account for different task instance states that could be present when running them in a backfill process.,add a new record to the given key .,return the given of the given .,return the given of the given .,Process task instances.
+test-14441-41c9499101,"def parse_notification_xml(xml: str) -> Union[AliasRegistration, Payment]:
+    body = fromstring(xml).find('body')
+    transaction = body.find('transaction')
+    _user_parameters = transaction.find('userParameters')
+
+    def get_named_parameter(name):
+        return _user_parameters.find(""parameter[@name='"" + name + ""']"")
+
+    def success():
+        return transaction.get('status') == 'success'
+
+    def parse_success():
+        computed_signature = sign_web(body.get('merchantId'), transaction.find('amount').text, transaction.find('currency').text, transaction.find('uppTransactionId').text)
+        sign2 = get_named_parameter('sign2').text
+        if computed_signature != sign2:
+            raise ValueError('sign2 did not match computed signature')
+        success = transaction.find('success')
+        d = dict(response_code=success.find('responseCode').text, response_message=success.find('responseMessage').text, authorization_code=success.find('authorizationCode').text, acquirer_authorization_code=success.find('acqAuthorizationCode').text)
+        return {k: v for k, v in d.items() if v is not None}
+
+    def parse_error():
+        error = transaction.find('error')
+        d = dict(error_code=error.find('errorCode').text, error_message=error.find('errorMessage').text, error_detail=error.find('errorDetail').text)
+        acquirer_error_code = get_named_parameter('acqErrorCode')
+        if acquirer_error_code is not None:
+            d['acquirer_error_code'] = acquirer_error_code.text
+        return {k: v for k, v in d.items() if v is not None}
+
+    def parse_common_attributes():
+        d = dict(transaction_id=transaction.find('uppTransactionId').text, merchant_id=body.get('merchantId'), client_ref=transaction.get('refno'), amount=parse_money(transaction))
+        payment_method = transaction.find('pmethod')
+        if payment_method is not None:
+            d['payment_method'] = payment_method.text
+        request_type = transaction.find('reqtype')
+        if request_type is not None:
+            d['request_type'] = request_type.text
+        credit_card_country = get_named_parameter('returnCustomerCountry')
+        if credit_card_country is not None:
+            d['credit_card_country'] = credit_card_country.text
+        expiry_month = get_named_parameter('expm')
+        if expiry_month is not None:
+            d['expiry_month'] = int(expiry_month.text)
+        expiry_year = get_named_parameter('expy')
+        if expiry_year is not None:
+            d['expiry_year'] = int(expiry_year.text)
+        return d
+    use_alias_parameter = get_named_parameter('useAlias')
+    if use_alias_parameter is not None and use_alias_parameter.text == 'true':
+        d = dict(parse_common_attributes())
+        masked_card_number = get_named_parameter('maskedCC')
+        if masked_card_number is not None:
+            d['masked_card_number'] = masked_card_number.text
+        card_alias = get_named_parameter('aliasCC')
+        if card_alias is not None:
+            d['card_alias'] = card_alias.text
+        if success():
+            d['success'] = True
+            d.update(parse_success())
+        else:
+            d['success'] = False
+            d.update(parse_error())
+        return AliasRegistration(**d)
+    elif success():
+        d = dict(success=True)
+        cardno = get_named_parameter('cardno')
+        if cardno is not None:
+            d['masked_card_number'] = cardno.text
+        d.update(parse_common_attributes())
+        d.update(parse_success())
+        return Payment(**d)
+    else:
+        d = dict(success=False)
+        d.update(parse_common_attributes())
+        d.update(parse_error())
+        return Payment(**d)",676,1413,13,6,0,64,0,9.0,45,13.828641396489095,Both alias registration and payments are received here. We can differentiate them by looking at the use-alias user-parameter (and verifying the amount is o).,"check if the given is a valid , or a list of the given object .",return the given of the given .,return the given of the given .,Parse a notification XML string.
+test-14930-e6e7e24dd8,"def parse_pattern(pattern):
+    if isinstance(pattern, NumberPattern):
+        return pattern
+
+    def _match_number(pattern):
+        rv = number_re.search(pattern)
+        if rv is None:
+            raise ValueError('Invalid number pattern %r' % pattern)
+        return rv.groups()
+    pos_pattern = pattern
+    if ';' in pattern:
+        pos_pattern, neg_pattern = pattern.split(';', 1)
+        pos_prefix, number, pos_suffix = _match_number(pos_pattern)
+        neg_prefix, _, neg_suffix = _match_number(neg_pattern)
+    else:
+        pos_prefix, number, pos_suffix = _match_number(pos_pattern)
+        neg_prefix = '-' + pos_prefix
+        neg_suffix = pos_suffix
+    if 'E' in number:
+        number, exp = number.split('E', 1)
+    else:
+        exp = None
+    if '@' in number:
+        if '.' in number and '0' in number:
+            raise ValueError('Significant digit patterns can not contain ""@"" or ""0""')
+    if '.' in number:
+        integer, fraction = number.rsplit('.', 1)
+    else:
+        integer = number
+        fraction = ''
+
+    def parse_precision(p):
+        min = max = 0
+        for c in p:
+            if c in '@0':
+                min += 1
+                max += 1
+            elif c == '#':
+                max += 1
+            elif c == ',':
+                continue
+            else:
+                break
+        return (min, max)
+    int_prec = parse_precision(integer)
+    frac_prec = parse_precision(fraction)
+    if exp:
+        exp_plus = exp.startswith('+')
+        exp = exp.lstrip('+')
+        exp_prec = parse_precision(exp)
+    else:
+        exp_plus = None
+        exp_prec = None
+    grouping = babel.numbers.parse_grouping(integer)
+    return NumberPattern(pattern, (pos_prefix, neg_prefix), (pos_suffix, neg_suffix), grouping, int_prec, frac_prec, exp_prec, exp_plus)",355,741,12,3,0,18,0,9.0,45,13.828641396489095,Parse number format patterns,returns a list of tuples of the given object .,return a list of the given .,return a list of the given .,Parse a number pattern.
+test-2749-dc2660e5bf,"def correlation(self, x, y=None, binby=[], limits=None, shape=default_shape, sort=False, sort_key=np.abs, selection=False, delay=False, progress=None):
+
+    @delayed
+    def corr(cov):
+        with np.errstate(divide='ignore', invalid='ignore'):
+            return cov[..., 0, 1] / (cov[..., 0, 0] * cov[..., 1, 1]) ** 0.5
+    if y is None:
+        if not isinstance(x, (tuple, list)):
+            raise ValueError('if y not given, x is expected to be a list or tuple, not %r' % x)
+        if _issequence(x) and (not _issequence(x[0])) and (len(x) == 2):
+            x = [x]
+        if not (_issequence(x) and all([_issequence(k) and len(k) == 2 for k in x])):
+            raise ValueError('if y not given, x is expected to be a list of lists with length 2, not %r' % x)
+        waslist = True
+        xlist, ylist = zip(*x)
+    else:
+        waslist, [xlist, ylist] = vaex.utils.listify(x, y)
+    limits = self.limits(binby, limits, selection=selection, delay=True)
+
+    @delayed
+    def echo(limits):
+        logger.debug('>>>>>>>>: %r %r', limits, np.array(limits).shape)
+    echo(limits)
+
+    @delayed
+    def calculate(limits):
+        results = []
+        for x, y in zip(xlist, ylist):
+            task = self.cov(x, y, binby=binby, limits=limits, shape=shape, selection=selection, delay=True, progress=progressbar)
+            results.append(corr(task))
+        return results
+    progressbar = vaex.utils.progressbars(progress)
+    correlations = calculate(limits)
+
+    @delayed
+    def finish(correlations):
+        if sort:
+            correlations = np.array(correlations)
+            indices = np.argsort(sort_key(correlations) if sort_key else correlations)[::-1]
+            sorted_x = list([x[k] for k in indices])
+            return (correlations[indices], sorted_x)
+        value = np.array(vaex.utils.unlistify(waslist, correlations))
+        return value
+    return self._delay(delay, finish(delayed_list(correlations)))",466,973,7,5,0,32,0,9.0,43,13.784189633918261,"Calculate the correlation coefficient cov[x,y]/(std[x]*std[y]) between and x and y, possibly on a grid defined by binby.",return a list of all the given ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` `,return a list of the given .,return a list of the given .,Calculates the correlation between two points.
+test-1939-18c1a8f14e,"def _parse_see_also(self, content):
+    items = []
+
+    def parse_item_name(text):
+        m = self._name_rgx.match(text)
+        if m:
+            g = m.groups()
+            if g[1] is None:
+                return (g[3], None)
+            else:
+                return (g[2], g[1])
+        raise ValueError('%s is not a item name' % text)
+
+    def push_item(name, rest):
+        if not name:
+            return
+        name, role = parse_item_name(name)
+        items.append((name, list(rest), role))
+        del rest[:]
+    current_func = None
+    rest = []
+    for line in content:
+        if not line.strip():
+            continue
+        m = self._name_rgx.match(line)
+        if m and line[m.end():].strip().startswith(':'):
+            push_item(current_func, rest)
+            current_func, line = (line[:m.end()], line[m.end():])
+            rest = [line.split(':', 1)[1].strip()]
+            if not rest[0]:
+                rest = []
+        elif not line.startswith(' '):
+            push_item(current_func, rest)
+            current_func = None
+            if ',' in line:
+                for func in line.split(','):
+                    push_item(func, [])
+            elif line.strip():
+                current_func = line
+        elif current_func is not None:
+            rest.append(line.strip())
+    push_item(current_func, rest)
+    return items",329,681,12,3,0,24,0,9.0,43,13.784189633918261,"func_name : Descriptive text continued text another_func_name : Descriptive text func_name1, func_name2, :meth:`func_name`, func_name3",parse a list of strings .,return a list of the given .,return the given of the given .,Parse see also.
+test-4025-32d5dbb8ac,"def format_config_for_graphql(config):
+
+    def _format_config_subdict(config, current_indent=0):
+        check.dict_param(config, 'config', key_type=str)
+        printer = IndentingStringIoPrinter(indent_level=2, current_indent=current_indent)
+        printer.line('{')
+        n_elements = len(config)
+        for i, key in enumerate(sorted(config, key=lambda x: x[0])):
+            value = config[key]
+            with printer.with_indent():
+                formatted_value = _format_config_item(value, current_indent=printer.current_indent).lstrip(' ').rstrip('\n')
+                printer.line('{key}: {formatted_value}{comma}'.format(key=key, formatted_value=formatted_value, comma=',' if i != n_elements - 1 else ''))
+        printer.line('}')
+        return printer.read()
+
+    def _format_config_sublist(config, current_indent=0):
+        printer = IndentingStringIoPrinter(indent_level=2, current_indent=current_indent)
+        printer.line('[')
+        n_elements = len(config)
+        for i, value in enumerate(config):
+            with printer.with_indent():
+                formatted_value = _format_config_item(value, current_indent=printer.current_indent).lstrip(' ').rstrip('\n')
+                printer.line('{formatted_value}{comma}'.format(formatted_value=formatted_value, comma=',' if i != n_elements - 1 else ''))
+        printer.line(']')
+        return printer.read()
+
+    def _format_config_item(config, current_indent=0):
+        printer = IndentingStringIoPrinter(indent_level=2, current_indent=current_indent)
+        if isinstance(config, dict):
+            return _format_config_subdict(config, printer.current_indent)
+        elif isinstance(config, list):
+            return _format_config_sublist(config, printer.current_indent)
+        elif isinstance(config, bool):
+            return repr(config).lower()
+        else:
+            return repr(config).replace(""'"", '""')
+    check.dict_param(config, 'config', key_type=str)
+    if not isinstance(config, dict):
+        check.failed('Expected a dict to format as config, got: {item}'.format(item=repr(config)))
+    return _format_config_subdict(config)",384,801,8,4,0,42,0,9.0,42,13.761200115693562,This recursive descent thing formats a config dict for GraphQL.,return a list of the given ` ` <unk> ` ` .,return a list of the given .,return a list of the given .,Format the configuration for a graphql query.
+test-3350-27fed053c4,"def _instruction_to_gate(self, instruction, layer):
+    current_cons = []
+    connection_label = None
+
+    def add_connected_gate(instruction, gates, layer, current_cons):
+        for i, gate in enumerate(gates):
+            layer.set_qubit(instruction.qargs[i], gate)
+            actual_index = self.qregs.index(instruction.qargs[i])
+            current_cons.append((actual_index, gate))
+    if instruction.name == 'measure':
+        gate = MeasureFrom()
+        layer.set_qubit(instruction.qargs[0], gate)
+        layer.set_clbit(instruction.cargs[0], MeasureTo())
+    elif instruction.name in ['barrier', 'snapshot', 'save', 'load', 'noise']:
+        if not self.plotbarriers:
+            return (layer, current_cons, connection_label)
+        for qubit in instruction.qargs:
+            layer.set_qubit(qubit, Barrier())
+    elif instruction.name == 'swap':
+        gates = [Ex() for _ in range(len(instruction.qargs))]
+        add_connected_gate(instruction, gates, layer, current_cons)
+    elif instruction.name == 'cswap':
+        gates = [Bullet(), Ex(), Ex()]
+        add_connected_gate(instruction, gates, layer, current_cons)
+    elif instruction.name == 'reset':
+        layer.set_qubit(instruction.qargs[0], Reset())
+    elif instruction.condition is not None:
+        cllabel = TextDrawing.label_for_conditional(instruction)
+        qulabel = TextDrawing.label_for_box(instruction)
+        layer.set_cl_multibox(instruction.condition[0], cllabel, top_connect='┴')
+        layer.set_qubit(instruction.qargs[0], BoxOnQuWire(qulabel, bot_connect='┬'))
+    elif instruction.name in ['cx', 'CX', 'ccx']:
+        gates = [Bullet() for _ in range(len(instruction.qargs) - 1)]
+        gates.append(BoxOnQuWire('X'))
+        add_connected_gate(instruction, gates, layer, current_cons)
+    elif instruction.name == 'cy':
+        gates = [Bullet(), BoxOnQuWire('Y')]
+        add_connected_gate(instruction, gates, layer, current_cons)
+    elif instruction.name == 'cz':
+        gates = [Bullet(), Bullet()]
+        add_connected_gate(instruction, gates, layer, current_cons)
+    elif instruction.name == 'ch':
+        gates = [Bullet(), BoxOnQuWire('H')]
+        add_connected_gate(instruction, gates, layer, current_cons)
+    elif instruction.name == 'cu1':
+        connection_label = TextDrawing.params_for_label(instruction)[0]
+        gates = [Bullet(), Bullet()]
+        add_connected_gate(instruction, gates, layer, current_cons)
+    elif instruction.name == 'rzz':
+        connection_label = 'zz(%s)' % TextDrawing.params_for_label(instruction)[0]
+        gates = [Bullet(), Bullet()]
+        add_connected_gate(instruction, gates, layer, current_cons)
+    elif instruction.name == 'cu3':
+        params = TextDrawing.params_for_label(instruction)
+        gates = [Bullet(), BoxOnQuWire('U3(%s)' % ','.join(params))]
+        add_connected_gate(instruction, gates, layer, current_cons)
+    elif instruction.name == 'crz':
+        label = 'Rz(%s)' % TextDrawing.params_for_label(instruction)[0]
+        gates = [Bullet(), BoxOnQuWire(label)]
+        add_connected_gate(instruction, gates, layer, current_cons)
+    elif len(instruction.qargs) == 1 and (not instruction.cargs):
+        layer.set_qubit(instruction.qargs[0], BoxOnQuWire(TextDrawing.label_for_box(instruction)))
+    elif len(instruction.qargs) >= 2 and (not instruction.cargs):
+        label = instruction.name
+        params = TextDrawing.params_for_label(instruction)
+        if params:
+            label += '(%s)' % ','.join(params)
+        layer.set_qu_multibox(instruction.qargs, label)
+    else:
+        raise VisualizationError('Text visualizer does not know how to handle this instruction', instruction)
+    current_cons.sort(key=lambda tup: tup[0])
+    current_cons = [g for q, g in current_cons]
+    return (layer, current_cons, connection_label)",829,1709,20,2,0,67,0,8.0,115,13.753590191106365,"Convert an instruction into its corresponding Gate object, and establish any connections it introduces between qubits",create a new instance of the given model .,return a list of the given .,return a list of the given .,Convert an instruction to a gate.
+test-12281-d55623effa,"def requirements(work_dir, hive_root, with_requirements, with_dockerfile, active_module, active_module_file):
+    import sys
+    sys.path.insert(0, hive_root)
+    hive_root = os.path.abspath(os.path.expanduser(hive_root))
+    work_dir = work_dir or os.path.join(os.environ.get('FANTASY_APP_PATH', os.getcwd()))
+    work_dir = os.path.expanduser(work_dir)
+    requirements_root = os.path.join(work_dir, 'requirements')
+    migrate_root = os.path.join(work_dir, 'migrations')
+    active_module_paths = []
+    active_module_list = []
+    if active_module_file:
+        with open(active_module_file, 'r') as fp:
+            for l in fp:
+                pkg = l.split('#')[0].strip()
+                if pkg:
+                    active_module_list.append(l.strip('\n'))
+            pass
+    active_module_list += active_module
+    for m in active_module_list:
+        try:
+            mod = importlib.import_module(m)
+            active_module_paths.append(os.path.dirname(mod.__file__))
+        except ImportError:
+            click.echo('module ""%s"" not found.' % m, color='yellow')
+            pass
+        pass
+
+    def build_requirements():
+        if not os.path.exists(requirements_root):
+            os.makedirs(requirements_root)
+            pass
+        click.echo(click.style('Generate hive requirements...', fg='yellow'))
+        shutil.copy(os.path.join(hive_root, 'requirements.txt'), os.path.join(requirements_root, 'hive.txt'))
+        click.echo(click.style('Generate hive-module requirements...', fg='yellow'))
+        requirements_files = []
+        for m in active_module_paths:
+            t = os.path.join(m, 'requirements.txt')
+            if os.path.exists(t):
+                requirements_files.append(t)
+            pass
+        module_packages = set()
+        with fileinput.input(requirements_files) as fp:
+            for line in fp:
+                pkg = line.split('#')[0].strip()
+                if pkg:
+                    module_packages.add(pkg)
+            pass
+        with click.open_file(os.path.join(requirements_root, 'hive-modules.txt'), 'w') as fp:
+            for p in module_packages:
+                fp.write('%s\n' % p)
+            pass
+        pass
+
+    def build_dockerfile():
+        modules_in_hive = map(lambda x: x.replace(hive_root, '').lstrip('/'), filter(lambda x: x.startswith(hive_root), active_module_paths))
+        modules_path = ' '.join(modules_in_hive)
+        docker_file = os.path.join(os.path.dirname(requirements_root), 'Dockerfile')
+        if os.path.exists(docker_file):
+            click.echo(click.style('Found Dockerfile,try update...', fg='yellow'))
+            with open(docker_file, 'r') as fp:
+                buffer = fp.read()
+                pass
+            import re
+            replaced = re.sub('ARG HIVE_PACKAGES="".*""', 'ARG HIVE_PACKAGES=""%s""' % modules_path, buffer)
+            with open(docker_file, 'w') as fp:
+                fp.write(replaced)
+                pass
+            pass
+        pass
+
+    def build_migrations():
+        models_pairs = filter(lambda pair: os.path.exists(pair[0]), map(lambda x: (os.path.join(x[0], 'models.py'), x[1]), [(v, active_module_list[i]) for i, v in enumerate(active_module_paths)]))
+        try:
+            _, models = zip(*models_pairs)
+        except ValueError:
+            click.echo(click.style('No models found,is it include in your PYTHONPATH?\nModules: %s' % ','.join(active_module_list), fg='yellow'))
+            return
+        click.echo(click.style('Found models.txt,try update...', fg='yellow'))
+        with open(os.path.join(migrate_root, 'models.txt'), 'w') as fp:
+            for p in models:
+                fp.write('%s\n' % p)
+            pass
+        pass
+
+    def build_tasks():
+        tasks_pairs = filter(lambda pair: os.path.exists(pair[0]), map(lambda x: (os.path.join(x[0], 'tasks.py'), x[1]), [(v, active_module_list[i]) for i, v in enumerate(active_module_paths)]))
+        try:
+            _, tasks = zip(*tasks_pairs)
+        except ValueError:
+            click.echo(click.style('No tasks found,is it include in your PYTHONPATH?\nModules: %s' % ','.join(active_module_list), fg='yellow'))
+            return
+        click.echo(click.style('Found tasks.txt,try update...', fg='yellow'))
+        with open(os.path.join(migrate_root, 'tasks.txt'), 'w') as fp:
+            for p in tasks:
+                fp.write('%s\n' % p)
+        pass
+    if with_requirements:
+        build_requirements()
+    if with_dockerfile:
+        build_dockerfile()
+    if os.path.exists(migrate_root):
+        build_migrations()
+    if os.path.exists(migrate_root):
+        build_tasks()
+    click.echo(click.style('Generate done...', fg='yellow'))
+    pass",959,2005,30,5,0,90,0,9.0,41,13.737669618283368,编译全新依赖文件,run a file .,return the given of the given .,return the given of the given .,Generate the requirements for the hive.
+test-10168-aa5490f92c,"def convolve(cls, node_interp, branch_interp, max_or_integral='integral', n_grid_points=ttconf.NODE_GRID_SIZE, n_integral=ttconf.N_INTEGRAL, inverse_time=True, rel_tol=0.05, yc=10):
+    if max_or_integral not in ['max', 'integral']:
+        raise Exception(""Max_or_integral expected to be 'max' or 'integral', got "" + str(max_or_integral) + ' instead.')
+
+    def conv_in_point(time_point):
+        if max_or_integral == 'integral':
+            return _evaluate_convolution(time_point, node_interp, branch_interp, n_integral=n_integral, return_log=True, inverse_time=inverse_time)
+        else:
+            return _max_of_integrand(time_point, node_interp, branch_interp, return_log=True, inverse_time=inverse_time)
+    joint_fwhm = node_interp.fwhm + branch_interp.fwhm
+    min_fwhm = min(node_interp.fwhm, branch_interp.fwhm)
+    if inverse_time:
+        new_peak_pos = node_interp.peak_pos + branch_interp.peak_pos
+        tmin = node_interp.xmin + branch_interp.xmin
+        tmax = node_interp.xmax + branch_interp.xmax
+    else:
+        new_peak_pos = node_interp.peak_pos - branch_interp.peak_pos
+        tmin = node_interp.xmin - branch_interp.xmax
+        tmax = node_interp.xmax - branch_interp.xmin
+    n = n_grid_points / 3
+    center_width = 3 * joint_fwhm
+    grid_center = new_peak_pos + np.linspace(-1, 1, n) * center_width
+    right_range = tmax - grid_center[-1]
+    if right_range > 4 * center_width:
+        grid_right = grid_center[-1] + right_range * np.linspace(0, 1, n) ** 2.0
+    elif right_range > 0:
+        grid_right = grid_center[-1] + right_range * np.linspace(0, 1, int(min(n, 1 + 0.5 * n * right_range / center_width)))
+    else:
+        grid_right = []
+    left_range = grid_center[0] - tmin
+    if left_range > 4 * center_width:
+        grid_left = tmin + left_range * np.linspace(0, 1, n) ** 2.0
+    elif left_range > 0:
+        grid_left = tmin + left_range * np.linspace(0, 1, int(min(n, 1 + 0.5 * n * left_range / center_width)))
+    else:
+        grid_left = []
+    if tmin > -1:
+        grid_zero_left = tmin + (tmax - tmin) * np.linspace(0, 0.01, 11) ** 2
+    else:
+        grid_zero_left = [tmin]
+    if tmax < 1:
+        grid_zero_right = tmax - (tmax - tmin) * np.linspace(0, 0.01, 11) ** 2
+    else:
+        grid_zero_right = [tmax]
+    t_grid_0 = np.unique(np.concatenate([grid_zero_left, grid_left[:-1], grid_center, grid_right[1:], grid_zero_right]))
+    t_grid_0 = t_grid_0[(t_grid_0 > tmin - ttconf.TINY_NUMBER) & (t_grid_0 < tmax + ttconf.TINY_NUMBER)]
+    res_0, t_0 = np.array([conv_in_point(t_val) for t_val in t_grid_0]).T
+    interp_error = np.abs(res_0[3:-1] + res_0[1:-3] - 2 * res_0[2:-2])
+    dy = res_0[2:-2] - res_0.min()
+    dx = np.diff(t_grid_0)
+    refine_factor = np.minimum(np.minimum(np.array(np.floor(np.sqrt(interp_error / (rel_tol * (1 + (dy / yc) ** 4)))), dtype=int), np.array(100 * (dx[1:-2] + dx[2:-1]) / min_fwhm, dtype=int)), 10)
+    insert_point_idx = np.zeros(interp_error.shape[0] + 1, dtype=int)
+    insert_point_idx[1:] = refine_factor
+    insert_point_idx[:-1] += refine_factor
+    if np.sum(insert_point_idx):
+        add_x = np.concatenate([np.linspace(t1, t2, n + 2)[1:-1] for t1, t2, n in zip(t_grid_0[1:-2], t_grid_0[2:-1], insert_point_idx) if n > 0])
+        add_y, add_t = np.array([conv_in_point(t_val) for t_val in add_x]).T
+        t_grid_0 = np.concatenate((t_grid_0, add_x))
+        res_0 = np.concatenate((res_0, add_y))
+        t_0 = np.concatenate((t_0, add_t))
+    res_y = cls(t_grid_0, res_0, is_log=True, kind='linear')
+    res_t = Distribution(t_grid_0, t_0, is_log=True, min_width=node_interp.min_width, kind='linear')
+    return (res_y, res_t)",999,2087,10,2,0,41,0,8.0,113,13.736198448394497,calculate H(t) = \int_tau f(t-tau)g(tau) if inverse_time=True H(t) = \int_tau f(t+tau)g(tau) if inverse_time=False,compute the distance between two points .,return a list of the given .,return a list of the given .,Convolve a node_interp to a branch_interp.
+test-10158-ef455f1cce,"def _ml_t_marginal(self, assign_dates=False):
+
+    def _cleanup():
+        for node in self.tree.find_clades():
+            try:
+                del node.marginal_pos_Lx
+                del node.subtree_distribution
+                del node.msg_from_parent
+            except:
+                pass
+    self.logger('ClockTree - Marginal reconstruction:  Propagating leaves -> root...', 2)
+    for node in self.tree.find_clades(order='postorder'):
+        if node.bad_branch:
+            node.marginal_pos_Lx = None
+        elif node.date_constraint is not None and node.date_constraint.is_delta:
+            node.subtree_distribution = node.date_constraint
+            bl = node.branch_length_interpolator.x
+            x = bl + node.date_constraint.peak_pos
+            node.marginal_pos_Lx = Distribution(x, node.branch_length_interpolator(bl), min_width=self.min_width, is_log=True)
+        else:
+            msgs_to_multiply = [node.date_constraint] if node.date_constraint is not None else []
+            msgs_to_multiply.extend([child.marginal_pos_Lx for child in node.clades if child.marginal_pos_Lx is not None])
+            if len(msgs_to_multiply) == 0:
+                node.marginal_pos_Lx = None
+                continue
+            elif len(msgs_to_multiply) == 1:
+                node.subtree_distribution = msgs_to_multiply[0]
+            else:
+                node.subtree_distribution = Distribution.multiply(msgs_to_multiply)
+            if node.up is None:
+                node.subtree_distribution._adjust_grid(rel_tol=self.rel_tol_prune)
+                node.marginal_pos_Lx = node.subtree_distribution
+                node.marginal_pos_LH = node.subtree_distribution
+                self.tree.positional_marginal_LH = -node.subtree_distribution.peak_val
+            else:
+                res, res_t = NodeInterpolator.convolve(node.subtree_distribution, node.branch_length_interpolator, max_or_integral='integral', n_grid_points=self.node_grid_points, n_integral=self.n_integral, rel_tol=self.rel_tol_refine)
+                res._adjust_grid(rel_tol=self.rel_tol_prune)
+                node.marginal_pos_Lx = res
+    self.logger('ClockTree - Marginal reconstruction:  Propagating root -> leaves...', 2)
+    from scipy.interpolate import interp1d
+    for node in self.tree.find_clades(order='preorder'):
+        if node.up is None:
+            node.msg_from_parent = None
+        else:
+            parent = node.up
+            complementary_msgs = [sister.marginal_pos_Lx for sister in parent.clades if sister != node and sister.marginal_pos_Lx is not None]
+            if parent.msg_from_parent is not None:
+                complementary_msgs.append(parent.msg_from_parent)
+            elif parent.marginal_pos_Lx is not None:
+                complementary_msgs.append(parent.marginal_pos_LH)
+            if len(complementary_msgs):
+                msg_parent_to_node = NodeInterpolator.multiply(complementary_msgs)
+                msg_parent_to_node._adjust_grid(rel_tol=self.rel_tol_prune)
+            else:
+                x = [parent.numdate, numeric_date()]
+                msg_parent_to_node = NodeInterpolator(x, [1.0, 1.0], min_width=self.min_width)
+            res, res_t = NodeInterpolator.convolve(msg_parent_to_node, node.branch_length_interpolator, max_or_integral='integral', inverse_time=False, n_grid_points=self.node_grid_points, n_integral=self.n_integral, rel_tol=self.rel_tol_refine)
+            node.msg_from_parent = res
+            if node.marginal_pos_Lx is None:
+                node.marginal_pos_LH = node.msg_from_parent
+            else:
+                node.marginal_pos_LH = NodeInterpolator.multiply((node.msg_from_parent, node.subtree_distribution))
+            self.logger('ClockTree._ml_t_root_to_leaves: computed convolution with %d points at node %s' % (len(res.x), node.name), 4)
+            if self.debug:
+                tmp = np.diff(res.y - res.peak_val)
+                nsign_changed = np.sum((tmp[1:] * tmp[:-1] < 0) & (res.y[1:-1] - res.peak_val < 500))
+                if nsign_changed > 1:
+                    import matplotlib.pyplot as plt
+                    plt.ion()
+                    plt.plot(res.x, res.y - res.peak_val, '-o')
+                    plt.plot(res.peak_pos - node.branch_length_interpolator.x, node.branch_length_interpolator(node.branch_length_interpolator.x) - node.branch_length_interpolator.peak_val, '-o')
+                    plt.plot(msg_parent_to_node.x, msg_parent_to_node.y - msg_parent_to_node.peak_val, '-o')
+                    plt.ylim(0, 100)
+                    plt.xlim(-0.05, 0.05)
+                    import ipdb
+                    ipdb.set_trace()
+        if assign_dates:
+            node.time_before_present = node.marginal_pos_LH.peak_pos
+            if node.up:
+                node.clock_length = node.up.time_before_present - node.time_before_present
+                node.branch_length = node.clock_length
+        if node.marginal_pos_LH.is_delta:
+            node.marginal_inverse_cdf = interp1d([0, 1], node.marginal_pos_LH.peak_pos * np.ones(2), kind='linear')
+        else:
+            dt = np.diff(node.marginal_pos_LH.x)
+            y = node.marginal_pos_LH.prob_relative(node.marginal_pos_LH.x)
+            int_y = np.concatenate(([0], np.cumsum(dt * (y[1:] + y[:-1]) / 2.0)))
+            int_y /= int_y[-1]
+            node.marginal_inverse_cdf = interp1d(int_y, node.marginal_pos_LH.x, kind='linear')
+            node.marginal_cdf = interp1d(node.marginal_pos_LH.x, int_y, kind='linear')
+    if not self.debug:
+        _cleanup()
+    return",1009,2078,21,2,0,44,0,8.0,109,13.700480365792416,"Compute the marginal probability distribution of the internal nodes positions by propagating from the tree leaves towards the root. The result of this operation are the probability distributions of each internal node, conditional on the constraints on all leaves of the tree, which have sampling dates. The probability distributions are set as marginal_pos_LH attributes to the nodes.",returns the list of the node node .,return the given of the given .,return the given of the given .,Perform the Marginal reconstruction.
+test-760-19e7acc562,"def _sync_dag_view_permissions(self, dag_id, access_control):
+
+    def _get_or_create_dag_permission(perm_name):
+        dag_perm = self.find_permission_view_menu(perm_name, dag_id)
+        if not dag_perm:
+            self.log.info(""Creating new permission '%s' on view '%s'"", perm_name, dag_id)
+            dag_perm = self.add_permission_view_menu(perm_name, dag_id)
+        return dag_perm
+
+    def _revoke_stale_permissions(dag_view):
+        existing_dag_perms = self.find_permissions_view_menu(dag_view)
+        for perm in existing_dag_perms:
+            non_admin_roles = [role for role in perm.role if role.name != 'Admin']
+            for role in non_admin_roles:
+                target_perms_for_role = access_control.get(role.name, {})
+                if perm.permission.name not in target_perms_for_role:
+                    self.log.info(""Revoking '%s' on DAG '%s' for role '%s'"", perm.permission, dag_id, role.name)
+                    self.del_permission_role(role, perm)
+    dag_view = self.find_view_menu(dag_id)
+    if dag_view:
+        _revoke_stale_permissions(dag_view)
+    for rolename, perms in access_control.items():
+        role = self.find_role(rolename)
+        if not role:
+            raise AirflowException(""The access_control mapping for DAG '{}' includes a role named '{}', but that role does not exist"".format(dag_id, rolename))
+        perms = set(perms)
+        invalid_perms = perms - self.DAG_PERMS
+        if invalid_perms:
+            raise AirflowException(""The access_control map for DAG '{}' includes the following invalid permissions: {}; The set of valid permissions is: {}"".format(dag_id, perms - self.DAG_PERMS, self.DAG_PERMS))
+        for perm_name in perms:
+            dag_perm = _get_or_create_dag_permission(perm_name)
+            self.add_permission_role(role, dag_perm)",275,558,9,3,0,18,0,9.0,39,13.688879454113936,Set the access policy on the given DAG's ViewModel.,add a new to the given .,return the given of the given .,return the given of the given .,Sync permissions for a DAG view.
+test-11612-58368f77b0,"def _remove_subtree(self, start_node, name, predicate=None):
+
+    def _delete_from_children(node, child_name):
+        del node._children[child_name]
+        if child_name in node._groups:
+            del node._groups[child_name]
+        elif child_name in node._leaves:
+            del node._leaves[child_name]
+        else:
+            raise RuntimeError('You shall not pass!')
+
+    def _remove_subtree_inner(node, predicate):
+        if not predicate(node):
+            return False
+        elif node.v_is_group:
+            for name_ in itools.chain(list(node._leaves.keys()), list(node._groups.keys())):
+                child_ = node._children[name_]
+                child_deleted = _remove_subtree_inner(child_, predicate)
+                if child_deleted:
+                    _delete_from_children(node, name_)
+                    del child_
+            for link_ in list(node._links.keys()):
+                node.f_remove_link(link_)
+            if len(node._children) == 0:
+                self._delete_node(node)
+                return True
+            else:
+                return False
+        else:
+            self._delete_node(node)
+            return True
+    if name in start_node._links:
+        start_node.f_remove_link(name)
+    else:
+        child = start_node._children[name]
+        if predicate is None:
+            predicate = lambda x: True
+        if _remove_subtree_inner(child, predicate):
+            _delete_from_children(start_node, name)
+            del child
+            return True
+        else:
+            return False",262,541,11,3,0,18,0,9.0,39,13.688879454113936,Removes a subtree from the trajectory tree.,check if the node is a valid node .,return the given of the given .,return the given of the given .,Remove a subtree from a node.
+test-13232-96cf6f745b,"def monitors(self, **kwargs):
+    regs = regularizers.from_kwargs(self, **kwargs)
+    outputs, _ = self.build_graph(regs)
+    monitors = [('err', self.losses[0](outputs))]
+
+    def matching(pattern):
+        for name, expr in util.outputs_matching(outputs, pattern):
+            yield (name, expr)
+        for name, expr in util.params_matching(self.layers, pattern):
+            yield (name, expr)
+
+    def parse_levels(levels):
+        if isinstance(levels, dict):
+            levels = levels.items()
+        if isinstance(levels, (int, float)):
+            levels = [levels]
+        for level in levels:
+            if isinstance(level, (tuple, list)):
+                label, call = level
+                yield (':{}'.format(label), call)
+            if isinstance(level, (int, float)):
+
+                def call(expr):
+                    return (expr < level).mean()
+                yield ('<{}'.format(level), call)
+    inputs = kwargs.get('monitors', {})
+    if isinstance(inputs, dict):
+        inputs = inputs.items()
+    for pattern, levels in inputs:
+        for name, expr in matching(pattern):
+            for key, value in parse_levels(levels):
+                monitors.append(('{}{}'.format(name, key), value(expr)))
+    return monitors",299,607,11,4,0,21,0,9.0,37,13.637586159726386,Return expressions that should be computed to monitor training.,return a list of all the given ids .,return a list of the given .,return a list of the given .,"Return a list of (name, value) pairs representing the monitors."
+test-9156-f10cda1262,"def to_child(self, append_message='', node_name='', **kwargs):
+    base_kwargs = {attr: getattr(self, attr) for attr in self.params if attr not in ['highlight']}
+    if not isinstance(append_message, dict):
+        append_message = {'msg': append_message, 'kwargs': {}}
+    kwargs['messages'] = [*self.messages, append_message]
+    kwargs['parent_state'] = self
+    for kwarg in ['solution_context', 'student_context']:
+        if kwarg in kwargs and (not kwargs[kwarg]):
+            kwargs.pop(kwarg, None)
+
+    def update_kwarg(name, func):
+        kwargs[name] = func(kwargs[name])
+
+    def update_context(name):
+        update_kwarg(name, getattr(self, name).update_ctx)
+    if isinstance(kwargs.get('student_ast', None), list):
+        update_kwarg('student_ast', wrap_in_module)
+    if isinstance(kwargs.get('solution_ast', None), list):
+        update_kwarg('solution_ast', wrap_in_module)
+    if 'student_ast' in kwargs:
+        kwargs['student_code'] = self.student_ast_tokens.get_text(kwargs['student_ast'])
+    if 'solution_ast' in kwargs:
+        kwargs['solution_code'] = self.solution_ast_tokens.get_text(kwargs['solution_ast'])
+    if 'solution_context' in kwargs:
+        update_context('solution_context')
+    if 'student_context' in kwargs:
+        update_context('student_context')
+    if 'solution_env' in kwargs:
+        update_context('solution_env')
+    if 'student_env' in kwargs:
+        update_context('student_env')
+    klass = self.SUBCLASSES[node_name] if node_name else State
+    child = klass(**{**base_kwargs, **kwargs})
+    return child",313,661,11,3,0,19,0,9.0,36,13.610917912644224,Dive into nested tree.,create a new instance of the given model .,return a list of the given .,return a list of the given .,Create a child of this state.
+test-20859-1bb3f32785,"def text_at(self, text, position, color=(255, 255, 255), size=12, antialias=False, center=False):
+
+    def antialias_value(value, normalisation):
+        return int(round(value * normalisation))
+
+    def antialias_rgb(color, normalisation):
+        return tuple([antialias_value(v, normalisation) for v in color])
+
+    def set_color(xpos, ypos, color):
+        try:
+            self[ypos, xpos] = color
+        except IndexError:
+            pass
+    y, x = position
+    font = PIL.ImageFont.truetype(DEFAULT_FONT_PATH, size=size)
+    mask = font.getmask(text)
+    width, height = mask.size
+    if center:
+        x = x - width // 2
+        y = y - height // 2
+    for ystep in range(height):
+        for xstep in range(width):
+            normalisation = mask[ystep * width + xstep] / 255.0
+            if antialias:
+                if normalisation != 0:
+                    rgb_color = antialias_rgb(color, normalisation)
+                    set_color(x + xstep, y + ystep, rgb_color)
+            elif normalisation > 0.5:
+                set_color(x + xstep, y + ystep, color)",248,519,8,4,0,11,0,9.0,36,13.610917912644224,"Write text at x, y top left corner position.",returns a list of all the given ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` `,return a list of the given .,return a list of the given .,Set the text at the given position.
+test-4538-2bdd7e2698,"def message_to_dict(msg):
+
+    def parse_headers(msg):
+        headers = {}
+        for header, value in msg.items():
+            hv = []
+            for text, charset in email.header.decode_header(value):
+                if type(text) == bytes:
+                    charset = charset if charset else 'utf-8'
+                    try:
+                        text = text.decode(charset, errors='surrogateescape')
+                    except (UnicodeError, LookupError):
+                        text = text.decode('ascii', errors='surrogateescape')
+                hv.append(text)
+            v = ' '.join(hv)
+            headers[header] = v if v else None
+        return headers
+
+    def parse_payload(msg):
+        body = {}
+        if not msg.is_multipart():
+            payload = decode_payload(msg)
+            subtype = msg.get_content_subtype()
+            body[subtype] = [payload]
+        else:
+            for part in email.iterators.typed_subpart_iterator(msg):
+                payload = decode_payload(part)
+                subtype = part.get_content_subtype()
+                body.setdefault(subtype, []).append(payload)
+        return {k: '\n'.join(v) for k, v in body.items()}
+
+    def decode_payload(msg_or_part):
+        charset = msg_or_part.get_content_charset('utf-8')
+        payload = msg_or_part.get_payload(decode=True)
+        try:
+            payload = payload.decode(charset, errors='surrogateescape')
+        except (UnicodeError, LookupError):
+            payload = payload.decode('ascii', errors='surrogateescape')
+        return payload
+    message = requests.structures.CaseInsensitiveDict()
+    if isinstance(msg, mailbox.mboxMessage):
+        message['unixfrom'] = msg.get_from()
+    else:
+        message['unixfrom'] = None
+    try:
+        for k, v in parse_headers(msg).items():
+            message[k] = v
+        message['body'] = parse_payload(msg)
+    except UnicodeError as e:
+        raise ParseError(cause=str(e))
+    return message",380,779,13,4,0,29,0,9.0,35,13.583518938456109,Convert an email message into a dictionary.,parse a list of a given file .,return a list of the given .,return the given of the given .,Convert a mailbox message into a dict.
+test-4375-ece90756e0,"def parse_bug_activity(raw_html):
+
+    def is_activity_empty(bs):
+        EMPTY_ACTIVITY = 'No changes have been made to this (?:bug|issue) yet.'
+        tag = bs.find(text=re.compile(EMPTY_ACTIVITY))
+        return tag is not None
+
+    def find_activity_table(bs):
+        tables = bs.find_all('table')
+        for tb in tables:
+            nheaders = len(tb.tr.find_all('th', recursive=False))
+            if nheaders == 5:
+                return tb
+        raise ParseError(cause='Table of bug activity not found.')
+
+    def remove_tags(bs):
+        HTML_TAGS_TO_REMOVE = ['a', 'i', 'span']
+        for tag in bs.find_all(HTML_TAGS_TO_REMOVE):
+            tag.replaceWith(tag.text)
+
+    def format_text(bs):
+        strings = [s.strip(' \n\t') for s in bs.stripped_strings]
+        s = ' '.join(strings)
+        return s
+    bs = bs4.BeautifulSoup(raw_html, 'html.parser')
+    if is_activity_empty(bs):
+        fields = []
+    else:
+        activity_tb = find_activity_table(bs)
+        remove_tags(activity_tb)
+        fields = activity_tb.find_all('td')
+    while fields:
+        who = fields.pop(0)
+        when = fields.pop(0)
+        n = int(who.get('rowspan'))
+        for _ in range(n):
+            what = fields.pop(0)
+            removed = fields.pop(0)
+            added = fields.pop(0)
+            event = {'Who': format_text(who), 'When': format_text(when), 'What': format_text(what), 'Removed': format_text(removed), 'Added': format_text(added)}
+            yield event",295,617,6,5,0,28,0,9.0,34,13.555348061489413,Parse a Bugzilla bug activity HTML stream.,parse a list of all the given ids .,return the given of the given .,return the given of the given .,Parse bug activity.
+test-11429-c76d0b36e1,"def request(self, method, path, contents, headers, decode_json=False, stream=False, query=None, cdn=False):
+    if query:
+        path += '?' + '&'.join(('%s=%s' % (quote(k), quote(v)) if v else quote(k) for k, v in sorted(six.iteritems(query))))
+    reset_func = self._default_reset_func
+    if isinstance(contents, six.string_types):
+        contents = StringIO(contents)
+    tell = getattr(contents, 'tell', None)
+    seek = getattr(contents, 'seek', None)
+    if tell and seek:
+        try:
+            orig_pos = tell()
+            reset_func = lambda: seek(orig_pos)
+        except Exception:
+            tell = seek = None
+    elif not contents:
+        reset_func = lambda: None
+    status = 0
+    reason = 'Unknown'
+    attempt = 0
+    while attempt < self.attempts:
+        attempt += 1
+        if cdn:
+            conn_path = self.cdn_path
+        else:
+            conn_path = self.storage_path
+        titled_headers = dict(((k.title(), v) for k, v in six.iteritems({'User-Agent': self.user_agent})))
+        if headers:
+            titled_headers.update(((k.title(), v) for k, v in six.iteritems(headers)))
+        resp = None
+        if not hasattr(contents, 'read'):
+            if method not in self.no_content_methods and contents and ('Content-Length' not in titled_headers) and ('Transfer-Encoding' not in titled_headers):
+                titled_headers['Content-Length'] = str(len(contents or ''))
+            req = self.Request.blank(conn_path + path, environ={'REQUEST_METHOD': method, 'swift_owner': True}, headers=titled_headers, body=contents)
+            verbose_headers = '  '.join(('%s: %s' % (k, v) for k, v in six.iteritems(titled_headers)))
+            self.verbose('> %s %s %s', method, conn_path + path, verbose_headers)
+            resp = req.get_response(self.swift_proxy)
+        else:
+            req = self.Request.blank(conn_path + path, environ={'REQUEST_METHOD': method, 'swift_owner': True}, headers=titled_headers)
+            content_length = None
+            for h, v in six.iteritems(titled_headers):
+                if h.lower() == 'content-length':
+                    content_length = int(v)
+                req.headers[h] = v
+            if method not in self.no_content_methods and content_length is None:
+                titled_headers['Transfer-Encoding'] = 'chunked'
+                req.headers['Transfer-Encoding'] = 'chunked'
+            else:
+                req.content_length = content_length
+            req.body_file = contents
+            verbose_headers = '  '.join(('%s: %s' % (k, v) for k, v in six.iteritems(titled_headers)))
+            self.verbose('> %s %s %s', method, conn_path + path, verbose_headers)
+            resp = req.get_response(self.swift_proxy)
+        status = resp.status_int
+        reason = resp.status.split(' ', 1)[1]
+        hdrs = headers_to_dict(resp.headers.items())
+        if stream:
+
+            def iter_reader(size=-1):
+                if size == -1:
+                    return ''.join(resp.app_iter)
+                else:
+                    try:
+                        return next(resp.app_iter)
+                    except StopIteration:
+                        return ''
+            iter_reader.read = iter_reader
+            value = iter_reader
+        else:
+            value = resp.body
+        self.verbose('< %s %s', status, reason)
+        if status and status // 100 != 5:
+            if not stream and decode_json and (status // 100 == 2):
+                if value:
+                    value = json.loads(value)
+                else:
+                    value = None
+            return (status, reason, hdrs, value)
+        if reset_func:
+            reset_func()
+        self.sleep(2 ** attempt)
+    raise Exception('%s %s failed: %s %s' % (method, path, status, reason))",788,1641,22,2,0,44,0,8.0,94,13.553876891600542,See :py:func:`swiftly.client.client.Client.request`,get a list of all files in the given file .,return the given of the given .,return the given of the given .,Send a request to the server.

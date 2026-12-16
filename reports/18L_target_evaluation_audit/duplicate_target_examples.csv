@@ -1,0 +1,742 @@
+﻿split,raw_summary,count
+train,Auto Generated Code,1779
+train,Return a json dictionary representing this model.,286
+train,stub,260
+train,Returns the default collector settings,99
+train,Please have a look at the function description/documentation in the V-REP user manual,88
+train,:rtype: bool,86
+train,"See :meth:`superclass method
+        <.base.GroundShakingIntensityModel.get_mean_and_stddevs>`
+        for spec of input and result values.",73
+train,Vel factory function,57
+train,Calculates the request payload size,54
+train,Banana banana,53
+train,Subclasses may override this method.,52
+train,Build XML by appending to builder,51
+train,See base class.,49
+train,Backport support for original codes.,46
+train,"Fixes the options, if necessary. I.e., it adds all required elements to the dictionary.
+
+        :param options: the options to fix
+        :type options: dict
+        :return: the (potentially) fixed options
+        :rtype: dict",39
+train,Write your forwards methods here.,37
+train,Set of hyperparameters.,37
+train,"The actual execution of the actor.
+
+        :return: None if successful, otherwise error message
+        :rtype: str",34
+train,TODO: add documentation,33
+train,Create the underlying widget.,31
+train,:return: None,30
+train,Check the text.,29
+train,Reimplement Qt method,26
+train,Upgrade database.,26
+train,Return the contents of an object as a dict.,26
+train,Initialize the underlying widget.,26
+train,Exports this object into a LEMS XML object,26
+train,GET request,26
+train,Retrieve values for graphs.,24
+train,Create a new model using raw API response.,23
+train,handle an incoming mavlink packet,23
+train,:return:,22
+train,Returns the help text for the configuration options for this handler,22
+train,Return the default config for the handler,22
+train,Hook to build job configurations,21
+train,Return the identities from an item,21
+train,"Determines the formatted message strings for an event object.
+
+    Args:
+      formatter_mediator (FormatterMediator): mediates the interactions
+          between formatters and other components, such as storage and Windows
+          EventLog resources.
+      event (EventObject): event.
+
+    Returns:
+      tuple(str, str): formatted message string and short message string.
+
+    Raises:
+      WrongFormatter: if the event object cannot be formatted by the formatter.",21
+train,:API: public,21
+train,Flask application initialization.,20
+train,Main routine.,20
+train,Return the dict to display in the curse interface.,20
+train,setter,20
+train,Encode request into client_message,20
+train,Create prov entities and activities.,20
+train,Main function,19
+train,"r""""""Minimise Augmented Lagrangian with respect to
+        :math:`\mathbf{y}`.",19
+train,Override Qt method,18
+train,"Determine the current usage for each limit of this service,
+        and update corresponding Limit via
+        :py:meth:`~.AwsLimit._add_current_usage`.",18
+train,:return: bytes,18
+train,:rtype: Engine,18
+train,"Extracts events from a Windows Registry key.
+
+    Args:
+      parser_mediator (ParserMediator): mediates interactions between parsers
+          and other components, such as storage and dfvfs.
+      registry_key (dfwinreg.WinRegistryKey): Windows Registry key.",18
+train,Implementation of Reporter callback.,18
+train,"Convert object members to a dictionary that can be parsed as JSON.
+
+        Returns:
+             dict:",18
+train,"Deserialize full object.
+
+        Args:
+            reader (neo.IO.BinaryReader):",18
+train,Inherit docs.,17
+train,implementation details,17
+train,Init frame from binary data.,17
+train,"Return a human-readable string representation of this object.
+
+        Kwargs:
+            indent (int): The amount of spaces to use as indentation.",17
+train,Initialize form metadata,17
+train,Initialize form map,17
+train,Return a deferred.,17
+train,Main function.,16
+train,"Send the message via pytgbot.
+
+        :param sender: The bot instance to send with.
+        :type  sender: pytgbot.bot.Bot
+
+        :rtype: PytgbotApiMessage",16
+train,":param ekey: export key, i.e. a pair (datastore key, fmt)
+    :param dstore: datastore object",16
+train,Undocumented.,16
+train,Required functionality.,16
+train,"Color-code entire string.
+
+        :param str string: String to colorize.
+        :param bool auto: Enable auto-color (dark/light terminal).
+
+        :return: Class instance for colorized string.
+        :rtype: Color",16
+train,:return: str,16
+train,"Return dictionary representation of type.
+
+    Can be used to initialize primordium.type.primitives.Type",16
+train,Parse command line arguments,15
+train,getter,15
+train,"Reads a byte string from the file-like object at the current offset.
+
+    The function will read a byte string of the specified size or
+    all of the remaining data if no size was specified.
+
+    Args:
+      size (Optional[int]): number of bytes to read, where None is all
+          remaining data.
+
+    Returns:
+      bytes: data read.
+
+    Raises:
+      IOError: if the read failed.
+      OSError: if the read failed.",15
+train,"Service triggered each time an item is iterated in folderitems.
+
+        The use of this service prevents the extra-loops in child objects.
+
+        :obj: the instance of the class to be foldered
+        :item: dict containing the properties of the object to be used by
+            the template
+        :index: current index of the item",15
+train,Load a dataset.,15
+train,Naive case-insensitive search.,15
+train,"Perform command and return the appropriate exit code.
+
+        :rtype: int",15
+train,Setter method; for a description see the getter method.,15
+train,TODO,14
+train,See base class for details.,14
+train,Register plugin in Spyder's main window,14
+train,Run the necessary methods in the correct order,14
+train,Return Payload.,14
+train,Return ``self(x)``.,14
+train,"Find the proper step when user clicks the Next button.
+
+        :returns: The step to be switched to
+        :rtype: WizardStep instance or None",14
+train,Setup.,13
+train,Helper for _AddMessageMethods().,13
+train,Qt Override.,13
+train,Validate the beacon configuration,13
+train,"Summary
+
+        Returns:
+            TYPE: Description",13
+train,"Retrieves information about the file entry.
+
+    Returns:
+      VFSStat: a stat object.",13
+train,"Retrieves the normalized timestamp.
+
+    Returns:
+      decimal.Decimal: normalized timestamp, which contains the number of
+          seconds since January 1, 1970 00:00:00 and a fraction of second used
+          for increased precision, or None if the normalized timestamp cannot be
+          determined.",13
+train,https://github.com/frictionlessdata/tableschema-py#schema,13
+train,"r""""""Minimise Augmented Lagrangian with respect to
+        :math:`\mathbf{x}`.",13
+train,Returns the context data to provide to the template.,13
+train,"Read values.
+
+        Args:
+            vals (list): list of strings representing values",13
+train,Run this analysis,13
+train,"invokes TouchWorksMagicConstants.ACTION_GET_ENCOUNTER_LIST_FOR_PATIENT action
+        :return: JSON response",13
+train,"Parses and validates options.
+
+    Args:
+      options (argparse.Namespace): parser options.
+      configuration_object (CLITool): object to be configured by the argument
+          helper.
+
+    Raises:
+      BadConfigObject: when the configuration object is of the wrong type.",13
+train,"Creates model latent variables
+
+        Returns
+        ----------
+        None (changes model attributes)",13
+train,Parse command line arguments.,12
+val,See the function description in base.py,19
+val,internal,18
+val,get method,17
+val,"Create vcard-tmp XML representation of the field.
+
+        :Parameters:
+            - `parent`: parent node for the element
+        :Types:
+            - `parent`: `libxml2.xmlNode`
+
+        :return: xml node with the field data.
+        :returntype: `libxml2.xmlNode`",13
+val,See comments in base class.,12
+val,See method description in base.py,11
+val,"Calculate the deflection angles at a given set of arc-second gridded coordinates.
+
+        Parameters
+        ----------
+        grid : grids.RegularGrid
+            The grid of (y,x) arc-second coordinates the deflection angles are computed on.",9
+val,"r'''Method which picks out coefficients for the specified chemical
+        from the various dictionaries and DataFrames storing it. All data is
+        stored as attributes. This method also sets :obj:`Tmin`, :obj:`Tmax`,
+        and :obj:`all_methods` as a set of methods for which the data exists for.
+
+        Called on initialization only. See the source code for the variables at
+        which the coefficients are stored. The coefficients can safely be
+        altered once the class is initialized. This method can be called again
+        to reset the parameters.",8
+val,"r'''Method to initialize the object by precomputing any values which
+        may be used repeatedly and by retrieving mixture-specific variables.
+        All data are stored as attributes. This method also sets :obj:`Tmin`, 
+        :obj:`Tmax`, and :obj:`all_methods` as a set of methods which should 
+        work to calculate the property.
+
+        Called on initialization only. See the source code for the variables at
+        which the coefficients are stored. The coefficients can safely be
+        altered once the class is initialized. This method can be called again
+        to reset the parameters.",8
+val,"RFC2426-encode the field content.
+
+        :return: the field in the RFC 2426 format.
+        :returntype: `str`",8
+val,Returns Ext Resources.,8
+val,https://github.com/frictionlessdata/datapackage-py#resource,7
+val,"Called after a deployment to record any data necessary to detect changes
+        for a future deployment.",7
+val,Start with wrong number of clusters.,6
+val,A dict of members expressed in literals,6
+val,Register your own mode and handle method here.,6
+val,Return `Control` subclass or None.,5
+val,run command,5
+val,Mechanism function.,5
+val,TODO: docstring,5
+val,Override in subclass if required.,5
+val,"r'''Method which picks out coefficients for the specified chemical
+        from the various dictionaries and DataFrames storing it. All data is
+        stored as attributes. This method also sets :obj:`Tmin`, :obj:`Tmax`,
+        :obj:`all_methods` and obj:`all_methods_P` as a set of methods for
+        which the data exists for.
+
+        Called on initialization only. See the source code for the variables at
+        which the coefficients are stored. The coefficients can safely be
+        altered once the class is initialized. This method can be called again
+        to reset the parameters.",5
+val,https://github.com/frictionlessdata/datapackage-py#package,5
+val,"Complete the XML node with `self` content.
+
+        :Parameters:
+            - `xmlnode`: XML node with the element being built. It has already
+              right name and namespace, but no attributes or content.
+            - `doc`: document to which the element belongs.
+        :Types:
+            - `xmlnode`: `libxml2.xmlNode`
+            - `doc`: `libxml2.xmlDoc`",5
+val,:param query:,5
+val,datagrid的默认模板,5
+val,":param cluster:
+    :param environ:
+    :param topology:
+    :return:",4
+val,:return:,4
+val,":param cluster:
+    :param environ:
+    :param topology:
+    :param container:
+    :return:",4
+val,create parser,4
+val,":param subparsers:
+  :return:",4
+val,":param cluster:
+  :param environ:
+  :param topology:
+  :param instance:
+  :param role:
+  :return:",4
+val,"For one variable, predict its neighbouring nodes.
+
+        Args:
+            df_features (pandas.DataFrame):
+            df_target (pandas.Series):
+            idx (int): (optional) for printing purposes
+            kwargs (dict): additional options for algorithms
+
+        Returns:
+            list: scores of each feature relatively to the target",4
+val,Returns a batched queryset of User objects.,4
+val,"Return data bounding box.
+
+        Parameters
+        ----------
+        out_crs : ``rasterio.crs.CRS``
+            rasterio CRS object (default: CRS of process pyramid)
+
+        Returns
+        -------
+        bounding box : geometry
+            Shapely geometry object",4
+val,"Calculate the potential at a given set of arc-second gridded coordinates.
+
+        Parameters
+        ----------
+        grid : grids.RegularGrid
+            The grid of (y,x) arc-second coordinates the deflection angles are computed on.",4
+val,Calculates the current thumbprint of the item being tracked.,4
+val,Command line options.,4
+val,Write your forwards methods here.,4
+val,"Whether or not the ""wall time"" of a given datetime is ambiguous in this
+        zone.
+
+        :param dt:
+            A :py:class:`datetime.datetime`, naive or time zone aware.
+
+
+        :return:
+            Returns ``True`` if ambiguous, ``False`` otherwise.
+
+        .. versionadded:: 2.6.0",4
+val,Outputs to a stream (like a file or request),4
+val,Overrides :meth:`nupic.bindings.regions.PyRegion.PyRegion.setParameter`.,3
+val,"Run the network and write output to writer.
+
+  :param network: a Network instance to run
+  :param writer: a csv.writer instance to write output to",3
+val,TODO: document,3
+val,get topologies,3
+val,"Helper function to get pplan with
+    a callback. The future watch is placed
+    only if isWatching is True.",3
+val,":param command:
+  :param parser:
+  :param args:
+  :param unknown_args:
+  :return:",3
+val,":param parser:
+  :return:",3
+val,print topologies information to stdout,3
+val,"Fit encoder according to X and y.
+
+        Parameters
+        ----------
+
+        X : array-like, shape = [n_samples, n_features]
+            Training vectors, where n_samples is the number of samples
+            and n_features is the number of features.
+        y : array-like, shape = [n_samples]
+            Target values.
+
+        Returns
+        -------
+
+        self : encoder
+            Returns self.",3
+val,"!
+        @brief Performs cluster analysis using CCORE (C/C++ part of pyclustering library).",3
+val,"!
+        @brief Performs cluster analysis using python code.",3
+val,!,3
+val,Not so applicable for this sample,3
+val,"Set order of bits to be read/written over serial lines.  Should be
+        either MSBFIRST for most-significant first, or LSBFIRST for
+        least-signifcant first.",3
+val,"Set SPI mode which controls clock polarity and phase.  Should be a
+        numeric value 0, 1, 2, or 3.  See wikipedia page for details on meaning:
+        http://en.wikipedia.org/wiki/Serial_Peripheral_Interface_Bus",3
+val,"Set multiple pins high or low at once.  Pins should be a dict of pin
+        name to pin value (HIGH/True for 1, LOW/False for 0).  All provided pins
+        will be set to the given values.",3
+val,Bucket='string',3
+val,service_account='string',3
+val,Wrapper to raise (and log) DAVError.,3
+val,:type context: Context,3
+val,Media defined as a dynamic property instead of an inner class.,3
+val,Run the management command.,3
+val,"r'''Removes properties set by `setup_a_alpha_and_derivatives`; run by
+        `GCEOSMIX.a_alpha_and_derivatives` after `a_alpha` is calculated for 
+        every component",3
+val,Check the chunk is free or not,3
+val,Create the enterprise roles if they do not already exist.,3
+val,Delete the enterprise roles.,3
+val,"Adds configuration files to tarfile instance.
+
+        :param tar: tarfile instance
+        :returns: None",3
+val,Returns the keyword arguments for instantiating the formset.,3
+val,Show the modifiers and colors,3
+val,"Create a metadata dictionary for rasterio.
+
+        Parameters
+        ----------
+        tile : ``BufferedTile``
+
+        Returns
+        -------
+        metadata : dictionary
+            output profile dictionary used for rasterio.",3
+val,"Check if there is data within this tile.
+
+        Returns
+        -------
+        is empty : bool",3
+val,"Generates DH parameters for use with Diffie-Hellman key exchange. Returns
+    a structure in the format of DHParameter defined in PKCS#3, which is also
+    used by the OpenSSL dhparam tool.
+
+    THIS CAN BE VERY TIME CONSUMING!
+
+    :param bit_size:
+        The integer bit size of the parameters to generate. Must be between 512
+        and 4096, and divisible by 64. Recommended secure value as of early 2016
+        is 2048, with an absolute minimum of 1024.
+
+    :raises:
+        ValueError - when any of the parameters contain an invalid value
+        TypeError - when any of the parameters are of the wrong type
+        OSError - when an error is returned by the OS crypto library
+
+    :return:
+        An asn1crypto.algos.DHParameters object. Use
+        oscrypto.asymmetric.dump_dh_parameters() to save to disk for usage with
+        web servers.",3
+val,"Reads end-entity and intermediate certificate information from the
+        TLS session",3
+val,"An asn1crypto.x509.Certificate object of the end-entity certificate
+        presented by the server",3
+val,"A list of asn1crypto.x509.Certificate objects that were presented as
+        intermediates by the server",3
+val,Compute a circular masks from an input masks radius and regular shape.,3
+val,Upsample and filter the signal,3
+val,Downsample and filter the signal,3
+val,Returns a dictionary representing a serialized state of the service.,3
+val,"Restores a database snapshot onto the target database server.
+
+        If prep_only=1, commands for preparing the load will be generated,
+        but not the command to finally load the snapshot.",3
+val,"Opens a SQL shell to the given database, assuming the configured database
+        and user supports this feature.",3
+val,main function,3
+val,"Call the `interfaces.IOHandler.prepare` method and
+        remove the handler from unprepared handler list when done.",3
+val,Remove an i/o-handler.,3
+val,"Return the XML stanza representation.
+
+        Always return an independent copy of the stanza XML representation,
+        which can be freely modified without affecting the stanza.
+
+        :returntype: :etree:`ElementTree.Element`",3
+val,"Return cached bounds of this Grob.
+        If bounds are not cached, render to a meta surface, and
+        keep the meta surface and bounds cached.",3
+val,Release a milestone payment,3
+val,"Parse node
+        args:
+            scope (Scope): current scope
+        raises:
+            SyntaxError
+        returns:
+            self",3
+val,Called after unpickling to restore some attributes manually.,3
+val,Deletes an environment,3
+val,Deploys to an environment,3
+val,Flask application initialization.,3
+val,Real implementation,3
+val,"Return a user-friendly representation of a value.
+        
+        Lookup value in self.specials, or call .to_literal() if absent.",3
+val,Assumes level is out of 100,3
+val,X,3
+val,"Called by the process, it runs it.
+
+        NEVER call this method directly. Instead call start() to start the separate process.
+        If you don't want to use a second process, then call fetch() directly on this istance.
+
+        To stop, call terminate()",3
+val,"Retrieve the contents of the resource
+
+        :param uri: the URI of the resource to be retrieved
+        :type uri: str
+        :return: the contents of the resource
+        :rtype: str",3
+val,Simple method to form a start again message and give the answer in readable form.,3
+test,Init client,24
+test,Extracts the specific arguments of this CLI,19
+test,Create the distribution instance from a `params` vector.,8
+test,"Sanitize payload of a HTTP request by removing the token information
+        before storing/retrieving archived items
+
+        :param: url: HTTP url request
+        :param: headers: HTTP headers request
+        :param: payload: HTTP payload request
+
+        :returns url, headers and the sanitized payload",7
+test,Configure plugin.,7
+test,"Fetch the messages
+
+        :param category: the category of items to fetch
+        :param kwargs: backend arguments
+
+        :returns: a generator of items",6
+test,:see: doc of method on parent class,6
+test,The number of `params` needed to create a single distribution.,5
+test,Return string representing the name of this type.,5
+test,Return the corresponding OPENQASM string.,5
+test,required method to auto register this checker,5
+test,please override,5
+test,:rtype: list(list(str)),5
+test,This class overrides this method,5
+test,Return an Fmt representation for pretty-printing,5
+test,Integrate plugins to the context,4
+test,"Takes a cursor, and writes results to a local file.
+
+        :return: A dictionary where keys are filenames to be used as object
+            names in GCS, and values are file handles to local files that
+            contain the data for the GCS objects.",4
+test,"Return True if the variable matches this type, and False otherwise.",4
+test,Return a new circuit that has been optimized.,4
+test,Return the conjugate of the QuantumChannel.,4
+test,Return the transpose of the QuantumChannel.,4
+test,Return the correspond floating point number.,4
+test,Jupyter Notebook magic repr function.,4
+test,DEPRECATED -  use `formula` instead,4
+test,"a ""show all"" search that doesn't require a query",4
+test,Increment a counter.,4
+test,Score function to calculate score,4
+test,Return a day as a table cell.,4
+test,.,4
+test,"Add arguments to the parser for collection in app.args.
+
+        Args:
+            parser:
+                `argparse.ArgumentParser`. Parser.
+                Arguments added here are server on
+                self.args.",4
+test,Trait initialiser.,4
+test,Call back function to be implemented by the CLI.,4
+test,Source: Android mobile,3
+test,Return the task object identified by the given dag_id and task_id.,3
+test,"Writes the log to the remote_log_location. Fails silently if no hook
+        was created.
+        :param log: the log to write to the remote_log_location
+        :type log: str
+        :param remote_log_location: the log's location in remote storage
+        :type remote_log_location: str (path)
+        :param append: if False, any existing log file is overwritten. If True,
+            the new log is appended to any existing logs.
+        :type append: bool",3
+test,"Returns the config of the layer.
+
+    A layer config is a Python dictionary (serializable) containing the
+    configuration of a layer. The same layer can be reinstantiated later
+    (without its trained weights) from this configuration.
+
+    Returns:
+      config: A Python dictionary of class keyword arguments and their
+        serialized values.",3
+test,"Check counts for proper shape, values, then return tensor version.",3
+test,"Create a Python Model base on the given java value
+        :param jvalue: Java object create by Py4j
+        :return: A Python Model",3
+test,Render the widget.,3
+test,"Main program.
+
+    @return: none",3
+test,"Move the message to the Dead Letter queue.
+
+        The Dead Letter queue is a sub-queue that can be
+        used to store messages that failed to process correctly, or otherwise require further inspection
+        or processing. The queue can also be configured to send expired messages to the Dead Letter queue.
+        To receive dead-lettered messages, use `QueueClient.get_deadletter_receiver()` or
+        `SubscriptionClient.get_deadletter_receiver()`.
+
+        :param description: The reason for dead-lettering the message.
+        :type description: str
+        :raises: ~azure.servicebus.common.errors.MessageAlreadySettled if the message has been settled.
+        :raises: ~azure.servicebus.common.errors.MessageLockExpired if message lock has already expired.
+        :raises: ~azure.servicebus.common.errors.SessionLockExpired if session lock has already expired.
+        :raises: ~azure.servicebus.common.errors.MessageSettleFailed if message settle operation fails.",3
+test,"Abandon the message.
+
+        This message will be returned to the queue to be reprocessed.
+
+        :raises: ~azure.servicebus.common.errors.MessageAlreadySettled if the message has been settled.
+        :raises: ~azure.servicebus.common.errors.MessageLockExpired if message lock has already expired.
+        :raises: ~azure.servicebus.common.errors.SessionLockExpired if session lock has already expired.
+        :raises: ~azure.servicebus.common.errors.MessageSettleFailed if message settle operation fails.",3
+test,"Parse the HTTPResponse's body and fill all the data into a class of
+        return_type.",3
+test,Assemble a QasmQobjInstruction,3
+test,Return a Numpy.array for the U3 gate.,3
+test,Return the correspond symbolic number.,3
+test,"Evolve a quantum state by the operator.
+
+        Args:
+            state (QuantumState): The input statevector or density matrix.
+            qargs (list): a list of QuantumState subsystem positions to apply
+                           the operator on.
+
+        Returns:
+            QuantumState: the output quantum state.
+
+        Raises:
+            QiskitError: if the operator dimension does not match the
+            specified QuantumState subsystem dimensions.",3
+test,Ran when the name of a model is changed.,3
+test,Ran when a field is added to a model.,3
+test,Ran when a field is removed from a model.,3
+test,Ran when the configuration on a field changed.,3
+test,"Fetch the issues
+
+        :param category: the category of items to fetch
+        :param kwargs: backend arguments
+
+        :returns: a generator of items",3
+test,"walk on the tree from <node>, getting callbacks from handler",3
+test,Set texture,3
+test,":param client: The client associated with the transfer manager
+
+        :type config: s3transfer.manager.TransferConfig
+        :param config: The transfer config associated with the transfer
+            manager
+
+        :type osutil: s3transfer.utils.OSUtil
+        :param osutil: The os utility associated to the transfer manager
+
+        :type request_executor: s3transfer.futures.BoundedExecutor
+        :param request_executor: The request executor associated with the
+            transfer manager
+
+        :type transfer_future: s3transfer.futures.TransferFuture
+        :param transfer_future: The transfer future associated with the
+            transfer request that tasks are being submitted for",3
+test,"This method the debugger uses to write. In contrast to
+        writeline, no newline is added to the end to `str'.",3
+test,Return a string representation of an object,3
+test,"update secrets will take a secrets credential file
+           either located at .sregistry or the environment variable
+           SREGISTRY_CLIENT_SECRETS and update the current client 
+           secrets as well as the associated API base. For the case of
+           using Docker Hub, if we find a .docker secrets file, we update
+           from there.",3
+test,Set a gauge.,3
+test,compute new W,3
+test,"Read the next block of data and its header
+
+        Returns: (header, data)
+            header (dict): dictionary of header metadata
+            data (np.array): Numpy array of data, converted into to complex64.",3
+test,Run complete analysis.,3
+test,Print generated model data in human readable format.,3
+test,See :py:func:`swiftly.client.client.Client.request`,3
+test,"Resize image according to size.
+    image:      a Pillow image instance
+    size:       a list of two integers [width, height]",3
+test,"Get a sessionless launch url for an external tool.
+
+        https://canvas.instructure.com/doc/api/external_tools.html#method.external_tools.generate_sessionless_launch",3
+test,Build a file path from *paths* and return the contents.,3
+test,Fetch and return new child items.,3
+test,"Clean up files, remove builds.",3
+test,Trait initialiser,3
+test,Write PSD of one frequency hop,3
+test,Get users.,3
+test,Handles LiteralObjects as well as computable arguments,3
+test,Yields one string,3
+test,Register commandline options.,3
+test,"Reimplemented to handle keyboard input and to auto-hide when the
+            text edit loses focus.",3
+test,"Shows the completion widget with 'items' at the position specified
+            by 'cursor'.",3
+test,"Add a new Task Record, by msg_id.",3
+test,"Get a specific Task Record, by msg_id.",3
+test,"get all msg_ids, ordered by time submitted.",3
+test,Reimplemented to emit signals instead of making callbacks.,3
+test,Return a tuple with the process' RSS and VMS size.,3
+test,Create a new code cell with input and output,3
+test,"Create a notebook by name, id and a list of worksheets.",3
+test,Extracts video ID from URL.,2
+test,wrapper,2
+test,Loads a tab-delimited file into a database table,2
+test,"Execute the bash command in a temporary directory
+        which will be cleaned afterwards",2
+test,"Fetches a field from extras, and returns it. This is some Airflow
+        magic. The google_cloud_platform hook type adds custom UI elements
+        to the hook page, which allow admins to specify service_account,
+        key_path, etc. They get formatted as shown below.",2
+test,Returns a connection object,2
+test,Return python code of a given dag_id.,2
+test,Call the SparkSubmitHook to run the provided spark job,2
+test,"Returns a command that can be executed anywhere where airflow is
+        installed. This command is part of the message sent to executors by
+        the orchestrator.",2
+test,"Returns the log found at the remote_log_location. Returns '' if no
+        logs are found or there is an error.
+        :param remote_log_location: the log's location in remote storage
+        :type remote_log_location: str (path)
+        :param return_error: if True, returns a string error message if an
+            error occurs. Otherwise returns '' when an error occurs.
+        :type return_error: bool",2
+test,"Takes a cursor, and writes the BigQuery schema for the results to a
+        local file system.
+
+        :return: A dictionary where key is a filename to be used as an object
+            name in GCS, and values are file handles to local files that
+            contains the BigQuery schema fields in .json format.",2
+test,"Upload all of the file splits (and optionally the schema .json file) to
+        Google cloud storage.",2
+test,"For the documentation see:
+        :py:class:`~airflow.contrib.operators.gcp_vision_operator.CloudVisionReferenceImageCreateOperator`",2
+test,"Build HTML content only, no header or body tags. To be useful this
+        will usually require the attribute `juqery_on_ready` to be set which
+        will wrap the js in $(function(){<regular_js>};)",2
+test,Default filters for model,2
+test,Checks the validity of the concentration parameter.,2

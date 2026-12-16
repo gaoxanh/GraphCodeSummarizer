@@ -1,0 +1,20 @@
+{
+  "note": "19A-0 target preprocessing candidate",
+  "graph_config": "ast_only",
+  "split_counts": {
+    "train": 388536,
+    "val": 21406,
+    "test": 20868
+  },
+  "cleaning": {
+    "description_unit": "first paragraph before common docstring sections",
+    "remove_urls": true,
+    "remove_emails": true,
+    "drop_samples": false,
+    "truncate_targets": false
+  },
+  "target_vocab_fit_split": "train",
+  "target_vocab_size": 42086,
+  "raw_graph_shards_modified": false,
+  "source_code_leakage_checked": false
+}

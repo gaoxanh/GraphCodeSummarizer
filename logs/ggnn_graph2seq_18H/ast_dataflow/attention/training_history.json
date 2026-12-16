@@ -1,0 +1,71 @@
+{
+  "experiment": "Note_18H_encoder_pooling_ablation",
+  "graph_config": "ast_dataflow",
+  "pooling_mode": "attention",
+  "source_checkpoint": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/checkpoints/ggnn_graph2seq_subtoken/ast_dataflow/best_model.pt",
+  "source_epoch": 1,
+  "source_val_loss": 5.3727128940291875,
+  "train_loss": [
+    4.681085104445361,
+    4.514225802048669,
+    4.408282439313089
+  ],
+  "val_loss": [
+    5.372985908476558,
+    5.4156741150101375,
+    5.455467115166511
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 4.681085104445361,
+        "tokens": 33055,
+        "batches": 500,
+        "optimizer_steps": 63
+      },
+      "validation": {
+        "loss": 5.372985908476558,
+        "tokens": 8893,
+        "batches": 100,
+        "optimizer_steps": 0
+      },
+      "elapsed_sec": 84.35385370254517
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 4.514225802048669,
+        "tokens": 33055,
+        "batches": 500,
+        "optimizer_steps": 63
+      },
+      "validation": {
+        "loss": 5.4156741150101375,
+        "tokens": 8893,
+        "batches": 100,
+        "optimizer_steps": 0
+      },
+      "elapsed_sec": 84.42361044883728
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 4.408282439313089,
+        "tokens": 33055,
+        "batches": 500,
+        "optimizer_steps": 63
+      },
+      "validation": {
+        "loss": 5.455467115166511,
+        "tokens": 8893,
+        "batches": 100,
+        "optimizer_steps": 0
+      },
+      "elapsed_sec": 79.6226761341095
+    }
+  ],
+  "best_epoch": 1,
+  "best_val_loss": 5.372985908476558,
+  "completed_epochs": 3
+}

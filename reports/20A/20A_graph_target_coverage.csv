@@ -1,0 +1,4 @@
+split,graphs,unique_graph_ids,duplicate_graph_ids,clean_targets,graph_ids_without_target,target_ids_without_graph,exact_id_match
+train,388536,388536,0,388536,0,0,True
+val,21406,21406,0,21406,0,0,True
+test,20868,20868,0,20868,0,0,True

@@ -1,0 +1,4 @@
+lexical_source,fit_split,split,node_token_occurrences,identifier_occurrences,identifier_unk_occurrences,identifier_unk_pct,subtoken_recoverable_occurrences,subtoken_recoverable_pct
+ast_only_shared_by_ast_dataflow,train,train,13518620,11150398,1947988,17.470120797481847,11150398,100.0
+ast_only_shared_by_ast_dataflow,train,val,747654,616412,143785,23.326119543422255,596929,96.83928930650279
+ast_only_shared_by_ast_dataflow,train,test,714650,594164,137734,23.18114190694825,579187,97.47931547518867

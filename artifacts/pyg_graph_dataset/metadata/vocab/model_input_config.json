@@ -1,0 +1,36 @@
+{
+  "project": "IE233-SNA Code Summarization",
+  "created_by": "Note 13",
+  "training_split_only": true,
+  "train_graphs_scanned": 388536,
+  "node_token_vocab_size": 50000,
+  "target_summary_vocab_size": 30000,
+  "node_type_class_count": 133,
+  "node_type_embedding_rows": 133,
+  "edge_types": {
+    "Child": 0,
+    "Parent": 1,
+    "NextToken": 2,
+    "LastWrite": 3
+  },
+  "node_special_tokens": [
+    "<PAD>",
+    "<UNK>",
+    "<NO_TOKEN>"
+  ],
+  "target_special_tokens": [
+    "<PAD>",
+    "<UNK>",
+    "<BOS>",
+    "<EOS>"
+  ],
+  "node_token_min_frequency": 2,
+  "node_token_max_vocabulary": 50000,
+  "target_min_frequency": 2,
+  "target_max_vocabulary": 30000,
+  "summary_tokenizer": "lowercase regex: words/contractions, numbers, punctuation",
+  "node_representation": "AST node type embedding + lexical token embedding; empty token uses <NO_TOKEN>",
+  "target_representation": "summary token IDs with <BOS>/<EOS>; padding uses <PAD>",
+  "graph_data_unchanged": true,
+  "note": "No embeddings or model weights are trained in Note 13."
+}

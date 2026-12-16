@@ -1,0 +1,183 @@
+dataset,node_type,count
+AST-only,Module,388536
+AST-only,FunctionDef,406521
+AST-only,arguments,424660
+AST-only,arg,1006403
+AST-only,Constant,2852819
+AST-only,If,685028
+AST-only,Attribute,3284685
+AST-only,Name,9247186
+AST-only,Load,11663781
+AST-only,AugAssign,62636
+AST-only,Store,2081652
+AST-only,Add,219681
+AST-only,For,166746
+AST-only,Try,70481
+AST-only,Expr,621137
+AST-only,Call,2681231
+AST-only,ExceptHandler,72926
+AST-only,Pass,13353
+AST-only,Assign,1515110
+AST-only,BoolOp,118891
+AST-only,And,73249
+AST-only,Subscript,753815
+AST-only,UnaryOp,171144
+AST-only,Not,116812
+AST-only,Return,436170
+AST-only,keyword,520745
+AST-only,Assert,17967
+AST-only,Compare,492294
+AST-only,In,74089
+AST-only,Raise,104504
+AST-only,Gt,36320
+AST-only,List,154788
+AST-only,GtE,11686
+AST-only,BinOp,461787
+AST-only,NotEq,38581
+AST-only,Delete,7911
+AST-only,Del,8187
+AST-only,Or,45642
+AST-only,Starred,18513
+AST-only,Eq,152084
+AST-only,While,15845
+AST-only,Yield,14833
+AST-only,Break,13118
+AST-only,Dict,105359
+AST-only,IsNot,51375
+AST-only,Lt,26312
+AST-only,GeneratorExp,14689
+AST-only,comprehension,72789
+AST-only,NotIn,29178
+AST-only,Tuple,294633
+AST-only,Is,64790
+AST-only,Continue,20724
+AST-only,USub,52339
+AST-only,Lambda,13402
+AST-only,Slice,72229
+AST-only,ListComp,50523
+AST-only,Mod,79949
+AST-only,Mult,80317
+AST-only,LtE,10850
+AST-only,IfExp,29479
+AST-only,Sub,69716
+AST-only,FloorDiv,3756
+AST-only,Global,2231
+AST-only,DictComp,5541
+AST-only,With,24057
+AST-only,withitem,24690
+AST-only,BitOr,5712
+AST-only,Pow,12286
+AST-only,Div,39139
+AST-only,JoinedStr,5627
+AST-only,FormattedValue,8036
+AST-only,BitXor,799
+AST-only,BitAnd,8081
+AST-only,Invert,1729
+AST-only,Set,1458
+AST-only,AsyncFunctionDef,4737
+AST-only,Await,7636
+AST-only,AsyncWith,355
+AST-only,AsyncFor,112
+AST-only,ImportFrom,11359
+AST-only,alias,20084
+AST-only,Import,6624
+AST-only,ClassDef,954
+AST-only,RShift,2427
+AST-only,LShift,2399
+AST-only,SetComp,702
+AST-only,YieldFrom,2006
+AST-only,Nonlocal,108
+AST-only,AnnAssign,789
+AST-only,UAdd,264
+AST-only,MatMult,161
+AST + Data Flow,Module,388536
+AST + Data Flow,FunctionDef,406521
+AST + Data Flow,arguments,424660
+AST + Data Flow,arg,1006403
+AST + Data Flow,Constant,2852819
+AST + Data Flow,If,685028
+AST + Data Flow,Attribute,3284685
+AST + Data Flow,Name,9247186
+AST + Data Flow,Load,11663781
+AST + Data Flow,AugAssign,62636
+AST + Data Flow,Store,2081652
+AST + Data Flow,Add,219681
+AST + Data Flow,For,166746
+AST + Data Flow,Try,70481
+AST + Data Flow,Expr,621137
+AST + Data Flow,Call,2681231
+AST + Data Flow,ExceptHandler,72926
+AST + Data Flow,Pass,13353
+AST + Data Flow,Assign,1515110
+AST + Data Flow,BoolOp,118891
+AST + Data Flow,And,73249
+AST + Data Flow,Subscript,753815
+AST + Data Flow,UnaryOp,171144
+AST + Data Flow,Not,116812
+AST + Data Flow,Return,436170
+AST + Data Flow,keyword,520745
+AST + Data Flow,Assert,17967
+AST + Data Flow,Compare,492294
+AST + Data Flow,In,74089
+AST + Data Flow,Raise,104504
+AST + Data Flow,Gt,36320
+AST + Data Flow,List,154788
+AST + Data Flow,GtE,11686
+AST + Data Flow,BinOp,461787
+AST + Data Flow,NotEq,38581
+AST + Data Flow,Delete,7911
+AST + Data Flow,Del,8187
+AST + Data Flow,Or,45642
+AST + Data Flow,Starred,18513
+AST + Data Flow,Eq,152084
+AST + Data Flow,While,15845
+AST + Data Flow,Yield,14833
+AST + Data Flow,Break,13118
+AST + Data Flow,Dict,105359
+AST + Data Flow,IsNot,51375
+AST + Data Flow,Lt,26312
+AST + Data Flow,GeneratorExp,14689
+AST + Data Flow,comprehension,72789
+AST + Data Flow,NotIn,29178
+AST + Data Flow,Tuple,294633
+AST + Data Flow,Is,64790
+AST + Data Flow,Continue,20724
+AST + Data Flow,USub,52339
+AST + Data Flow,Lambda,13402
+AST + Data Flow,Slice,72229
+AST + Data Flow,ListComp,50523
+AST + Data Flow,Mod,79949
+AST + Data Flow,Mult,80317
+AST + Data Flow,LtE,10850
+AST + Data Flow,IfExp,29479
+AST + Data Flow,Sub,69716
+AST + Data Flow,FloorDiv,3756
+AST + Data Flow,Global,2231
+AST + Data Flow,DictComp,5541
+AST + Data Flow,With,24057
+AST + Data Flow,withitem,24690
+AST + Data Flow,BitOr,5712
+AST + Data Flow,Pow,12286
+AST + Data Flow,Div,39139
+AST + Data Flow,JoinedStr,5627
+AST + Data Flow,FormattedValue,8036
+AST + Data Flow,BitXor,799
+AST + Data Flow,BitAnd,8081
+AST + Data Flow,Invert,1729
+AST + Data Flow,Set,1458
+AST + Data Flow,AsyncFunctionDef,4737
+AST + Data Flow,Await,7636
+AST + Data Flow,AsyncWith,355
+AST + Data Flow,AsyncFor,112
+AST + Data Flow,ImportFrom,11359
+AST + Data Flow,alias,20084
+AST + Data Flow,Import,6624
+AST + Data Flow,ClassDef,954
+AST + Data Flow,RShift,2427
+AST + Data Flow,LShift,2399
+AST + Data Flow,SetComp,702
+AST + Data Flow,YieldFrom,2006
+AST + Data Flow,Nonlocal,108
+AST + Data Flow,AnnAssign,789
+AST + Data Flow,UAdd,264
+AST + Data Flow,MatMult,161

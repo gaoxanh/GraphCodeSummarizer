@@ -1,0 +1,3 @@
+config,n,unique_samples,url_pct,unk_literal_pct,signature_like_pct,mean_target_tokens,p95_target_tokens
+ast_dataflow,1000,1000,3.5000000000000004,0.0,0.0,102.404,367.1999999999998
+ast_only,1000,1000,3.5000000000000004,0.0,0.0,102.404,367.1999999999998

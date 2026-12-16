@@ -1,0 +1,15 @@
+{
+  "model": "Salesforce/codet5-small",
+  "seed": 42,
+  "train_samples": 29863,
+  "validation_samples": 1994,
+  "max_source_length": 512,
+  "max_target_length": 128,
+  "epochs": 3,
+  "learning_rate": 5e-05,
+  "train_ids_source": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/bilstm_text_baseline/sample_manifest.json",
+  "target_source": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/target_dataset_19A",
+  "results_dir": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/results/codet5_small",
+  "status": "completed",
+  "note": "CodeT5-small fine-tuning and evaluation completed. 32 empty test targets excluded; evaluated on 20,836 valid samples."
+}

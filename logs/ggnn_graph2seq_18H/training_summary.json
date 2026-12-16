@@ -1,0 +1,53 @@
+{
+  "experiment": "Note_18H_encoder_pooling_ablation",
+  "results": [
+    {
+      "graph_config": "ast_only",
+      "pooling_mode": "attention",
+      "best_epoch": 1,
+      "best_val_loss": 5.411803087367258,
+      "best_checkpoint": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/checkpoints/ggnn_graph2seq_18H/ast_only/attention/best_model.pt",
+      "history": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/logs/ggnn_graph2seq_18H/ast_only/attention/training_history.json"
+    },
+    {
+      "graph_config": "ast_only",
+      "pooling_mode": "mean",
+      "best_epoch": 1,
+      "best_val_loss": 5.41103816785762,
+      "best_checkpoint": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/checkpoints/ggnn_graph2seq_18H/ast_only/mean/best_model.pt",
+      "history": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/logs/ggnn_graph2seq_18H/ast_only/mean/training_history.json"
+    },
+    {
+      "graph_config": "ast_only",
+      "pooling_mode": "gated",
+      "best_epoch": 1,
+      "best_val_loss": 5.411583778092232,
+      "best_checkpoint": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/checkpoints/ggnn_graph2seq_18H/ast_only/gated/best_model.pt",
+      "history": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/logs/ggnn_graph2seq_18H/ast_only/gated/training_history.json"
+    },
+    {
+      "graph_config": "ast_dataflow",
+      "pooling_mode": "attention",
+      "best_epoch": 1,
+      "best_val_loss": 5.372985908476558,
+      "best_checkpoint": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/checkpoints/ggnn_graph2seq_18H/ast_dataflow/attention/best_model.pt",
+      "history": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/logs/ggnn_graph2seq_18H/ast_dataflow/attention/training_history.json"
+    },
+    {
+      "graph_config": "ast_dataflow",
+      "pooling_mode": "mean",
+      "best_epoch": 1,
+      "best_val_loss": 5.372944900373714,
+      "best_checkpoint": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/checkpoints/ggnn_graph2seq_18H/ast_dataflow/mean/best_model.pt",
+      "history": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/logs/ggnn_graph2seq_18H/ast_dataflow/mean/training_history.json"
+    },
+    {
+      "graph_config": "ast_dataflow",
+      "pooling_mode": "gated",
+      "best_epoch": 1,
+      "best_val_loss": 5.372796001496525,
+      "best_checkpoint": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/checkpoints/ggnn_graph2seq_18H/ast_dataflow/gated/best_model.pt",
+      "history": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/logs/ggnn_graph2seq_18H/ast_dataflow/gated/training_history.json"
+    }
+  ]
+}

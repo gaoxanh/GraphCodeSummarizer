@@ -1,0 +1,4 @@
+﻿split,graphs_scanned,unique_raw_targets,duplicate_excess_count,duplicate_excess_rate,mean_raw_tokens,median_raw_tokens,p90_raw_tokens,p95_raw_tokens,max_raw_tokens,mean_encoded_unk_per_target,count_long_gt30,count_looks_parameter_metadata,count_looks_page_or_source_metadata,count_has_url,count_very_short_lt3,count_has_email,count_empty,count_contains_literal_unk
+train,388536,368125,20411,0.05253309860604938,42.878412811168076,25.0,105.0,140.0,1101,0.40334743756048347,174061,5153,4232,10329,2985,353,341,4.0
+val,21406,20666,740,0.03456974679996263,47.245725497524056,29.0,116.0,152.0,546,0.7548350929645894,10361,252,287,658,200,7,5,0.0
+test,20868,20214,654,0.03133985048878666,42.97905884608012,25.0,107.0,141.0,529,0.5888920835729347,9363,327,280,576,144,16,6,0.0

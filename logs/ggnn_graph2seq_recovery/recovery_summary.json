@@ -1,0 +1,18 @@
+[
+  {
+    "graph_config": "ast_only",
+    "pilot_checkpoint_epoch": 3,
+    "best_recovery_epoch": 5,
+    "best_recovery_val_loss": 5.560232012243584,
+    "best_checkpoint": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/checkpoints/ggnn_graph2seq_recovery/ast_only/best_model.pt",
+    "history": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/logs/ggnn_graph2seq_recovery/ast_only/recovery_history.json"
+  },
+  {
+    "graph_config": "ast_dataflow",
+    "pilot_checkpoint_epoch": 3,
+    "best_recovery_epoch": 5,
+    "best_recovery_val_loss": 5.522188046409373,
+    "best_checkpoint": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/checkpoints/ggnn_graph2seq_recovery/ast_dataflow/best_model.pt",
+    "history": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/logs/ggnn_graph2seq_recovery/ast_dataflow/recovery_history.json"
+  }
+]

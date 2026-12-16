@@ -1,0 +1,5 @@
+Model,Samples,Old reference exact match,Old reference mismatch,Old reference match rate
+BiLSTM,20836,11,20825,0.0005279324246496448
+Graph2Seq_AST,20836,466,20370,0.022365137262430407
+Graph2Seq_AST_DF,20836,466,20370,0.022365137262430407
+CodeT5,20836,20836,0,1.0

@@ -1,0 +1,21 @@
+case_group,sample_id,reference,BiLSTM,Graph2Seq_AST,Graph2Seq_AST_DF,CodeT5
+CodeT5_advantage,test-7557-45fdea35cf,Delete a room.,sets the given path to the given path .,return the given of the given .,return the given of the given .,Delete a room.
+CodeT5_advantage,test-20209-2a97ebb158,Build wheels.,return the list of all available plugins .,return the given of the given .,return the given of the given .,Build wheels.
+CodeT5_advantage,test-10884-6c5d51b6c8,Plot kurtosis,returns the number of the given model .,return a list of the given .,return the given of the given .,Plot kurtosis.
+CodeT5_advantage,test-4531-0fdaa24592,Create a new archive.,returns the path of the current directory .,return the given of the given .,return the given of the given .,Create a new archive.
+CodeT5_advantage,test-4049-03548a97b7,Upload a file to s3.,get the current value of the given key .,return the given of the given .,return the given of the given .,Upload a file to S3.
+CodeT5_hard_cases,test-12057-08126d4819,Fill the fields that are necessary for passing transitfeed checks.,returns the list of the given word in the given .,return a list of the given .,return a list of the given .,Patch agencies.
+CodeT5_hard_cases,test-19010-218bc18722,Reimplemented to connect signal handlers and event filter.,add a new event to the current event .,return the given of the given .,return the given of the given .,Show the completion widget.
+CodeT5_hard_cases,test-1538-27f8abb1cd,"Exchange messages between basic pipelines and the Yandex.Dialogs service. If the pipeline returns multiple values, only the first one is forwarded to Yandex.",get the data from the given id .,return a list of the given .,return a list of the given .,Interacts an alice.
+CodeT5_hard_cases,test-16457-69f5caeee2,TODO: Docstring for clean_multigame_features.,compute the given index of the given .,return the given of the given .,return the given of the given .,Clean the multigame features from a DataFrame.
+CodeT5_hard_cases,test-16458-04e577a508,TODO,return a list of all the given ids .,return the given of the given .,return the given of the given .,Return a list of all starters for each player in the given dataframe.
+BiLSTM_better_cases,test-18222-b46606991c,Parse command-line arguments.,command line arguments .,return the given of the given .,return the given of the given .,Get command line arguments.
+BiLSTM_better_cases,test-6330-7b24120e14,Check if the given IP is a valid IPv4.,check if the given is a valid object .,return the given of the given .,return the given of the given .,Check if the IP range is valid.
+BiLSTM_better_cases,test-6327-28e8210efd,Check if the given domain is a valid.,check if the given is a valid or false .,return a list of the given .,return a list of the given .,Check if domain is valid.
+BiLSTM_better_cases,test-15497-64ed207cfd,Add a new value to the list.,add a new value to the given name .,return the given of the given .,return the given of the given .,Add a value to the link.
+BiLSTM_better_cases,test-4113-eb9892e9f9,Remove the key from the index.,remove the key from the given key .,return the given of the given .,return the given of the given .,Remove a key from the hashtables.
+Graph2Seq_mode_collapse,test-1-6de5caa1ce,str->list Convert XML to URL List. From Biligrab.,returns a list of all available plugins in the given url .,return the given of the given .,return the given of the given .,Convert Sina XML to URL list.
+Graph2Seq_mode_collapse,test-100-57ca6785b8,Integrate plugins to the context,parse the given module .,return the given of the given .,return the given of the given .,Register sensors modules and globals.
+Graph2Seq_mode_collapse,test-1000-27763ad3f0,Sample the static latent posterior.,get the next of the given id .,return the given of the given .,return the given of the given .,Sample the dynamic posterior.
+Graph2Seq_mode_collapse,test-10000-6ad89b8eea,Defines response body data.,sets the data to the given url .,return the given of the given .,return the given of the given .,Set the body of the request.
+Graph2Seq_mode_collapse,test-10001-f1fcab5e00,Defines the mock response JSON body.,send data to a json data .,return the given of the given .,return the given of the given .,Set the content-type to application/json

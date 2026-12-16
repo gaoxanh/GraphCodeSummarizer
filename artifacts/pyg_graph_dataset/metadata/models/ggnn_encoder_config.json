@@ -1,0 +1,70 @@
+{
+  "model_name": "RelationAwareGGNNEncoder",
+  "created_by": "Note 15",
+  "task": "Python source code summarization",
+  "node_input": {
+    "ast_node_type_embedding_rows": 133,
+    "ast_node_type_padding_idx": 0,
+    "lexical_token_vocab_size": 50000,
+    "lexical_token_padding_idx": 0,
+    "combination": "sum(AST node type embedding, lexical token embedding)"
+  },
+  "graph_relations": {
+    "Child": 0,
+    "Parent": 1,
+    "NextToken": 2,
+    "LastWrite": 3
+  },
+  "message_passing": {
+    "architecture": "relation-specific linear transforms + sum aggregation + GRUCell",
+    "propagation_steps": 4,
+    "hidden_size": 256,
+    "dropout": 0.2,
+    "normalization": "LayerNorm"
+  },
+  "readout": "learned graph-wise attention pooling",
+  "outputs": {
+    "node_states": "[total_nodes, hidden_size]",
+    "graph_repr": "[batch_size, hidden_size]",
+    "pool_weights": "[total_nodes]"
+  },
+  "trainable_parameters": 13524992,
+  "smoke_test_batch_size": 32,
+  "smoke_test_results": {
+    "ast_only": {
+      "graphs": 32,
+      "nodes": 5709,
+      "edges": 11788,
+      "node_states_shape": [
+        5709,
+        256
+      ],
+      "graph_repr_shape": [
+        32,
+        256
+      ],
+      "attention_normalization": "PASSED",
+      "finite_values": "PASSED"
+    },
+    "ast_dataflow": {
+      "graphs": 32,
+      "nodes": 5709,
+      "edges": 12571,
+      "node_states_shape": [
+        5709,
+        256
+      ],
+      "graph_repr_shape": [
+        32,
+        256
+      ],
+      "attention_normalization": "PASSED",
+      "finite_values": "PASSED"
+    }
+  },
+  "sample_id_alignment": true,
+  "training_performed": false,
+  "full_dataset_scanned": false,
+  "graph_shards_modified": false,
+  "next_step": "Note 16 — Graph-to-Sequence Decoder and training integration"
+}

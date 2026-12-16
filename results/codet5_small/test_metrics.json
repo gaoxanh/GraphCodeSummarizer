@@ -1,0 +1,11 @@
+{
+  "BLEU_sacrebleu": 0.032226497371201854,
+  "METEOR": 0.24714156628470674,
+  "ROUGE-1": 0.3594908229613092,
+  "ROUGE-2": 0.12715774383952272,
+  "ROUGE-L": 0.3306991649585511,
+  "unique_prediction_rate": 0.9333365329237857,
+  "top1_prediction_share": 0.002879631407179881,
+  "mean_prediction_words": 5.750479938567863,
+  "mean_reference_words": 11.433480514494144
+}

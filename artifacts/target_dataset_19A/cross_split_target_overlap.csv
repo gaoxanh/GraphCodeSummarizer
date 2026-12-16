@@ -1,0 +1,4 @@
+﻿split_a,split_b,unique_targets_a,unique_targets_b,shared_target_strings,shared_fraction_of_b
+train,val,356364,20116,432,0.021475442433883475
+train,test,356364,19830,588,0.029652042360060513
+val,test,20116,19830,37,0.0018658598083711548

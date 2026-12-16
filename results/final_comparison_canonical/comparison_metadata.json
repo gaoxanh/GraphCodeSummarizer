@@ -1,0 +1,25 @@
+{
+  "reference_source": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/artifacts/target_dataset_19A/test_targets.jsonl",
+  "reference_field": "clean_target",
+  "prediction_files": {
+    "BiLSTM": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/results/bilstm_text_baseline/test_predictions_full.csv",
+    "Graph2Seq_AST": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/results/19A3_matched_subset/ast_only_test_predictions.csv",
+    "Graph2Seq_AST_DF": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/results/19A3_matched_subset/ast_dataflow_test_predictions.csv",
+    "CodeT5": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python/results/codet5_small/test_predictions.csv"
+  },
+  "models": [
+    "BiLSTM",
+    "Graph2Seq_AST",
+    "Graph2Seq_AST_DF",
+    "CodeT5"
+  ],
+  "canonical_test_targets": 20868,
+  "common_test_samples": 20836,
+  "evaluation": {
+    "BLEU": "SacreBLEU score divided by 100",
+    "METEOR": "evaluate/meteor",
+    "ROUGE": "evaluate/rouge"
+  },
+  "prediction_csv_reference_columns_used": false,
+  "note": "All models scored against the same canonical clean_target strings joined by sample_id."
+}

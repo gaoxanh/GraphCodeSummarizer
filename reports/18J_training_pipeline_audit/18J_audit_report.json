@@ -1,0 +1,113 @@
+{
+  "note": "18J Training Pipeline Audit",
+  "project_root": "/content/drive/MyDrive/IE233-SNA/BTL-SummarizationCode-Python",
+  "expected_train_graphs": 388536,
+  "18H_config": {
+    "batch_size": 2,
+    "max_train_batches_per_epoch": 500,
+    "epochs": 3,
+    "samples_per_epoch": 1000,
+    "shuffle_shards": false,
+    "shuffle_within_shard": false,
+    "seed": 42,
+    "grad_accumulation": 8
+  },
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "finding": "ast_only: capped 18H sampler repeats identical ordered 1000-sample prefix each epoch",
+      "evidence": "shuffle_shards=False and shuffle_within_shard=False; deterministic sorted shard traversal",
+      "recommendation": "Add epoch-dependent shuffle and within-shard/shuffle-buffer sampling before training"
+    },
+    {
+      "severity": "HIGH",
+      "finding": "ast_only: only 0.257% of train split is seen per 18H epoch",
+      "evidence": "1000 of 388536 expected train graphs",
+      "recommendation": "Increase coverage substantially; prefer full epoch or explicitly sampled shuffled subset"
+    },
+    {
+      "severity": "CRITICAL",
+      "finding": "ast_dataflow: capped 18H sampler repeats identical ordered 1000-sample prefix each epoch",
+      "evidence": "shuffle_shards=False and shuffle_within_shard=False; deterministic sorted shard traversal",
+      "recommendation": "Add epoch-dependent shuffle and within-shard/shuffle-buffer sampling before training"
+    },
+    {
+      "severity": "HIGH",
+      "finding": "ast_dataflow: only 0.257% of train split is seen per 18H epoch",
+      "evidence": "1000 of 388536 expected train graphs",
+      "recommendation": "Increase coverage substantially; prefer full epoch or explicitly sampled shuffled subset"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_only/recovery_epoch_01.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_only/best_model.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_only/recovery_epoch_02.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_only/recovery_epoch_03.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_only/recovery_epoch_04.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_only/recovery_epoch_05.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_dataflow/recovery_epoch_01.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_dataflow/best_model.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_dataflow/recovery_epoch_02.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_dataflow/recovery_epoch_03.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_dataflow/recovery_epoch_04.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    },
+    {
+      "severity": "UNVERIFIED",
+      "finding": "18B checkpoint does not expose per-epoch sample-ID trace in inspected metadata",
+      "evidence": "checkpoints/ggnn_graph2seq_subtoken/ast_dataflow/recovery_epoch_05.pt",
+      "recommendation": "Inspect original 18B training notebook/logs; do not assume it shares the 18H sampler bug"
+    }
+  ]
+}

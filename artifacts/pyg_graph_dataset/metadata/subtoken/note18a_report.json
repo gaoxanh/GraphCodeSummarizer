@@ -1,0 +1,79 @@
+{
+  "note": "18A",
+  "original_node_token_vocab_size": 50000,
+  "subtoken_vocab_size": 99733,
+  "mapped_node_token_count": 760276,
+  "observed_identifier_count": 751869,
+  "coverage_by_split": [
+    {
+      "variant": "ast_only",
+      "split": "train",
+      "node_token_occurrences": 13518620,
+      "identifier_occurrences": 11150398,
+      "identifier_unk_occurrences": 1947988,
+      "identifier_unk_pct": 17.470120797481847,
+      "subtoken_recoverable_occurrences": 11073500,
+      "subtoken_recoverable_pct": 99.31035645543773
+    },
+    {
+      "variant": "ast_only",
+      "split": "val",
+      "node_token_occurrences": 747654,
+      "identifier_occurrences": 616412,
+      "identifier_unk_occurrences": 143785,
+      "identifier_unk_pct": 23.326119543422255,
+      "subtoken_recoverable_occurrences": 612404,
+      "subtoken_recoverable_pct": 99.34978553305257
+    },
+    {
+      "variant": "ast_only",
+      "split": "test",
+      "node_token_occurrences": 714650,
+      "identifier_occurrences": 594164,
+      "identifier_unk_occurrences": 137734,
+      "identifier_unk_pct": 23.18114190694825,
+      "subtoken_recoverable_occurrences": 591543,
+      "subtoken_recoverable_pct": 99.5588760005655
+    },
+    {
+      "variant": "ast_dataflow",
+      "split": "train",
+      "node_token_occurrences": 13518620,
+      "identifier_occurrences": 11150398,
+      "identifier_unk_occurrences": 1947988,
+      "identifier_unk_pct": 17.470120797481847,
+      "subtoken_recoverable_occurrences": 11150398,
+      "subtoken_recoverable_pct": 100.0
+    },
+    {
+      "variant": "ast_dataflow",
+      "split": "val",
+      "node_token_occurrences": 747654,
+      "identifier_occurrences": 616412,
+      "identifier_unk_occurrences": 143785,
+      "identifier_unk_pct": 23.326119543422255,
+      "subtoken_recoverable_occurrences": 616412,
+      "subtoken_recoverable_pct": 100.0
+    },
+    {
+      "variant": "ast_dataflow",
+      "split": "test",
+      "node_token_occurrences": 714650,
+      "identifier_occurrences": 594164,
+      "identifier_unk_occurrences": 137734,
+      "identifier_unk_pct": 23.18114190694825,
+      "subtoken_recoverable_occurrences": 594164,
+      "subtoken_recoverable_pct": 100.0
+    }
+  ],
+  "artifacts": [
+    "subtoken_vocab.json",
+    "node_token_to_subtoken_ids.json",
+    "subtoken_frequency.json",
+    "subtoken_coverage_by_split.csv",
+    "identifier_mapping_examples.csv"
+  ],
+  "original_graph_shards_modified": false,
+  "original_vocab_modified": false,
+  "training_performed": false
+}

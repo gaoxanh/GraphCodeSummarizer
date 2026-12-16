@@ -1,0 +1,4 @@
+split,n_samples,empty_targets,unk_targets,other_special_token_targets,targets_truncated_at_64_total,targets_truncated_at_128_total,mean_tokens_lost_at_64_total,mean_tokens_lost_at_128_total,unique_normalized_targets
+train,388536,1806,3,6,9545,930,0.6760197253278976,0.10131879671381802,356364
+val,21406,78,0,0,531,61,0.73722320844623,0.13103802672147996,20116
+test,20868,32,0,1,306,26,0.37406555491661875,0.03977381636956105,19830

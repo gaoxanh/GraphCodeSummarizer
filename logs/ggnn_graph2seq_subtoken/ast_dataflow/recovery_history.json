@@ -1,0 +1,113 @@
+{
+  "starting_checkpoint_epoch": 5,
+  "starting_checkpoint_val_loss": 5.522188046409373,
+  "recovery_train_loss": [
+    4.8269604394046315,
+    4.621915970606341,
+    4.511647971986061,
+    4.418673387456656,
+    4.3328952360840995
+  ],
+  "recovery_val_loss": [
+    5.3727128940291875,
+    5.421629459265715,
+    5.453491993351513,
+    5.476705242514302,
+    5.49140148962843
+  ],
+  "epochs": [
+    {
+      "epoch": 1,
+      "train": {
+        "loss": 4.8269604394046315,
+        "tokens": 67664,
+        "batches": 1000,
+        "optimizer_steps": 125,
+        "elapsed_sec": 144.21160888671875
+      },
+      "validation": {
+        "loss": 5.3727128940291875,
+        "tokens": 8893,
+        "batches": 100,
+        "optimizer_steps": 0,
+        "elapsed_sec": 8.863691329956055
+      },
+      "elapsed_sec": 153.07569289207458
+    },
+    {
+      "epoch": 2,
+      "train": {
+        "loss": 4.621915970606341,
+        "tokens": 67664,
+        "batches": 1000,
+        "optimizer_steps": 125,
+        "elapsed_sec": 146.53376817703247
+      },
+      "validation": {
+        "loss": 5.421629459265715,
+        "tokens": 8893,
+        "batches": 100,
+        "optimizer_steps": 0,
+        "elapsed_sec": 8.092111825942993
+      },
+      "elapsed_sec": 154.6263144016266
+    },
+    {
+      "epoch": 3,
+      "train": {
+        "loss": 4.511647971986061,
+        "tokens": 67664,
+        "batches": 1000,
+        "optimizer_steps": 125,
+        "elapsed_sec": 144.63654446601868
+      },
+      "validation": {
+        "loss": 5.453491993351513,
+        "tokens": 8893,
+        "batches": 100,
+        "optimizer_steps": 0,
+        "elapsed_sec": 7.71564793586731
+      },
+      "elapsed_sec": 152.3526096343994
+    },
+    {
+      "epoch": 4,
+      "train": {
+        "loss": 4.418673387456656,
+        "tokens": 67664,
+        "batches": 1000,
+        "optimizer_steps": 125,
+        "elapsed_sec": 142.36246490478516
+      },
+      "validation": {
+        "loss": 5.476705242514302,
+        "tokens": 8893,
+        "batches": 100,
+        "optimizer_steps": 0,
+        "elapsed_sec": 7.291407346725464
+      },
+      "elapsed_sec": 149.65437030792236
+    },
+    {
+      "epoch": 5,
+      "train": {
+        "loss": 4.3328952360840995,
+        "tokens": 67664,
+        "batches": 1000,
+        "optimizer_steps": 125,
+        "elapsed_sec": 142.82315373420715
+      },
+      "validation": {
+        "loss": 5.49140148962843,
+        "tokens": 8893,
+        "batches": 100,
+        "optimizer_steps": 0,
+        "elapsed_sec": 8.154915571212769
+      },
+      "elapsed_sec": 150.97850942611694
+    }
+  ],
+  "best_recovery_epoch": 1,
+  "best_recovery_val_loss": 5.3727128940291875,
+  "completed_recovery_epochs": 5
+}

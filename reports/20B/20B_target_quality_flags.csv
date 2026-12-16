@@ -1,0 +1,4 @@
+split,is_empty,has_unk,has_pad,has_bos,has_eos,has_mask,has_angle_placeholder,over_64_total_limit,over_128_total_limit
+test,32,0,0,1,0,0,129,306,26
+train,1806,3,0,4,5,0,3113,9545,930
+val,78,0,0,0,0,0,159,531,61

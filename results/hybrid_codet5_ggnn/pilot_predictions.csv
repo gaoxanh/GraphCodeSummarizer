@@ -1,0 +1,129 @@
+﻿sample_id,prediction
+val-0-9ec29318f2,Save the ``act_params`` to a file.
+val-1-7b8c5e25ef,Compute nature coefficient.
+val-2-a2be64f3d4,The mlp layer.
+val-3-4bd316c82c,Convolution2d.
+val-4-e17e6ae3d2,Get a builder for a network type.
+val-5-d154a6f6d1,mlp method.
+val-6-f296fc439e,Convert CNN to mlp.
+val-7-c52f26a9ec,Create a vector env.
+val-8-0bfaf243a3,Create a Mujoco environment.
+val-9-2627d967b1,Create a robotics environment.
+val-10-2d8cf21bb6,Create common argument parser.
+val-11-52b8a67154,Create an argument parser.
+val-12-ebdab694bc,Parse unknown keyword arguments.
+val-13-c04a2666c2,Removes the environment variables from the os environment.
+val-14-214752ab79,Compute the diagonal of a B.
+val-15-3dde04f78b,Placeholder for observation space.
+val-16-af2f243e77,Return the input of an existing observation.
+val-17-0cd2c90724,Encode an observation.
+val-18-5f130badaa,Generate the rolieved-rollouts.
+val-19-c2fdf67647,Save the policy to a file.
+val-20-04851e2b98,Return a list of the log values.
+val-21-0bcf3f876c,Smooth the y.
+val-22-31bdeae9f4,Check that the local value is synced.
+val-23-39ded4b784,Return a dictionary representation of an object.
+val-24-706cbf761a,Return the information about the obs space.
+val-25-9941cfa415,Return the retrace matrix.
+val-26-3a8d0329fc,Apply stats updates.
+val-27-2435ca6e85,Tile images.
+val-28-ccbdd89860,Return the sum of the tree.
+val-29-3b0e389015,Find the prefixsum index.
+val-30-37b8cc2f02,Reduce the minimum element of the tree.
+val-31-e820b1d4b2,Return the value of a t.
+val-32-8e550c40e7,The subproc worker.
+val-33-84b1a28e71,S01 matrix.
+val-34-f3877ff090,Evaluate a and v.
+val-35-59e00a524e,Return the value of an object.
+val-36-093a08b913,Pretty format a minute.
+val-37-e38be35319,Add a boolean flag.
+val-38-3fb2d7e444,Return a gym.Wrapper by the given class name.
+val-39-831bcd0dfd,Load a pickle object from a file.
+val-40-9599334e24,Update the value.
+val-41-e82dc81c1a,Store keyword arguments in a method.
+val-42-72cae07e24,Import a function.
+val-43-b7c1037501,Flatten a list of variables and grads.
+val-44-87c8c6fc1f,NNN.
+val-45-daa2662bfc,Fork the mpirun with mpirun.
+val-46-478dc5c984,Convert an episode to batch major.
+val-47-5e4573da13,Reshape for a broadcasting.
+val-48-e2d82f7ce7,Add VVarg and Adgelam.
+val-49-3ae11218ef,Switch a condition.
+val-50-688d80abe3,Return the huber loss.
+val-51-f164fb6014,Get a session.
+val-52-3ad7c24a96,Create a session.
+val-53-4bdbbda69f,Initialize the global variables.
+val-54-5cba233d44,Adjust the shape of the data.
+val-55-cab1647770,Check the shape.
+val-56-52e50bb499,Decorator decorator for a profile key.
+val-57-29f0fb049d,Wrap a deepmind environment.
+val-58-214fc86cb3,Reset the lives.
+val-59-6bbf025054,Sync variables from root.
+val-60-48dc0234f9,Return the number of GPU names.
+val-61-4598038b89,Setup the UDI Gus environment variables.
+val-62-2159bbc2c6,Returns the rank size of the local node.
+val-63-97aa41b4c5,Share a file.
+val-64-bd36364965,Gather a dictionary from MPI workers.
+val-65-10817dd869,Compute the weighted mean on the comm.
+val-66-36e5455881,Return the discount.
+val-67-ba340fd251,Return explained variance.
+val-68-3616a65648,Discount with boundaries
+val-69-f521d01098,Generate a random sample.
+val-70-3f38a007f2,Add the priority.
+val-71-6bdee97c9a,Sample a batch of the weights.
+val-72-4baa2b0995,Update the priorities of the indices.
+val-73-376b5a77ee,Wrap a deepmind-retro environment.
+val-74-0dea2c57b6,Return all variables for the given scope.
+val-75-4bb1f43115,Profile the running mean std.
+val-76-adb4a83c98,Make a function to sample the her transitions.
+val-77-67c882bede,Return the model.
+val-78-3378b4fd1d,Sample transitions.
+val-79-93dbbe53a3,Store an episode.
+val-80-f599282c4d,Store an episode.
+val-81-5c66667870,Parse a dictionary of keyword arguments.
+val-82-9c0d5a3cef,Return a cached environment.
+val-83-6219ecffe0,Compute the median of the geometric median.
+val-84-02399bc844,Project the x and y.
+val-85-e2e5041731,Shift the x and y.
+val-86-1589aa521c,Copy x and y.
+val-87-0cbd75326e,Return a copy of the Keypoint.
+val-88-5b867d0a0e,Return a copy of the keypoints.
+val-89-cc5694bd97,Shift the element by x and y.
+val-90-783be9211e,Convert the keypoints to a xy array.
+val-91-c062a01c4e,Create a KeypointsOnImage from an array.
+val-92-5deb9a2098,Convert this keypoint to a keypoint image.
+val-93-a02691b6c2,Return a copy of the object.
+val-94-3c3503905e,Returns a copy of the KeypointsOnImage.
+val-95-c872dbbd1c,Returns True if x and y are contained.
+val-96-5e2295223d,Project this object.
+val-97-7ccbbe01ae,Extend the bounding box.
+val-98-4cfba1f5fe,Return a BoundingBox with the intersection of the bounding box.
+val-99-620f0499e3,Returns a new bounding box with the union of the bounding box.
+val-100-5f33693620,Return the iou of the intersection.
+val-101-8fd1d70996,Check whether the image is fully within an image.
+val-102-2220cc1212,Check whether the image is partly within the image.
+val-103-22878437ea,Return True if the image is out of the image.
+val-104-3e5c330b33,Clip out of an image.
+val-105-02aa6b6a3d,Shift the element.
+val-106-52cd18b089,Return a list of Keypoint objects.
+val-107-f6891b02ff,Return a new bounding box.
+val-108-e42fa3ef86,Return a copy of the ``x1`` and ``y1``
+val-109-473c2f2483,Return a BoundingBoxes on image.
+val-110-ebfa7c2765,Create a new bounding box from xyxy.
+val-111-45a1d930b8,Convert the bounding boxes to a coordinate array.
+val-112-6f4fea68e2,Remove bounding boxes from an image.
+val-113-1c2326c2ae,Returns a BoundingBoxesOnImage with the clip out of the image.
+val-114-6ebaadd5d2,Shift bounding boxes from an image.
+val-115-77d2bf7513,Returns a copy of the BoundingBoxesOnImage.
+val-116-7fd16bd734,Normalize the shape.
+val-117-46c44030ef,Project the coordinates.
+val-118-63d1c8b473,Return a SaltAndPepper.
+val-119-8fa95d3f4a,Check if the value is a single float.
+val-120-2ce5db86f3,Check if the value is an integer array.
+val-121-1856ea8231,Check if the value is a floating array.
+val-122-c40418e43a,Return whether the value is a callable.
+val-123-4751b03bf1,Flatten a list and tuple.
+val-124-5582150858,Create a new random state.
+val-125-6d756de15d,Copy a random state to a new state.
+val-126-5d9a7065ee,Derive random states.
+val-127-e3f011cd3a,Return the quokka heatmap.

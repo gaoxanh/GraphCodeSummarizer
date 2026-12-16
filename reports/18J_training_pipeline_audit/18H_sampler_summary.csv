@@ -1,0 +1,3 @@
+config,samples_per_epoch,unique_ids_per_epoch,duplicate_ids_within_epoch,same_order_epoch1_epoch2,same_order_epoch2_epoch3,fraction_of_full_train,optimizer_steps_per_epoch_if_accum8,optimizer_steps_3_epochs_if_accum8
+ast_only,1000,1000,0,True,True,0.0025737640784895092,63,189
+ast_dataflow,1000,1000,0,True,True,0.0025737640784895092,63,189

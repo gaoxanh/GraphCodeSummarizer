@@ -1,0 +1,126 @@
+{
+  "audit_config": "ast_only",
+  "splits": [
+    {
+      "split": "train",
+      "graphs_scanned": 388536,
+      "unique_raw_targets": 368125,
+      "duplicate_excess_count": 20411,
+      "duplicate_excess_rate": 0.05253309860604938,
+      "mean_raw_tokens": 42.878412811168076,
+      "median_raw_tokens": 25.0,
+      "p90_raw_tokens": 105.0,
+      "p95_raw_tokens": 140.0,
+      "max_raw_tokens": 1101,
+      "mean_encoded_unk_per_target": 0.40334743756048347,
+      "count_long_gt30": 174061,
+      "count_looks_parameter_metadata": 5153,
+      "count_looks_page_or_source_metadata": 4232,
+      "count_has_url": 10329,
+      "count_very_short_lt3": 2985,
+      "count_has_email": 353,
+      "count_empty": 341,
+      "count_contains_literal_unk": 4.0
+    },
+    {
+      "split": "val",
+      "graphs_scanned": 21406,
+      "unique_raw_targets": 20666,
+      "duplicate_excess_count": 740,
+      "duplicate_excess_rate": 0.03456974679996263,
+      "mean_raw_tokens": 47.245725497524056,
+      "median_raw_tokens": 29.0,
+      "p90_raw_tokens": 116.0,
+      "p95_raw_tokens": 152.0,
+      "max_raw_tokens": 546,
+      "mean_encoded_unk_per_target": 0.7548350929645894,
+      "count_long_gt30": 10361,
+      "count_looks_parameter_metadata": 252,
+      "count_looks_page_or_source_metadata": 287,
+      "count_has_url": 658,
+      "count_very_short_lt3": 200,
+      "count_has_email": 7,
+      "count_empty": 5,
+      "count_contains_literal_unk": 0.0
+    },
+    {
+      "split": "test",
+      "graphs_scanned": 20868,
+      "unique_raw_targets": 20214,
+      "duplicate_excess_count": 654,
+      "duplicate_excess_rate": 0.03133985048878666,
+      "mean_raw_tokens": 42.97905884608012,
+      "median_raw_tokens": 25.0,
+      "p90_raw_tokens": 107.0,
+      "p95_raw_tokens": 141.0,
+      "max_raw_tokens": 529,
+      "mean_encoded_unk_per_target": 0.5888920835729347,
+      "count_long_gt30": 9363,
+      "count_looks_parameter_metadata": 327,
+      "count_looks_page_or_source_metadata": 280,
+      "count_has_url": 576,
+      "count_very_short_lt3": 144,
+      "count_has_email": 16,
+      "count_empty": 6,
+      "count_contains_literal_unk": 0.0
+    }
+  ],
+  "coverage": [
+    {
+      "split": "train",
+      "n": 388536,
+      "raw_tokens": 16659807,
+      "retained_tokens": 12156059,
+      "retained_fraction": 0.7296638550494613,
+      "unk_tokens": 156715,
+      "unk_token_rate": 0.012891924924023485,
+      "targets_with_unk_rate": 0.24295303395309573,
+      "truncated_target_rate": 0.23129130891345975,
+      "mean_raw_length": 42.878412811168076
+    },
+    {
+      "split": "val",
+      "n": 21406,
+      "raw_tokens": 1011342,
+      "retained_tokens": 711540,
+      "retained_fraction": 0.7035602199849309,
+      "unk_tokens": 16158,
+      "unk_token_rate": 0.022708491441099588,
+      "targets_with_unk_rate": 0.36872839390825,
+      "truncated_target_rate": 0.2645052788937681,
+      "mean_raw_length": 47.245725497524056
+    },
+    {
+      "split": "test",
+      "n": 20868,
+      "raw_tokens": 896887,
+      "retained_tokens": 653362,
+      "retained_fraction": 0.7284775005100977,
+      "unk_tokens": 12289,
+      "unk_token_rate": 0.018808868590459805,
+      "targets_with_unk_rate": 0.3155549166187464,
+      "truncated_target_rate": 0.23878665899942494,
+      "mean_raw_length": 42.97905884608012
+    }
+  ],
+  "candidate_cleaning_rules": [
+    "empty",
+    "under_3_tokens",
+    "contains_url",
+    "contains_email",
+    "parameter_or_signature_like",
+    "page_or_source_metadata",
+    "over_30_tokens",
+    "contains_target_unk"
+  ],
+  "metric_tokenizer_check": {
+    "special_tokens_atomic": true,
+    "unk_example": [
+      "get",
+      "<unk>",
+      "api",
+      "client"
+    ]
+  },
+  "raw_data_modified": false
+}

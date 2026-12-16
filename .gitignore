@@ -7,3 +7,6 @@ data/processed/**/*.arrow
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Large datasets
+artifacts/target_dataset_19A/train_targets.jsonl

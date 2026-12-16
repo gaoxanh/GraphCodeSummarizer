@@ -1,0 +1,13 @@
+split_pair,code_fingerprint,same_summary_and_same_code_groups
+train-val,raw_code_exact_hash,0
+train-val,raw_code_norm_hash,0
+train-val,clean_code_exact_hash,0
+train-val,clean_code_norm_hash,0
+train-test,raw_code_exact_hash,0
+train-test,raw_code_norm_hash,0
+train-test,clean_code_exact_hash,0
+train-test,clean_code_norm_hash,0
+val-test,raw_code_exact_hash,0
+val-test,raw_code_norm_hash,0
+val-test,clean_code_exact_hash,0
+val-test,clean_code_norm_hash,0
