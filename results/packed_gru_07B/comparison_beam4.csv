@@ -1,0 +1,4 @@
+,n,BLEU4_corpus,BLEU4_sent,ROUGE_L,METEOR,unique_ratio,mean_words
+Packed GRU + Bahdanau (beam 4),1100.0,1.4455,3.036,21.7707,14.9925,0.9091,8.9064
+GGNN AST-only (beam 4),1100.0,1.6036,3.6668,25.7728,18.0653,0.9109,8.04
+GGNN AST+DataFlow (beam 4),1100.0,1.5945,3.7518,25.7102,18.3052,0.9391,8.3009

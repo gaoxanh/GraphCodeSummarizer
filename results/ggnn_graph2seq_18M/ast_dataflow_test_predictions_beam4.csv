@@ -1,0 +1,1101 @@
+﻿sample_id,reference,prediction
+test-0-e85fbde25e,Extracts video ID from URL.,"given a url, return a url from the given url."
+test-1-6de5caa1ce,str->list Convert XML to URL List. From Biligrab.,return a list of all the xml files in the given xml file.
+test-2-0531357930,From Also com.hps.util.fc2.FC2EncrptUtil.makeMimiLocal L110,returns the description of the given string.
+test-4-e608c31983,Downloads Dailymotion videos by URL.,download a download file.
+test-6-dcf2512e69,video page,download a single file.
+test-7-f945b9a42f,course page,download a file from the given url.
+test-8-2fcc1f038e,Downloads a Sina video by its unique vid.,download a user from the given user.
+test-9-5e98c76b3b,Downloads a Sina video by its unique vkey.,download a file with the given title.
+test-10-36c5e78237,Downloads Sina videos by URL.,download a file from the given url.
+test-12-336302f79c,Get item_id,download a download file.
+test-13-7a5494f645,Source: Android mobile,download an item by its id.
+test-14-f24b58844e,"self, str->None",download a download by its id.
+test-15-04ba5b3fd3,Extracts video ID from live.qq.com.,get the url from the given url.
+test-16-9e8f066227,Format text with color or other effects into ANSI escaped string.,"r "" "" "" return a string representation of the given text."
+test-17-52de28d6b3,Print a log message to standard error.,print a message to the console.
+test-18-0f7bb9a631,Print an error log message.,print a message to the stdout.
+test-19-8c29d93dfe,What a Terrible Failure!,add a message to the given ` ` message ` `.
+test-20-d1fd2ed941,Detect operating system.,detect the os file system.
+test-21-3090c8f8d4,Source: Android mobile,download a file.
+test-22-44d581ae07,str->None,download a channel from a given url.
+test-23-2a8bba6ce8,str/int->None,download a channel from a channel.
+test-24-f887b51580,"try: # normal Vimeo video html = get_content(' + id) cfg_patt = r'clip_page_config\s*=\s*(\{.+?\});' cfg = json.loads(match1(html, cfg_patt)) video_page = get_content(cfg['player']['config_url'], headers=fake_headers) title = cfg['clip']['title'] info = loads(video_page) except: # embedded player - referer may be required if 'referer' in kwargs: fake_headers['Referer'] = kwargs['referer']",download an ` ` id ` `.
+test-25-821a327f19,str->dict Information for CKPlayer API content.,returns the xml representation of the xml element.
+test-26-4abee0c766,Splicing URLs according to video ID to get video details,"r "" "" "" calculate the video of the video."
+test-27-751479147e,Extracts video ID from URL.,returns a tuple from the given url.
+test-28-3ff71b5721,str->list of str Give you the real URLs.,get the url for the given url.
+test-29-3a51e55f49,"Get (branch, commit) from HEAD of a git repo.",get the head of the given repository.
+test-30-543dada933,Converts a string to a valid filename.,return a string representation of the text.
+test-31-76970bb759,"Get (width, height) of the current terminal.",returns the terminal size of the terminal.
+test-32-53b3f23983,Downloads CBS videos by URL.,download a file from a url.
+test-33-297ba18425,Override the original one Ugly ugly dirty hack,download a file
+test-34-ecc18177cb,"str, str, str, bool, bool ->None",download a project by its name.
+test-35-dfc6d62fe1,Main entry point. you-get-dev,main entry point.
+test-36-88cf767d54,"str, str->True WARNING: NOT THE SAME PARMS AS OTHER FUNCTIONS!!!!!! You can basicly download anything with this function but better leave it alone with",download a file.
+test-37-433ae420fa,Scans through a string for substrings matched some patterns (first-subgroups only).,match the given text.
+test-38-b080402836,Scans through a string for substrings matched some patterns.,return a list of all patterns in the given text.
+test-39-6c1f4bb979,Parses the query string of a URL and returns the value of a parameter.,parse the given url.
+test-40-a102625cbc,Decompresses data for Content-Encoding: gzip.,return a string of the given data.
+test-41-906fa92710,Decompresses data for Content-Encoding: deflate. (the zlib compression is used.),return a string representing the top of the given data.
+test-42-ea238b887f,Gets the content of a URL via sending a HTTP GET request.,get the content of the given url.
+test-43-8074fe0cbc,Post the content of a URL via sending a HTTP POST request.,post a post request.
+test-44-db33513433,Parses host name and port number from a string.,parse a host host.
+test-45-259d390087,"Overload default print function as py (<3.3) does not support 'flush' keyword. Although the function name can be same as print to get itself overloaded automatically, I'd rather leave it with a different name and only overload it when importing to make less confusion.",returns a list of ` ` print ` `.
+test-46-108d6496ce,str->str,returns the url for the given url.
+test-47-37fc4dd942,Source: Android mobile,download a single room.
+test-48-45b3868a72,"JSON, int, int, int->str",returns a list of all the elements of the given ` ` index ` `.
+test-49-b6fef2294d,int->None,download a list of objects.
+test-50-c5c34b1597,"int, int, int->None",this function is used by the user to generate a single user.
+test-51-6220e0c968,"int, int->list",returns a list of all the ids associated with the given account.
+test-52-cc14c1693f,Checks if a task is either queued or running in this executor,check if a task is a task.
+test-53-a651ac419a,Returns and flush the event buffer. In case dag_ids is specified it will only return and flush events for the given dag_ids. Otherwise it returns and flushes all,returns a list of event objects for the given ids.
+test-54-0df2d43945,one method to fetch connection params as a dict used in get_uri() and get_connection(),returns a dictionary of parameters for the given parameters.
+test-55-bbac233818,override DbApiHook get_uri method for get_sqlalchemy_engine(),returns the uri for the uri.
+test-56-02c62e28dc,Returns a snowflake.connection object,return a conn object.
+test-57-cd2ffb0631,"returns aws_access_key_id, aws_secret_access_key from extra",get the aws credentials for the aws credentials.
+test-58-b4d29a73e9,"Fetches a field from extras, and returns it. This is some Airflow magic. The grpc hook type adds custom UI elements to the hook page, which allow admins to specify scopes, credential pem files, etc. They get formatted as shown below.",get the value of the field.
+test-59-fc5f194116,Executes SQL using psycopg2 copy_expert method. Necessary to execute COPY command without access to a superuser.,copy the given file to the given file.
+test-60-b2a0b1c677,Loads a tab-delimited file into a database table,load a table from a table.
+test-61-0c767479d6,Dumps a database table into a tab-delimited file,dump the table to the table.
+test-62-ca1339e670,Uploads the file to Google cloud storage,execute a hook.
+test-63-e25cb03dc3,Gets the max partition for a table.,return a list of the partition for the given table.
+test-64-4f3d379c43,This function finds the date in a list closest to the target date. An optional parameter can be given to get the closest before or after.,return the date of the given date.
+test-65-27c63dd658,This function finds the date in a list closest to the target date. An optional parameter can be given to get the closest before or after.,returns a list of all the columns in the table.
+test-66-57234a6d87,Returns a mysql connection object,get a connection from the server.
+test-67-ea5286e47b,Loads a tab-delimited file into a database table,load the specified table from the database.
+test-68-d3f45741da,Checks whether new objects have been uploaded and the inactivity_period has passed and updates the state of the sensor accordingly.,check if the current user has changed.
+test-69-8441c5c551,Helps debug deadlocks by printing stacktraces when this gets a SIGQUIT e.g. kill -s QUIT <PID> or CTRL+\,this function will be used for debugging purposes.
+test-70-e7ea13d3ba,Creates a dag run for the specified dag,trigger the callback for the given arguments.
+test-71-6bb19bfec5,Deletes all DB records related to the specified dag,delete a file.
+test-72-5ca6446801,"Returns the unmet dependencies for a task instance from the perspective of the scheduler (i.e. why a task instance doesn't get scheduled and then queued by the scheduler, and then run by an executor).",run a task.
+test-73-0618b58260,Returns the state of a TaskInstance at the command line.,set the state of the task.
+test-74-b8fe69f79d,Returns the state of a DagRun at the command line.,set the state of the dag.
+test-75-a8cbeeebda,Returns the next execution datetime of a DAG at the command line.,% prog next. fasta. fasta
+test-76-239185ea8c,Retrieves connection to Cloud Translate,get the connection to the server.
+test-77-7a51b5dd23,Execute the bash command in a temporary directory which will be cleaned afterwards,execute a command.
+test-78-0ac7956fba,Retrieves a resource containing information about a Cloud SQL instance.,build an instance of an instance.
+test-79-002075bbe3,Creates a new Cloud SQL instance.,create a new instance.
+test-80-eec0d199fa,Updates settings of a Cloud SQL instance.,patch an instance of an instance.
+test-81-cb9462d341,Deletes a Cloud SQL instance.,delete an instance of the project.
+test-82-7ebc45f884,Retrieves a database resource from a Cloud SQL instance.,get the database for the given instance.
+test-83-a59e5903e4,Creates a new database inside a Cloud SQL instance.,create a new database.
+test-84-384d1e3b25,Updates a database resource inside a Cloud SQL instance.,patch a patch patch.
+test-85-51b99cdb12,Deletes a database from a Cloud SQL instance.,delete an existing database.
+test-86-0bbfee5e55,Exports data from a Cloud SQL instance to a Cloud Storage bucket as a SQL dump or CSV file.,export an instance of an instance of the instance.
+test-87-65352e3eb6,Waits for the named operation to complete - checks status of the asynchronous call.,wait for an operation to a complete operation.
+test-88-80d33afb63,Starts Cloud SQL Proxy.,start the process.
+test-89-94cb57f7cb,Stops running proxy.,stop the thread.
+test-90-52b3ac491b,Returns version of the Cloud SQL Proxy.,get the proxy version of the proxy.
+test-91-b7f01bfbf8,"Create connection in the Connection table, according to whether it uses proxy, TCP, UNIX sockets, SSL. Connection ID will be randomly generated.",create a connection.
+test-92-bd219d6587,Retrieves the dynamically created connection from the Connection table.,get the connection to the connection pool.
+test-93-0a3c901a73,Delete the dynamically created connection from the Connection table.,delete a connection.
+test-94-aa4bdc3a9c,Retrieve Cloud SQL Proxy runner. It is used to manage the proxy lifecycle per task.,returns a list of the runner for the given runner.
+test-95-a5cee34d4f,Retrieve database hook. This is the actual Postgres or MySQL database hook that uses proxy or connects directly to the Google Cloud SQL database.,returns a list of all registered hooks.
+test-96-24d85a957e,Clean up database hook after it was used.,remove all registered handlers.
+test-97-a940303df7,Reserve free TCP port to be used by Cloud SQL Proxy,tcp port tcp port.
+test-98-8dc54d3686,Replaces invalid MLEngine job_id characters with '_'.,return a job id for a job id.
+test-99-4b7bc9779f,Extract error code from ftp exception,returns the error code for the given exception.
+test-100-57ca6785b8,Integrate plugins to the context,check that all modules are installed.
+test-101-8939d9d0b2,Remove any existing DAG runs for the perf test DAGs.,clear all the directories of the dag.
+test-102-608b44062b,Remove any existing task instances for the perf test DAGs.,clears all the instances of the task.
+test-2000-ac9568131c,Download the POJO for this model to the directory specified by path.,download a file.
+test-2001-c967af994b,Download the model in MOJO format.,download a download file.
+test-2002-748f297756,"Save an H2O Model as MOJO (Model Object, Optimized) to disk.",save the given path to a file.
+test-2003-7f179d7bd2,Save Model Details of an H2O Model in JSON Format to disk.,save the model to a file.
+test-2004-6c835028eb,Plot the variable importance for a trained model.,plots the plot of the plot.
+test-2005-25298f30c4,"Plot a GLM model""s standardized coefficient magnitudes.",plots the plot of the model.
+test-2006-222c7c02b7,Check that y_actual and y_predicted have the same length.,check that the given ` ` y ` ` is ` ` y ` ` and ` ` y ` `.
+test-2007-61a586c2fe,Obtain a list of cross-validation models.,returns the cross validation of the current model.
+test-2008-e337f1e596,Obtain the (out-of-sample) holdout predictions of all cross-validation models on their holdout data.,calculates the cross - cross product of the cross product
+test-2009-02673612bf,GBM model demo.,this function will be used to create a ` ` self ` `.
+test-2010-0dc1a3b776,Deep Learning model demo.,this function will be used for the top - level function.
+test-2011-270071f3e4,GLM model demo.,this function will be used to create a ` ` self ` `.
+test-2013-44aae2fc20,Wait for a key press on the console and return it.,wait for the minion to be used to be used to be used to be used to be used to be used to be used to be used to be used to be used to wait for the
+test-2014-97ffab0ee4,"Create new H2OTwoDimTable object from list of (key,value) tuples which are a pre-cursor to JSON dict.",create a new instance from a dictionary.
+test-2015-312cd62803,Convert to a python 'data frame'.,returns the dataframe as a pandas dataframe.
+test-2016-f0133391c1,Print the contents of this table.,show the table for the given header.
+test-2017-70ffd55458,"r""""""CSV reader yielding lists of ``unicode`` strings (PY3: ``str``).",read a file from a stream.
+test-2018-b2e8b02308,Shut down the server by trying to terminate/kill its process.,shutdown the current thread.
+test-2019-db6ead3b30,Return the location of an h2o.jar executable.,find the jar for the given path.
+test-2020-f6d1f6f9f6,Produce potential paths for an h2o.jar executable.,returns a list of all the paths in the directory.
+test-2021-337c5d9810,Actually start the h2o.jar executable (helper method for `.start()`).,launch the server.
+test-2022-726286f21c,Find location of the java executable (helper for `._launch_server()`).,returns the absolute path for the given path.
+test-2023-5ebb460d4b,Generate names for temporary files (helper method for `._launch_server()`).,returns a list of all the files in the file.
+test-2024-831c29daa5,"Check server's output log, and determine its scheme / IP / port (helper method for `._launch_server()`).",get the info from the server.
+test-2025-9ad69f778c,Returns a confusion matrix based of H2O's default prediction threshold for a dataset.,returns the confusion matrix for the given data.
+test-2026-3accacba67,Retrieve the Hit Ratios.,returns a list of tuples for the given training.
+test-2027-2b5416063b,"Equivalent of csv.DictWriter, but allows `delimiter` to be a unicode string on Py2.",create a csv file from a csv file.
+test-2028-4eaa4d06be,"Given a string, return an iterator over this string's bytes (as ints).",iterate over the given ` ` s ` `.
+test-2029-f31f8113b8,"Analogous to repr(), but will suppress 'u' prefix when repr-ing a unicode string.","r "" "" "" convert a string to a string."
+test-2030-764ae00450,Get second token in line,get the name of the object
+test-2031-06eb876e79,Convert uri to absolute filepath,return the path to the uri.
+test-2032-a495b69ff4,Convert directory path to uri,return the full path to the given path.
+test-2033-de161346e6,Parse module defined in *uri*,parse a module from the given uri.
+test-2034-bfbad10693,Parse lines of text for functions and classes,parse the lines and return a list of lines.
+test-2035-5dd57ecdcb,Returns True if *matchstr* does not match patterns,returns true if the given value matches the given value.
+test-2036-5a325e70a7,Return module sequence discovered from ``self.package_name``,returns a list of all modules modules.
+test-2037-d756152fac,Generate API reST files.,write the project to the file.
+test-2038-387e07f4e3,Make a reST API index file from written files,write the index to a file.
+test-2039-de19a6ba1f,Main program.,main entry point.
+test-2040-1babe69635,Convert this confusion matrix into a 2x2 plain list of values.,return a list of all the elements in the list.
+test-2041-9ed45800e4,Read confusion matrices from the list of sources (?).,read a list of dictionaries from a yaml file.
+test-2042-fbb5a408ee,Load java messages that can be ignored pickle file into a dict structure g_ok_java_messages.,load the contents of a file.
+test-2043-6bd4bfce55,"Add new java messages to ignore from user text file. It first reads in the new java ignored messages from the user text file and generate a dict structure to out of the new java ignored messages. This is achieved by function extract_message_to_dict. Next, new java messages will be added to the original ignored java messages dict g_ok_java_messages. Again, this is achieved by function update_message_dict.",add a new message to the message.
+test-2044-71b904f21c,"Remove java messages from ignored list if users desired it. It first reads in the java ignored messages from user stored in g_old_messages_to_remove and build a dict structure (old_message_dict) out of it. Next, it removes the java messages contained in old_message_dict from g_ok_java_messages.",removes the old message from the queue.
+test-2045-cc2a21585a,Update the g_ok_java_messages dict structure by 1. add the new java ignored messages stored in message_dict if action == 1 2. remove the java ignored messages stired in message_dict if action == 2.,updates the message with the given message.
+test-2046-ad21420e46,"Add new key, val (ignored java message) to dict message_dict.",add a key to the dictionary.
+test-2047-c3e7c3e5f8,Save the ignored java message dict stored in g_ok_java_messages into a pickle file for future use.,save the contents of the file.
+test-2048-d79cbd1622,Write the java ignored messages in g_ok_java_messages into a text file for humans to read.,print out the contents of a dictionary.
+test-2049-f5fba27f96,Parse user inputs and set the corresponing global variables to perform the necessary tasks.,parse command line arguments.
+test-2050-225c553776,Illustrate what the various input flags are and the options should be.,print usage to stdout.
+test-2051-46537b07d4,Main program.,main entry point.
+test-2052-db9161c780,Find all python files in the given directory and all subfolders.,returns a list of all files in the given directory.
+test-2053-fb54d7a36f,Search the file for any magic incantations.,return the filename of the given file.
+test-2054-fd2c5adf61,Parse file into chunks / objects.,parse a python file.
+test-2055-c6cb22bc00,Executed when script is run as-is.,main entry point.
+test-2056-175568659a,"Returns H2OPCA object which implements fit and transform method to be used in sklearn.Pipeline properly. All parameters defined in self.__params, should be input parameters in H2OPCA.__init__ method.",returns a list of all the properties for the given class.
+test-2057-0d18e75536,Transform H2OFrame using a MOJO Pipeline.,transform the data into a dictionary.
+test-2058-2673949088,This function will look at the local directory and pick out files that have the correct start name and summarize the results into one giant dict.,this function returns a list of all files in the given directory.
+test-2059-f9926d6223,This function will print out the intermittents onto the screen for casual viewing. It will also print out where the giant summary dictionary is going to be stored.,save the contents of the graph.
+test-2060-f03aec8bfe,Display a short summary of the metrics.,show the metrics
+test-2063-afb22b15d2,Produce the desired metric plot.,plot the plot
+test-2064-a33f88b977,Get the confusion matrix for the specified metric,return a list of confusion matrix.
+test-2066-5e1bb1c547,Retrieve the index in this metric's threshold list at which the given threshold is located.,find the threshold of the threshold in the threshold.
+test-2067-11edd39b4d,Generate C# declaration file for a schema.,generate a schema for the given schema.
+test-2068-428514b22d,"Returns True if a deep water model can be built, or False otherwise.",returns true if the device is available.
+test-2069-34e4b52b00,"Grab the console output from Jenkins and save the content into a temp file (g_temp_filename). From the saved text file, we can grab the names of failed tests.",get the console for the given url.
+test-2070-71c1409685,This method will remove data from the summary text file and the dictionary file for tests that occurs before the number of months specified by monthToKeep.,convert the data to a pandas dataframe.
+test-2071-a3c7c4b13c,Entry point for the bindings module. It parses the command line arguments and verifies their correctness.,initialize the given file.
+test-2072-6f58e537bc,"Print the provided string {msg}, but only when the --verbose option is on.",print a message to the console.
+test-2073-e3f70686a1,Helper function that wraps msg to 120-chars page width. All lines (except maybe 1st) will be prefixed with string {indent}. First line is prefixed only if {indent_first} is True.,wrap a message with the given indent.
+test-2074-028764f853,"Return endpoints, grouped by the class which handles them.",return a list of groups groups.
+test-2075-0e555667a9,Return the list of H₂O schemas.,return the name of the given name.
+test-2076-888919cd4d,"Returns a dictionary of H₂O schemas, indexed by their name.",returns a list of dictionaries for the given schema.
+test-2077-6be0149c38,"Return the dictionary of H₂O enums, retrieved from data in schemas(). For each entry in the dictionary its key is the name of the enum, and the value is the set of all enum values.",return a list of all the fields in the form.
+test-2078-17481cade2,Writes content to the given file. The file's directory will be created if needed.,write a file to a file.
+test-2079-838dba21c1,"Internal function: retrieve and return json data from the provided endpoint, or die with an error message if the URL cannot be retrieved.",send a request to the server.
+test-2080-bdd414e83c,Creates a new Amazon S3 client internally with specified credentials. There are no validations done to the credentials. Incorrect credentials are thus revealed with first S3 import call.,sets the credentials for the given secret key.
+test-2081-981a4c920e,Return the resulting H2OFrame containing the result(s) of aggregation(s) of the group by.,returns a list of all the values in the current process.
+test-2082-6a72b4e3f7,"This is a helper function to order all schemas according to their usage. For example, if schema A uses schemas B and C, then they should be reordered as {B, C, A}.",add a schema to the schema.
+test-2083-dae60ead4e,Set site domain and name.,update the current site.
+test-2089-f4e01fad17,Adds the default_data to data and dumps it to a json.,get data from json data
+test-2090-a01f4502d5,"Input: user_ids - a list of user_id Output: dictionary: user_id - stories data. Basically, for each user output the same as after self.get_user_reel",returns a list of users for the given user.
+test-2091-0fc020ed61,Input - the list of reels jsons They can be aquired by using get_users_reel() or get_user_reel() methods,returns a list of all the nodes in the tree.
+test-2092-2970d431a2,Comments last user_id's medias,comment a user to the user.
+test-2093-94ed426bbc,Sleep only if elapsed time since `self.last[key]` < `self.delay[key]`.,set the timer for the given key.
+test-2094-2973526eaf,Returns login and password stored in `secret.txt`.,get a list of credentials for the given username.
+test-2095-ee905728b9,Likes last user_id's medias,returns true if the user has a user to a user.
+test-2096-79ace7da18,Likes last medias from hashtag,return a new instance of the given ` ` amount ` `.
+test-2097-9ed2cd1530,Filter bot from real users.,check if the user is a valid.
+test-2098-e1bd654eba,Reads list from file. One line - one item. Returns the list if file items.,read a file from a file.
+test-2099-b4d717f186,"Gets tweets for a given user, via the Twitter frontend API.",returns a list of all the tweets for the given user.
+test-2100-e8bd966288,Add a specific enqueue time to the message.,schedule a schedule to the schedule.
+test-2101-ee57901918,Complete the message.,complete the message.
+test-2102-521df91ab1,Move the message to the Dead Letter queue.,this method is called by the ` ` description ` ` method.
+test-2103-481c6c2bd4,Abandon the message.,sets up the current process.
+test-2104-111825a30b,Defer the message.,this method is called when the user has been completed.
+test-2105-ea21490ad5,Move the message to the Dead Letter queue.,sets the letter of the given description.
+test-2106-702056577c,Abandon the message.,sets up the progress bar.
+test-2107-1d25d1bb54,Module depends on the API version:,returns a list of models models.
+test-2108-7a98a8f0a3,Instance depends on the API version:,returns a list of api version.
+test-4001-1746807459,Run forever and block until exception is rasised. initial_channels is the channels to start with.,run the initial state.
+test-4002-03c84b5ab6,Close any of open connections,close the connection.
+test-4003-b28095de87,## Experimental,dataframe of pandas dataframe.
+test-4004-7bb0b02838,"Perform one request, possibly raising RetryException in the case the response is 429. Otherwise, if error text contain ""code"" string, then it decodes to json object and returns APIError. Returns the body json in the 200 status.",make a request to the request.
+test-4005-c0a442492f,Get a list of orders,list all orders.
+test-4006-7d87c30571,Request a new order,submit an order to the order.
+test-4007-841c672493,Get an order,get order order.
+test-4008-3c81e72ac3,Get an open position,get the position of the specified symbol.
+test-4009-5029aac840,Get a list of assets,returns a list of assets for a given status.
+test-4010-89201228f5,Get an asset,gets the asset for the specified symbol.
+test-4011-8617168118,Get BarSet(dict[str]->list[Bar]) The parameter symbols can be either a comma-split string or a list of string. Each symbol becomes the key of the returned value.,get a list of strings for the given file.
+test-4012-156b80f87f,(decorator) Create a simple solid.,return a lambda function for the lambda function.
+test-4013-b1ab95f1bb,Create a new ``MultipleResults`` object from a dictionary.,create a dict from a dictionary.
+test-4014-a8dd7375e6,"This captures a common pattern of fanning out a single value to N steps, where each step has similar structure. The strict requirement here is that each step must provide an output named the parameters parallel_step_output.",create a new node for the given pipeline.
+test-4015-c734672de7,gunzips /path/to/foo.gz to /path/to/raw/2019/01/01/data.json,returns a list of all files in the given file.
+test-4016-faa38e2643,"Ensures argument obj is a dictionary, and enforces that the keys/values conform to the types specified by key_type, value_type.",checks if the given value is a valid value.
+test-4017-939ce3524b,"Ensures argument obj is a native Python dictionary, raises an exception if not, and otherwise returns obj.",return a dictionary of the parameter values for the given object.
+test-4018-b7835e8e2f,"Ensures argument obj is either a dictionary or None; if the latter, instantiates an empty dictionary.",return a dictionary of the values of the object.
+test-4019-311ebbed2d,Callback receives a stream of event_records,event handler for event handler.
+test-4020-7ea6c5a933,Record a stream of event records to json,construct a json event handler.
+test-4021-6785333040,Read a config file and instantiate the RCParser.,create a new instance from a file.
+test-4022-ed26bbff95,Get config dictionary for the given repository.,get the repository for the repository.
+test-4023-2c7e8e23fc,Assigned parameters into the appropiate place in the input notebook,replace the parameters of the given parameters.
+test-4024-1920847ab4,Creates a solid with the given number of (meaningless) inputs and outputs.,returns a list of all of all the elements in the given order.
+test-4025-32d5dbb8ac,This recursive descent thing formats a config dict for GraphQL.,returns a dictionary of config values for the given config.
+test-4026-34ef6cde42,Get a pipeline by name. Only constructs that pipeline and caches it.,get pipeline pipeline.
+test-4027-7356f4a302,Return all pipelines as a list,returns the list of all elements in the given list.
+test-4028-8633e3d7aa,Spark configuration.,returns a dictionary of all the configuration values in the config file.
+test-4029-e97f2a5d30,This function polls the process until it returns a valid item or returns PROCESS_DEAD_AND_QUEUE_EMPTY if it is in a state where the process has terminated and the queue is empty,get the next event from the queue.
+test-4030-09196b72c0,Execute pipeline using message queue as a transport,execute an exception on the queue.
+test-4031-4e92af226d,Waits until all there are no processes enqueued.,joins the current thread.
+test-4032-7a4b0dd899,"The schema for configuration data that describes the type, optionality, defaults, and description.",create a field for the given type.
+test-4033-92f596224c,Snowflake configuration.,returns a dictionary with the default values for the given field.
+test-4034-e5a6158ede,Builds the execution plan.,build a list of objects for the given pipeline.
+test-4035-05da9a72b1,Here we build a new ExecutionPlan from a pipeline definition and the environment config.,build the graph from the pipeline.
+test-4036-d9be4a13ca,Build a pipeline which is a subset of another pipeline. Only includes the solids which are in solid_names.,build a pipeline from the pipeline.
+test-4037-06ad7988f0,"Return the solid named ""name"". Throws if it does not exist.",returns a list of all elements in the given ` ` name ` ` and ` ` name ` `.
+test-4038-ed03131a39,Get the shell commands we'll use to actually build and publish a package to PyPI.,returns a list of publish to publish to publish.
+test-4039-64a3ef0a7d,Publishes (uploads) all submodules to PyPI.,publish a file.
+test-4040-b5a26e59b4,Tags all submodules for a new release.,release the release version.
+test-4041-51f8569fef,Create a context definition from a pre-existing context. This can be useful in testing contexts where you may want to create a context manually and then pass it into a one-off PipelineDefinition,create a context context for the given context.
+test-4042-6fe58d7dcf,A decorator for annotating a function that can take the selected properties from a ``config_value`` in to an instance of a custom type.,create a new schema for the given class.
+test-4043-886cdc0599,A decorator for a annotating a function that can take the selected properties of a ``config_value`` and an instance of a custom type and materialize it.,helper function to create a new output from a json schema.
+test-4044-09716bebf4,Automagically wrap a block of text.,block the given text.
+test-4045-9ffbb831e2,The following fields are shared between both QueryJobConfig and LoadJobConfig.,returns a list of fields for the given fields.
+test-4046-3844635df5,See:,create a query for the given query.
+test-4047-01f0b7ca78,Return a new solid that executes and materializes a SQL select statement.,create a sql statement.
+test-4048-1b8c3eaa12,Download an object from s3.,download a file from the given context.
+test-4049-03548a97b7,Upload a file to s3.,uploads an s 3 bucket.
+test-4050-a178b2f15b,"Wraps the execution of user-space code in an error boundary. This places a uniform policy around an user code invoked by the framework. This ensures that all user errors are wrapped in the DagsterUserCodeExecutionError, and that the original stack trace of the user error is preserved, so that it can be reported without confusing framework code in the stack trace, if a tool author wishes to do so. This has been especially help in a notebooking context.",raises an exception if the error is raised.
+test-4051-4d75b459b6,The missing mkdir -p functionality in os.,check if the given file exists.
+test-4052-cced1c3bf6,Wraps the output of a user provided function that may yield or return a value and returns a generator that asserts it only yields a single value.,context manager to create a context manager.
+test-4053-18b4d0cb2c,Construct the run storage for this pipeline. Our rules are the following:,runs a storage run and run it.
+test-4054-c56cef58a2,"In the event of pipeline initialization failure, we want to be able to log the failure without a dependency on the ExecutionContext to initialize DagsterLog",create a new context for the given pipeline.
+test-4055-c879dd133d,Returns iterator that yields :py:class:`SolidExecutionResult` for each solid executed in the pipeline.,execute a pipeline.
+test-4056-225324dd8a,"""Synchronous"" version of :py:func:`execute_pipeline_iterator`.",execute a pipeline pipeline.
+test-4057-781525c13b,Get a :py:class:`SolidExecutionResult` for a given solid name.,return the result of the given object.
+test-4058-22e3cc6fac,Whether the solid execution was successful,returns true if the event is a valid event.
+test-4059-e5023ff0be,Whether the solid execution was skipped,return a list of all the events in the event.
+test-4060-c19efa0951,"Return dictionary of transformed results, with keys being output names. Returns None if execution result isn't a success.",return the values of the values.
+test-4061-dcdadf7050,Returns transformed value either for DEFAULT_OUTPUT or for the output given as output_name. Returns None if execution result isn't a success.,return the value of the given value.
+test-4062-d5cb85e0aa,"Returns the failing step's data that happened during this solid's execution, if any",returns the data for the data type.
+test-4063-e585ade63c,A :py:class:`Dict` with a name allowing it to be referenced by that name.,return a dict of the fields of a dict.
+test-4064-cb3b7b6a9b,Schema for configuration data with string keys and typed values via :py:class:`Field` .,return a dict of dictionaries from a dict.
+test-4065-3753bb8158,"A permissive dict will permit the user to partially specify the permitted fields. Any fields that are specified and passed in will be type checked. Other fields will be allowed, but will be ignored by the type checker.",returns a dictionary of dictionaries that can be used as a dictionary.
+test-4066-297309ccf6,"Selectors are used when you want to be able present several different options to the user but force them to select one. For example, it would not make much sense to allow them to say that a single input should be sourced from a csv and a parquet file: They must choose.",returns a dict of all the attributes of the given fields.
+test-4067-91bac7d118,"A :py:class`Selector` with a name, allowing it to be referenced by that name.",create a new selector with the given name.
+test-4068-6ad2c2476e,"Datasets must be of form ""project.dataset"" or ""dataset""",returns true if the given value is valid.
+test-4069-86090a9317,"Tables must be of form ""project.dataset.table"" or ""dataset.table""",check if the given table is valid.
+test-4070-dbee019201,Execute the user-specified transform for the solid. Wrap in an error boundary and do all relevant logging and metrics tracking,execute the given training.
+test-4071-0e31628ed1,Decorator version of as_dagster_type. See documentation for :py:func:`as_dagster_type` .,return a fully - qualified type string.
+test-4072-15fed5cd2c,Takes a python cls and creates a type for it in the Dagster domain.,returns a fully - type representation of the given type.
+test-4073-79e315122a,A decorator for creating a resource. The decorated function will be used as the resource_fn in a ResourceDefinition.,return a resource object for the given config.
+test-4074-ae0ec61518,See for source of the subprocess stdout/stderr capture pattern in this function.,run a subprocess.
+test-4075-f98cb13ef7,"For each key-value pair in spark conf, we need to pass to CLI in format:",return a list of all the configuration values in the config file.
+test-4076-10e37067a5,A SystemNamedDict object is simply a NamedDict intended for internal (dagster) use.,return a dict of the names of a given dictionary.
+test-4077-6d0ac5cf90,"Groups execution steps by solid, in topological order of the solids.",return a list of all the elements of the given plan.
+test-4078-15b89aeeb9,Default method to acquire database connection parameters.,get the connection parameters
+test-4079-10dcc007ed,Receives a dictionary connection_params to setup a connection to the database.,create a new connection from the connection pool.
+test-4080-889044b147,Returns an active connection cursor to the database.,create a new cursor.
+test-4081-9bccf80270,Closes the client connection to the database.,close the connection.
+test-4082-00cfcf5f58,Builds an instance of model from the model_dict.,create a new model from the model model.
+test-4083-068909c8bf,Overrides standard to_python method from django models to allow correct translation of Mongo array to a python list.,convert a value into a python object.
+test-4084-03225df47f,Returns the formfield for the array.,returns a list of values for the given field.
+test-4085-a1954150d6,Overrides Django's default to_python to allow correct translation to instance.,convert a value into a python object.
+test-4086-aaee7f239a,Filter the queryset for the instance this manager is bound to.,apply a queryset to the queryset.
+test-4087-62e8f6c034,"Computes the expected number of false positives caused by using u to approximate set sizes in the interval [l, u], assuming uniform distribution of set sizes within the interval.","r "" "" "" compute the total standard deviation for the given algorithm."
+test-4088-af6d106d85,"Computes the matrix of expected false positives for all possible sub-intervals of the complete domain of set sizes, assuming uniform distribution of set_sizes within each sub-intervals.","r "" "" "" compute the min of the given length."
+test-4089-38c0f55bbb,"Computes the expected number of false positives caused by using u to approximate set sizes in the interval [l, u], using the real set size distribution.","r "" "" "" computes the standard deviation of the given l {t}."
+test-4090-3385c68bcd,Computes the matrix of expected false positives for all possible sub-intervals of the complete domain of set sizes.,"r "" "" "" compute the standard deviation of the given sizes."
+test-4091-d55201b9bc,Computes the optimal partitions given the size distributions and computed number of expected false positives for all sub-intervals.,compute the number of partitions that are part of the given number.
+test-4092-5390762807,Compute the optimal partitions given a distribution of set sizes.,returns a list of all partitions of the given number.
+test-4093-b5e6d2efe7,Estimate the Jaccard similarity (resemblance) between this b-bit MinHash and the other.,returns the value of two objects.
+test-4094-6d8a4fe43c,"Compute the function A(r, b)","r "" "" "" calculate: math: ` b `."
+test-4095-0d7d607260,Compute the functions C1 and C2,"r "" "" "" calculate the difference between two points."
+test-4096-8eac4d4a95,Initialize the slots of the LeanMinHash.,initializes the value for the given seed.
+test-4097-4fd8493a12,Compute the byte size after serialization.,"r "" "" "" calculate the size of the file."
+test-4098-c7c2a9be11,Deserialize a lean MinHash from a buffer.,deserialize an object from the given buffer.
+test-4099-c143df48f6,Update this MinHash with a new value. The value will be hashed using the hash function specified by the `hashfunc` argument in the constructor.,"r "" "" "" update the model."
+test-4100-ff19371391,Estimate the `Jaccard similarity`_ (resemblance) between the sets represented by this MinHash and the other.,returns the value of the given ` ` self. ndarray ` `.
+test-6001-bd571b0bce,"Duplicates org_name, org_email and report_id into JSON root and removes report_metadata key to bring it more inline with Elastic output.",strip the metadata from the report report.
+test-6002-32b258d6f8,Creates a date_range timestamp with format YYYY-MM-DD-T-HH:MM:SS based on begin and end dates for easier parsing in Kibana.,generate a date from a report.
+test-6003-1e07cf658f,Saves aggregate DMARC reports to Kafka,aggregate the reports of the report.
+test-6004-b3975bfcef,"Saves forensic DMARC reports to Kafka, sends individual records (slices) since Kafka requires messages to be <= 1MB by default.",save the given document to the device.
+test-6005-58e3f380bc,Converts a record from a DMARC aggregate report into a more consistent format,parse a single record.
+test-6006-94b932b8c8,Parses a DMARC XML report string and returns a consistent OrderedDict,parse the xml report.
+test-6007-25a4bb47f2,"Extracts xml from a zip or gzip file at the given path, file-like object, or bytes.",extract the contents of the input file.
+test-6008-241a3f44b0,"Parses a file at the given path, a file-like object. or bytes as a aggregate DMARC report",parse an xml file.
+test-6009-1dcbd1f51a,"Converts one or more parsed aggregate reports to flat CSV format, including headers",return a list of all the results of the given object.
+test-6010-8fd227fa70,Converts a DMARC forensic report and sample to a ``OrderedDict``,parse the report of the report.
+test-6011-0ac26d51d1,"Converts one or more parsed forensic reports to flat CSV format, including headers",create a csv file for the csv file.
+test-6012-6f587b68fe,Parses a DMARC report from an email,parse a report and return a report.
+test-6013-d39751128a,"Parses a DMARC aggregate or forensic file at the given path, a file-like object. or bytes",parse a report file.
+test-6014-3a63889644,Returns a list of an IMAP server's capabilities,get capabilities capabilities
+test-6015-7b5be6f6c4,Save report data in the given directory,save the results to the output file.
+test-6016-171295ab5e,Creates a zip file of parsed report output,download a zip file from the given directory.
+test-6017-5a0ae82172,Emails parsing results as a zip file,send an email to the server.
+test-6018-52116ae0bf,Saves aggregate DMARC reports to Splunk,save the report to the database.
+test-6019-4fee160258,Saves forensic DMARC reports to Splunk,saves the current cursor to the server.
+test-6020-8d35a85a51,"Decodes a base64 string, with padding being optional",decode base 64 encoded bytes
+test-6021-a3c5bb200a,Gets the base domain name for the given domain,returns a list of ` ` domain ` ` objects from the given ` ` domain ` `.
+test-6022-7496085417,Queries DNS,query dns records for the given domain.
+test-6023-e394c7d31c,Resolves an IP address to a hostname using a reverse DNS query,returns a list of dns records for the given ip address.
+test-6024-8c6ab6ddec,Converts a human-readable timestamp into a Python ``DateTime`` object,convert a timestamp to a datetime object.
+test-6025-d20e5a496c,Uses the MaxMind Geolite2 Country database to return the ISO code for the country associated with the given IPv4 or IPv6 address,get the ip address for the given ip address.
+test-6026-552a103721,Returns reverse DNS and country information for the given IP address,get ip address from ip address.
+test-6027-142b04e4e7,Converts a string to a string that is safe for a filename,return a string representation of a string.
+test-6028-9b40b03734,Uses the ``msgconvert`` Perl utility to convert an Outlook MS file to standard RFC 822 format,convert a message to a file.
+test-6029-913128b188,A simplified email parser,parse email addresses.
+test-6030-0e4786ee6f,Converts a comma separated string to a list,convert a string into a list of strings.
+test-6031-364b88b579,Separated this function for multiprocessing,parse a file from a file.
+test-6032-5a4b669903,"Drain will put a connection into a drain state. All subscriptions will immediately be put into a drain state. Upon completion, the publishers will be drained and can not publish any additional messages. Upon draining of the publishers, the connection will be closed. Use the `closed_cb' option to know when the connection has moved from draining to closed.",this method is called by the worker thread.
+test-6033-b0c6f9f692,Sends a PUB command to the server on the specified subject.,publish a message to the server.
+test-6034-c173fef59f,Publishes a message tagging it with a reply subscription which can be used by those receiving the message to respond.,publish a request to the server.
+test-6035-c6ee0b2bd0,Sends PUB command to the NATS server.,publish a message to the server.
+test-6036-db553c6985,"Takes a subject string and optional queue string to send a SUB cmd, and a callback which to which messages (Msg) will be dispatched to be processed sequentially by default.",subscribe to the server.
+test-6037-ae223320e0,Sets the subcription to use a task per message to be processed.,subscribe to the given ` ` subject ` `.
+test-6038-617ff426e7,"Takes a subscription sequence id and removes the subscription from the client, optionally after receiving more than max_msgs.",unsubscribe the given state to the pool.
+test-6039-d39cc31a28,Implements the request/response pattern via pub/sub using a single wildcard subscription that handles the responses.,send a request to the server.
+test-6040-378d2f5fe6,Implements the request/response pattern via pub/sub using an ephemeral subscription which will be published with a limited interest of 1 reply returning the response or raising a Timeout error.,send a request to the server.
+test-6041-e02ddc9280,"Sends a ping to the server expecting a pong back ensuring what we have written so far has made it to the server and also enabling measuring of roundtrip time. In case a pong is not returned within the allowed timeout, then it will raise ErrTimeout.",send a message to the queue.
+test-6042-3e0e622882,Looks up in the server pool for an available server and attempts to connect.,this method is called when the next button has been completed.
+test-6043-39cb972fe6,Processes the raw error message sent by the server and close connection with current server.,process a process.
+test-6044-0aed33c532,Process errors which occured while reading or parsing the protocol. If allow_reconnect is enabled it will try to switch the server to which it is currently connected otherwise it will disconnect.,process the process.
+test-6045-ec5f1f732a,Generates a JSON string with the params to be used when sending CONNECT to the server.,connect to a command.
+test-6046-6a33bbf245,Process PONG sent by server.,process the process.
+test-6047-c166bcc0c2,Process MSG sent by server.,process a message.
+test-6048-21a445e879,Process INFO lines sent by the server to reconfigure client with latest updates from cluster to enable server discovery.,process the process info.
+test-6049-4d9ec5583a,Process INFO received from the server and CONNECT to the server with authentication. It is also responsible of setting up the reading and ping interval tasks from the client.,connect to the server.
+test-6050-ca671fee2d,Coroutine which continuously tries to consume pending commands and then flushes them to the socket.,this function is called when the user has been called.
+test-6051-603efb549d,"Coroutine which gathers bytes sent by the server and feeds them to the protocol parser. In case of error while reading, it will stop running and its task has to be rescheduled.",read the socket.
+test-6052-fd7929189f,Load feature data from a 2D ndarray on disk.,loads the features from the features.
+test-6053-424f16cd44,Load feature image data from the current Dataset instance. See load_features() for documentation.,load the features from the features.
+test-6054-1852a335f9,Load feature image data from image files.,load images from the given file.
+test-6055-790813a837,Decode images using Pearson's r.,calculates the correlation coefficient of the given data.
+test-6056-5ebe52382b,Decoding using the dot product.,returns the dot product of the given product.
+test-6057-3ee7f2154b,Computes the strength of association between activation in a mask and presence/absence of a semantic feature. This is essentially a generalization of the voxel-wise reverse inference z-score to the multivoxel case.,"r "" "" "" calculates the inverse of the given data."
+test-6058-b29cb18496,Implements various kinds of feature selection,"r "" "" "" calculate the features of a feature."
+test-6059-28551b9bd4,Returns a list with the order that features requested appear in dataset,returns a list of all features in the dataset.
+test-6060-a5fd4c87fa,Wrapper for scikit-learn classification functions Imlements various types of classification and cross validation,classify a single model.
+test-6061-14cdeb577c,"Fits X to outcomes y, using clf","r "" "" "" fit the model using the model."
+test-6062-f8668d43ce,Sets the class_weight of the classifier to match y,set the weight of the given class.
+test-6063-b66be2eb57,"Fits X to outcomes y, using clf and cv_method",compute the cross product of the model.
+test-6064-31e370bace,"Returns cross validated scores (just like cross_val_score), but includes feature selection as part of the cross validation loop",compute the features of the model.
+test-6065-4130df35c9,"Given a dataset, fits either features or voxels to y",fit the dataset to the dataset.
+test-6066-6088f797ff,list : list ANDNOT list,list: list
+test-6067-62d2795b1d,list : list AND list,list: list
+test-6068-3eb79f0c06,list : list OR list,list: list
+test-6069-853487fad6,list : feature | WORD,list: list
+test-6070-32d6534e6a,Returns mappable data for a random subset of voxels.,returns a random generator for the given dataset.
+test-6071-bd9fe69e69,Return top forty words from each topic in trained topic model.,returns a list of words from the given model.
+test-6072-661f55d58e,Correlates row vector x with each row vector in 2D array y.,"r "" "" "" calculates the mean of the given function."
+test-6073-38dd1c4fb1,"Two-way chi-square test of independence. Takes a 3D array as input: N(voxels) x 2 x 2, where the last two dimensions are the contingency table for each of N voxels. Returns an array of p-values.","r "" "" "" calculates the sum of the given cells."
+test-6074-7eaa589895,"One-way chi-square test of independence. Takes a 1D array as input and compares activation at each voxel to proportion expected under a uniform distribution throughout the array. Note that if you're testing activation with this, make sure that only valid voxels (e.g., in-mask gray matter voxels) are included in the array, or results won't make any sense!","r "" "" "" compute the model for the given data."
+test-6075-6ac3d37db1,Determine FDR threshold given a p value array and desired false discovery rate q.,"r "" "" "" calculate the current value of a variable."
+test-6076-4077fa35cd,Download the latest data files.,download file from file path.
+test-6077-178e87d6a6,Download the abstracts for a dataset/list of pmids,download data from a dataset.
+test-6078-ff12146186,Load activation data from a text file.,load a dataframe from a file.
+test-6079-0f65fa4818,"Create and store a new ImageTable instance based on the current Dataset. Will generally be called privately, but may be useful as a convenience method in cases where the user wants to re-generate the table with a new smoothing kernel of different radius.",create a new table.
+test-6080-d25da345b2,Construct a new FeatureTable from file.,add features to the table.
+test-6081-332051d9b3,A convenience wrapper for ImageTable.get_image_data().,get the image data for the given ids.
+test-6082-1ef137f482,"Returns names of features. If features is None, returns all features. Otherwise assumes the user is trying to find the order of the features.",returns the feature names for the feature features.
+test-6083-4a8c2b659a,"Returns a dictionary, where the keys are the feature names and the values are the number of studies tagged with the feature.",returns the counts of the counts of the given threshold.
+test-6084-3e912420bd,Load a pickled Dataset instance from file.,load a dataset from a file.
+test-6085-e36eea4136,Pickle the Dataset instance to the provided file.,save the object to the file.
+test-6086-1354ce4f76,Slices and returns a subset of image data.,get the image data for the given ids.
+test-6087-936a581841,"Trim ImageTable to keep only the passed studies. This is a convenience method, and should generally be avoided in favor of non-destructive alternatives that don't require slicing (e.g., matrix multiplication).",trim a list of arrays.
+test-6088-3fbb34926e,Slices and returns a subset of feature data.,returns the feature data for the given ids.
+test-6089-71512a4ac1,"Given a list of features, returns features in order that they appear in database.",returns a list of all the names of the specified features.
+test-6090-709a02f7c9,Returns all features that match any of the elements in the input list.,returns a list of features that match the given search.
+test-6091-7b4a937085,Use a PEG to parse expression and return study IDs.,returns a list of the ids that match the given expression.
+test-6092-2d3fe16fcc,Returns features for which the mean loading across all specified studies (in ids) is >= threshold.,returns a list of the ids of the given ids.
+test-6093-803a40a2ad,Convert FeatureTable to SciPy CSR matrix.,convert the data to a dataframe.
+test-6094-cb6215f2e0,Inverse of _sdf_to_csr().,convert the dataframe to a pandas dataframe.
+test-6095-834f152817,"Deprecation warning decorator. Takes optional deprecation message, otherwise will use a generic warning.",decorator to mark functions as deprecated.
+test-6096-fbb00299cf,Apply a transformation to the Clusterable instance. Accepts any scikit-learn-style class that implements a fit_transform() method.,transform the given object to the specified axis.
+test-6097-b48e328a12,Write out any images generated by the meta-analysis.,save results to the output dir.
+test-6098-4b326eff14,Convert coordinates from one space to another using provided transformation matrix.,"r "" "" "" transform a matrix into a numpy array."
+test-6099-1b2cc79ae2,Convert an N x 3 array of XYZ coordinates to matrix indices.,"r "" "" "" convert a numpy array into a numpy array."
+test-6100-094263e83f,Apply a named transformation to a set of foci.,apply a transformation to the given ` ` name ` `.
+test-8001-4bd4b565c4,Create a dictionary of shortend UIDs for all contacts.,returns a list of all the items in the database.
+test-8002-689fbd068b,Get the shortend UID for the given UID.,get the uid of the uid.
+test-8003-892c6be05c,Find all vcard files inside this address book.,find all files matching the given search.
+test-8004-00ee4f6cbf,Load all vcard files in this address book from disk.,load the given data from the database.
+test-8005-d9ef90cfde,"Get one of the backing abdress books by its name,",get a list of all available images for the given name.
+test-8006-2bc7e2097b,This function is used in sys command (when user want to find a specific syscall),returns a list of all the rows of the given ` ` pattern ` ` and ` ` pattern ` `.
+test-8007-d1b4001f73,Initialize the dictionary of architectures for assembling via keystone,returns a list of all of the available components.
+test-8008-dc9bd2b9c9,Initialize the dictionary of architectures for disassembling via capstone,returns a dictionary of the values of the ` ` self ` `.
+test-8009-f19d8ce32a,An `inspect.getargspec` with a relaxed sanity check to support Cython.,decorator to inspect a function.
+test-8010-f46c549d3b,Assumes that `function` is a callable. Tries different approaches to call it (with `namespace_obj` or with ordinary signature). Yields the results line by line.,a generator that yields a generator that can be used as a function.
+test-8011-5b03bf994d,A wrapper for :func:`dispatch` that creates a one-command parser. Uses :attr:`PARSER_FORMATTER`.,dispatch a command to the command.
+test-8012-342eb51c2e,"A wrapper for :func:`dispatch` that creates a parser, adds commands to the parser and dispatches them. Uses :attr:`PARSER_FORMATTER`.",dispatch a command to the command line.
+test-8013-27579e0b79,Prompts user for input. Correctly handles prompt message encoding.,prompt the input to the prompt.
+test-8014-8775cfc1bb,Encodes given value so it can be written to given file object.,encode a value into a string.
+test-8015-4acff34645,Writes given line to given output file. See :func:`encode_output` for details.,dump data to the output file.
+test-8016-2f58942594,Adds support for shell completion via argcomplete_ by patching given `argparse.ArgumentParser` (sub)class.,set the value of the command line.
+test-8017-71a983f5d2,"Wrapper for :meth:`argparse.ArgumentParser.parse_args`. If `namespace` is not defined, :class:`argh.dispatching.ArghNamespace` is used. This is required for functions to be properly used as commands.",parse a command line arguments.
+test-8018-82ea544b79,"This method is copied verbatim from ArgumentDefaultsHelpFormatter with a couple of lines added just before the end. Reason: we need to `repr()` default values instead of simply inserting them as is. This helps notice, for example, an empty string as the default value; moreover, it prevents breaking argparse due to logical quirks inside of its formatters.",expand the help message to the given action.
+test-8019-041c1a2e93,"Adds types, actions, etc. to given argument specification. For example, ``default=3`` implies ``type=int``.",guess the given ` ` kwargs ` ` with the given ` ` kwargs ` `.
+test-8020-49c1d18e0f,Sets default command (i.e. a function) for given parser.,set the default value for the given command.
+test-8021-e27e540a40,A wrapper for :func:`add_commands`.,add a new command to the parser.
+test-8022-fa11ecfec7,"Returns the :class:`argparse._SubParsersAction` instance for given :class:`ArgumentParser` instance as would have been returned by :meth:`ArgumentParser.add_subparsers`. The problem with the latter is that it only works once and raises an exception on the second attempt, and the public API seems to lack a method to get *existing* subparsers.",get the value of the given parser.
+test-8023-118c0cef57,Returns argument specification for given function. Omits special arguments of instance methods (`self`) and static methods (usually `cls` or something like this).,return the spec of the given function.
+test-8024-75e2c1442a,Sets given string as command name instead of the function name. The string is used verbatim without further processing.,decorator to create a new class with the given name.
+test-8025-550dd81181,Defines alternative command name(s) for given function (along with its original name). Usage::,a decorator that returns a list of the names of the given names.
+test-8026-94bb27d34a,Decorator. Wraps given exceptions into :class:`~argh.exceptions.CommandError`. Usage::,wrap the decorated function to the decorated function.
+test-8027-f022126967,A shortcut for typical confirmation prompt.,returns true if the given value is a valid value.
+test-8028-a6ec1601b1,"Copy the Query object, optionally replacing the filters, order_by, or limit information on the copy. This is mostly an internal detail that you can ignore.",replace the query.
+test-8029-5c158d2312,"When provided with keyword arguments of the form ``col=prefix``, this will limit the entities returned to those that have a word with the provided prefix in the specified column(s). This requires that the ``prefix=True`` option was provided during column definition.",return a list of all the values in the given ` ` kwargs ` `.
+test-8030-4b4c56929a,"When provided with keyword arguments of the form ``col=suffix``, this will limit the entities returned to those that have a word with the provided suffix in the specified column(s). This requires that the ``suffix=True`` option was provided during column definition.","r "" "" "" return a new: class: ` dict `."
+test-8031-f642a44268,"When provided with a column name, will sort the results of your query::",returns a list of all elements in this column.
+test-8032-c5fec70541,Will return the total count of the objects that match the specified filters.::,return the number of rows in the database.
+test-8033-5bcf12be10,"Iterate over the results of your query instead of getting them all with `.all()`. Will only perform a single query. If you expect that your processing will take more than 30 seconds to process 100 items, you should pass `timeout` and `pagesize` to reflect an appropriate timeout and page size to fetch at once.",return the result of the result.
+test-8034-0e33c904c1,"This will execute the query, returning the key where a ZSET of your results will be stored for pagination, further operations, etc.",get the result of the result.
+test-8035-ff2f391ffe,"Returns only the first result from the query, if any.",return the first result of the first element.
+test-8036-16abc3c6ed,Will delete the entities that match at the time the query is executed.,delete a file.
+test-8037-41fe316dde,This function handles all on_delete semantics defined on OneToMany columns.,set the default value for the given object.
+test-8038-debdcaafdc,"Performs the actual prefix, suffix, and pattern match operations.",return a list of the prefix for the given ` ` dest ` `.
+test-8039-8b36491a4f,Estimates the total work necessary to calculate the prefix match over the given index with the provided prefix.,"r "" "" "" calculate the number of work with the given index."
+test-8040-426c5cc590,Returns the count of the items that match the provided filters.,count the number of records in the database.
+test-8041-a4d98626bd,"Tries to get the _conn attribute from a model. Barring that, gets the global default connection using other methods.",connect to an object.
+test-8042-58fdc81b78,"This is a basic full-text index keygen function. Words are lowercased, split by whitespace, and stripped of punctuation from both ends before an inverted index is created for term searching.",return the text of the given text.
+test-8043-6176f9615d,"This is a basic case-sensitive ""sorted order"" index keygen function for strings. This will return a value that is suitable to be used for ordering by a 7-byte prefix of a string (that is 7 characters from a byte-string, and 1.75-7 characters from a unicode string, depending on character -> encoding length).",return the value of the given ` ` val ` `.
+test-8044-c15039df7d,"This is a basic ""equality"" index keygen, primarily meant to be used for things like::",return a string representation of the given value.
+test-8045-8febc81c67,"This utility function will iterate over all entities of a provided model, refreshing their indices. This is primarily useful after adding an index on a column.",returns a list of all the indices of the given model.
+test-8046-5a087d18e1,This utility function will clean out old index data that was accidentally left during item deletion in rom versions <= 0.27.0 . You should run this after you have upgraded all of your clients to version 0.28.0 or later.,return a list of tuples of all the elements of the given model.
+test-8047-6894d4dd29,This utility function will print the progress of a passed iterator job as started by ``refresh_indices()`` and ``clean_old_index()``.,show progress bar.
+test-8048-94c0f26e20,"Borrowed/modified from my book, Redis in Action:",load a script from a script.
+test-8049-15743f845d,Useful when you want exclusive access to an entity across all writers.::,create a lock for a given entity.
+test-8050-99c3a82327,Adds an entity to the session.,add an object to the database.
+test-8051-b061e7f2b4,Forgets about an entity (automatically called when an entity is deleted). Call this to ensure that an entity that you've modified is not automatically saved on ``session.commit()`` .,forget the given object.
+test-8052-650503f735,Fetches an entity from the session based on primary key.,get the value of the pk.
+test-8053-041fca0632,"Call ``.save()`` on all modified entities in the session. Use when you want to flush changes to Redis, but don't want to lose your local session cache.",flush all pages.
+test-8054-3222a64502,"Call ``.save()`` on all modified entities in the session. Also forgets all known entities in the session, so this should only be called at the end of a request.",commit the current transaction.
+test-8055-ac3a25def9,This method is an alternate API for saving many entities (possibly not tracked by the session). You can call::,save the object to the given object.
+test-8056-599c013d23,This method offers the ability to delete multiple entities in a single round trip to Redis (assuming your models are all stored on the same server). You can call::,delete all objects.
+test-8057-c153e5d21f,This method is an alternate API for refreshing many entities (possibly not tracked by the session). You can call::,refresh a list of objects.
+test-8058-4065e60bd6,This method is an alternate API for refreshing all entities tracked by the session. You can call::,refresh all pages.
+test-8059-7eb2fce3f1,... Actually write data to Redis. This is an internal detail. Please don't call me directly.,returns a list of all the objects in the given list.
+test-8060-513111e848,"Saves the current entity to Redis. Will only save changed data by default, but you can force a full save by passing ``full=True``.",save the current data to the database.
+test-8061-21520ceff6,Deletes the entity immediately. Also performs any on_delete operations specified as part of column definitions.,delete a delete.
+test-8062-6876563f95,Creates a shallow copy of the given entity (any entities that can be retrieved from a OneToMany relationship will not be copied).,return a copy of this object.
+test-8063-b063d8d139,Will fetch one or more entities of this type from the session or Redis.,returns a list of the ids of the given ids.
+test-8064-b88d491d1b,"Updates multiple attributes in a model. If ``args`` are provided, this method will assign attributes in the order returned by ``list(self._columns)`` until one or both are exhausted.",update the object with the given arguments.
+test-8065-104dd63568,Replacement for pickle.dump() using _LokyPickler.,dump an object to a file.
+test-8066-ae9ddb97c0,Attach a reducer function to a given type in the dispatch table.,register an object from the given ` ` obj ` `.
+test-8067-41efc794b9,Construct or retrieve a semaphore with the given name,open an open file.
+test-8068-a1ed3c9e32,Return the number of CPUs the current process can use.,return the cpu count of the cpu.
+test-8069-47622d7bd8,Returns a queue object,returns a queue with the given queue.
+test-8070-b666faa54a,Returns a queue object,returns a queue for the queue.
+test-8071-03a49be719,Iterates over zip()ed iterables in chunks.,yield chunks from a list of chunks.
+test-8072-b38865e814,Safely send back the given result or exception,call the result of the result.
+test-8073-da5b2813bc,Evaluates calls from call_queue and places the results in result_queue.,process a single process.
+test-8074-5dcfa9df4f,Fills call_queue with _WorkItems from pending_work_items.,add an item to the queue.
+test-8075-a701fbbd92,ensures all workers and management thread are running,check if the server is running.
+test-8076-f28335deda,"Returns an iterator equivalent to map(fn, iter).",map a ` ` fn ` ` to ` ` fn ` `.
+test-8077-217a7006eb,Wrapper for non-picklable object to use cloudpickle to serialize them.,wrap the given ` ` obj ` ` object to the given ` ` obj ` `.
+test-8078-52bc96e883,Spawn a server process for this manager object,start the process.
+test-8079-fe166f33dc,Return a wrapper for an fd.,return a string representing the given fd.
+test-8080-0630922b1a,Wait for the cache to be empty before resizing the pool.,wait until the job has completed.
+test-8081-c34c68b4e3,Return info about parent needed by child to unpickle process object,get the data for the given module.
+test-8082-dcee76f4ae,Try to get current process ready to unpickle process object,prepare the data for the given data.
+test-8083-0aa2adaed2,Wait till an object in object_list is ready/readable. Returns list of those objects which are ready/readable.,wait for the given object.
+test-8084-1d32646e49,Close all the file descriptors except those in keep_fds.,close the connection.
+test-8085-537002a061,Terminate a process and its descendants.,if the process is not running.
+test-8086-a6a3c2dc42,Recursively kill the descendants of a process before killing it.,terminate the process with the given pid.
+test-8087-4fdfb7a160,Return a formated string with the exitcodes of terminated workers.,get a list of all available streams for a given number of available.
+test-8088-8832264151,Format a list of exit code with names of the signals if possible,return a string representation of the given object.
+test-8089-1638a41df0,Run semaphore tracker.,main entry point.
+test-8090-c0ed45eb47,Make sure that semaphore tracker process is running.,ensure that the user is running.
+test-8091-744587047f,A simple event processor that prints out events.,creates a new event for the given frame.
+test-8092-e34e3fa0f0,Program counter.,run the command.
+test-8093-b159625a48,Almost a copy of code.interact Closely emulate the interactive Python interpreter.,this is called by the ` ` method ` ` method.
+test-8094-3ebb9a7dd1,Execute a code object.,wrapper for ` ` obj ` `.
+test-8095-6c3bb9338f,Adjust stack frame by pos positions. If absolute_pos then pos is an absolute number. Otherwise it is a relative number.,adjust a frame to the given object.
+test-8096-4a3726373d,"Parses arguments for the ""list"" command and returns the tuple: (filename, first line number, last line number) or sets these to None if there was some problem.",parse a list of strings.
+test-8097-48ae2f9b17,Use this to set where to read from.,open a file.
+test-8098-d086bcc55e,Read a line of input. EOFError will be raised on EOF.,read a single line from the input file.
+test-8099-b05791a394,"Run debugger on string `cmd' using builtin function eval and if that builtin exec. Arguments `globals_' and `locals_' are the dictionaries to use for local and global variables. By default, the value of globals is globals(), the current global variables. If `locals_' is not given, it becomes a copy of `globals_'.",run a command.
+test-8100-fdf5454ed7,"Run debugger on string `cmd' which will executed via the builtin function exec. Arguments `globals_' and `locals_' are the dictionaries to use for local and global variables. By default, the value of globals is globals(), the current global variables. If `locals_' is not given, it becomes a copy of `globals_'.",execute a command.
+test-10001-f1fcab5e00,Defines the mock response JSON body.,json data
+test-10002-87e02b59ef,"Sets a header field with the given value, removing previous values.",set the value of the key.
+test-10003-86046fead5,Helper function to append functions into a given list.,append a list of items to a list of items.
+test-10004-8239b580ea,Triggers request mock definition methods dynamically based on input keyword arguments passed to `pook.Mock` constructor.,trigger a request request.
+test-10005-e2f7221abd,Defines the mock URL to match. It can be a full URL with path and query params.,set the url to the given url.
+test-10006-465b75e519,Defines the HTTP method to match. Use ``*`` to match any method.,method method method.
+test-10007-ce39ed05ab,Defines a URL path to match.,set the path to the given path.
+test-10008-0bab359f76,Defines a URL path to match.,set the header header.
+test-10009-6a74552209,Defines a dictionary of arguments.,http headers headers.
+test-10010-efd2cd4449,"Defines a new header matcher expectation that must be present in the outgoing request in order to be satisfied, no matter what value it hosts.",ensure that the header is valid.
+test-10011-98299c165b,"Defines a list of headers that must be present in the outgoing request in order to satisfy the matcher, no matter what value the headers hosts.",ensure the headers is present.
+test-10012-c28d6c823e,Defines the ``Content-Type`` outgoing header value to match.,setter for * * self. content * *.
+test-10013-051bf0f67c,Defines a set of URL query params to match.,send a request to the server.
+test-10014-ce0a4b951b,Defines the body data to match.,set the body of the body.
+test-10015-a315291805,Defines the JSON body to match.,create a json object.
+test-10016-ed8b19f151,Defines a XML body value to match.,dumps xml xml xml to xml.
+test-10017-daedb64998,Reads the body to match from a disk file.,write the file to the file.
+test-10018-bd305c409b,Enables persistent mode for the current mock.,set the status of the current state.
+test-10019-022abf6429,Defines a simulated exception error that will be raised.,raise error if error is raised.
+test-10020-83b6bab101,Defines the mock response.,reply to a reply.
+test-10021-5146d7e751,Matches an outgoing HTTP request against the current mock matchers.,returns true if the request is not match.
+test-10022-288fa74fca,Async version of activate decorator,a decorator that wraps a function to be called by the function.
+test-10023-9cb0ad1bd6,"Sets a custom mock engine, replacing the built-in one.",set the mock engine.
+test-10024-1e9a822a4f,"Enables real networking mode, optionally passing one or multiple hostnames that would be used as filter.",returns true if the given hostname exists.
+test-10025-a085ba2ab0,Creates and registers a new HTTP mock in the current engine.,create a mock from a url.
+test-10026-17124504a7,Removes a specific mock instance by object reference.,remove a mock from the list.
+test-10027-941ae26d26,Activates the registered interceptors in the mocking engine.,activates the current state of the object.
+test-10028-56ba968091,Disables interceptors and stops intercepting any outgoing HTTP traffic.,disable the current state.
+test-10029-d1a40dd72c,"Verifies if real networking mode should be used for the given request, passing it to the registered network filters.",returns true if the request is not present.
+test-10030-72826f8a7b,Matches a given Request instance contract against the registered mocks.,match the given request to the given list.
+test-10031-719c37ea7b,Copies the current Request object instance for side-effects purposes.,return a copy of this object.
+test-10032-4cc38d6297,Enables the HTTP traffic interceptors.,a decorator that will be called by the function.
+test-10033-83ba042854,Creates a new isolated mock engine to be used via context manager.,context manager.
+test-10034-d61e5f62e1,"Convenient shortcut to ``re.compile()`` for fast, easy to use regular expression compilation without an extra import statement.",return a regex expression for the given expression.
+test-10035-aaae553b90,Adds one or multiple HTTP traffic interceptors to the current mocking engine.,add a new value to the queue.
+test-10036-f0e258cb1d,Removes a specific interceptor by name.,removes the given ` ` name ` ` from the given ` ` name ` `.
+test-10037-b96a008038,Get key from connection or default to settings.,get the value of the given key.
+test-10038-53c99d3104,Build SQL with decryption and casting.,returns a sql statement for the given connection.
+test-10039-3b81485249,Save the original_value.,save the given model to the database.
+test-10040-a0f1997894,Tell postgres to encrypt this field with a hashing function.,returns the placeholder placeholder for the given value.
+test-10041-61fcc0f71a,Get the decryption for col.,returns the column of the given alias.
+test-10042-df0adf178e,Tell postgres to encrypt this field using PGP.,gets the placeholder placeholder for the given value.
+test-10043-46dc9168f8,Parses yaml and returns a list of repeated variables and the line on which they occur,return a dictionary of all the keys in the given dictionary.
+test-10044-cd1c03135d,this function calculates the regression coefficients for a given vector containing the averages of tip and branch quantities.,"r "" "" "" base - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -"
+test-10045-f09d71d39a,calculate the covariance matrix of the tips assuming variance has accumulated along branches of the tree accoriding to the the provided,returns the covariance matrix for the given axis.
+test-10046-61d5c3513c,Inverse of the covariance matrix,returns the covariance matrix.
+test-10047-203dff731b,recursion to calculate inverse covariance matrix,"r "" "" "" calculate the matrix of the matrix."
+test-10048-b67ba3ce72,calculate the weighted sums of the tip and branch values and their second moments.,calculates the mean of the given parameters.
+test-10049-e64bf636e7,"This function implements the propagation of the means, variance, and covariances along a branch. It operates both towards the root and tips.","r "" "" "" calculates the mean of the given value."
+test-10050-656f61dcdc,calculate standard explained variance,returns the variance of the covariance matrix.
+test-10051-b06f4f68e0,regress tip values against branch values,return the model for the given model.
+test-10052-ce71b4682d,determine the position on the tree that minimizes the bilinear product of the inverse covariance and the data vectors.,find the best root of the best fit.
+test-10053-c31b0f8ac9,determine the best root and reroot the tree to this value. Note that this can change the parent child relations of the tree and values associated with branches rather than nodes (e.g. confidence) might need to be re-evaluated afterwards,returns a list of all the segments that have been set to the given position.
+test-10054-2730bc540f,Plot root-to-tip distance vs time as a basic time-tree diagnostic,"r "" "" "" plot the plot of the plot."
+test-10055-174535db14,"Jukes-Cantor 1969 model. This model assumes equal concentrations of the nucleotides and equal transition rates between nucleotide states. For more info, see: Jukes and Cantor (1969). Evolution of Protein Molecules. New York: Academic Press. pp. 21–132","r "" "" "" returns a list of all the elements of the covariance matrix."
+test-10056-c4d2d2fd51,"Kimura 1980 model. Assumes equal concentrations across nucleotides, but allows different rates between transitions and transversions. The ratio of the transversion/transition rates is given by kappa parameter. For more info, see Kimura (1980), J. Mol. Evol. 16 (2): 111–120. doi:10.1007/BF01731581.","r "" "" "" returns a new: class: ` numpy. ndarray ` object."
+test-10057-d4da2d2066,"Felsenstein 1981 model. Assumes non-equal concentrations across nucleotides, but the transition rate between all states is assumed to be equal. See Felsenstein (1981), J. Mol. Evol. 17 (6): 368–376. doi:10.1007/BF01734359 for details.","r "" "" "" calculate the covariance matrix for the given covariance matrix."
+test-10058-8972987dd0,"Hasegawa, Kishino and Yano 1985 model. Allows different concentrations of the nucleotides (as in F81) + distinguishes between transition/transversionsubstitutions (similar to K80). Link: Hasegawa, Kishino, Yano (1985), J. Mol. Evol. 22 (2): 160–174. doi:10.1007/BF02101694","r "" "" "" returns a: class: ` ~........ `."
+test-10059-7888781414,"Tamura 1992 model. Extending Kimura (1980) model for the case where a G+C-content bias exists. Link: Tamura K (1992), Mol. Biol. Evol. 9 (4): 678–687. DOI: 10.1093/oxfordjournals.molbev.a040752","r "" "" "" returns a: class: ` ~..... `."
+test-10060-edb0bb2373,"Tamura and Nei 1993. The model distinguishes between the two different types of transition: (A <-> G) is allowed to have a different rate to (C<->T). Transversions have the same rate. The frequencies of the nucleotides are allowed to be different. Link: Tamura, Nei (1993), MolBiol Evol. 10 (3): 512–526. DOI:10.1093/oxfordjournals.molbev.a040023","r "" "" "" returns a new: class: ` ~ `."
+test-10061-b6401f6949,"Alphabet = [A, C, G, T]",returns a tuple of the shape of the given axis.
+test-10062-c66ae04a03,initialize the merger model with a coalescent time,set the value for the given ` ` value ` `.
+test-10063-0d049bb3eb,calculates an interpolation object that maps time to the number of concurrent branches in the tree. The result is stored in self.nbranches,calculates the total number of files that have been completed.
+test-10064-24312fff4c,calculates the integral int_0^t (k(t')-1)/2Tc(t') dt' and stores it as self.integral_merger_rate. This differences of this quantity evaluated at different times points are the cost of a branch.,"r "" "" "" calculates the rate of the rate of the rate."
+test-10065-86638b9065,"returns the cost associated with a branch starting at t_node t_node is time before present, the branch goes back in time","r "" "" "" calculate the cost of the cost."
+test-10066-11856dda8d,attaches the the merger cost to each branch length interpolator in the tree.,attach the tree to the tree.
+test-10067-7b45f396fb,determines the coalescent time scale that optimizes the coalescent likelihood of the tree,"r "" "" "" calculate the initial distribution of the model."
+test-10068-f34785bdfd,optimize the trajectory of the merger rate 1./T_c to maximize the coalescent likelihood.,"r "" "" "" calculate the log - likelihood of the model."
+test-10069-c4c4f62e47,"returns the skyline, i.e., an estimate of the inverse rate of coalesence. Here, the skyline is estimated from a sliding window average of the observed mergers, i.e., without reference to the coalescence likelihood.","r "" "" "" calculates the mean of the given model."
+test-10070-a66ce3d55e,"return the skyline, i.e., an estimate of the inverse rate of coalesence. This function merely returns the merger rate self.Tc that was set or estimated by other means. If it was determined using self.optimize_skyline, the returned skyline will maximize the coalescent likelihood.","r "" "" "" calculate the value of the given file."
+test-10071-fbb940f290,"Take the raw sequence, substitute the ""overhanging"" gaps with 'N' (missequenced), and convert the sequence to the numpy array of chars.","r "" "" "" convert a sequence of sequences into a numpy array."
+test-10072-a86874a03c,Convert profile to sequence and normalize profile across sites.,"r "" "" "" convert a sequence to a sequence of sequences."
+test-10073-499d759220,return a normalized version of a profile matrix,"r "" "" "" normalize the profile of the profile."
+test-10074-5b0613cfcd,Print log message *msg* to stdout.,log the given logger.
+test-10075-84de6fd68c,Set a new GTR object,setter for * * self * * attribute.
+test-10076-8a13d9f852,"Create new GTR model if needed, and set the model as an attribute of the TreeAnc class",sets the cache for the given property.
+test-10077-0899bf4e6b,assigns a tree to the internal self._tree variable. The tree is either loaded from file (if in_tree is str) or assigned (if in_tree is a Phylo.tree),return the tree of the tree.
+test-10078-35e56fa7a1,"Reads in the alignment (from a dict, MultipleSeqAlignment, or file, as necessary), sets tree-related parameters, and attaches sequences to the tree nodes.",this method is used to get the alignment for the given alignment.
+test-10079-0619c18ced,set the length of the uncompressed sequence. its inverse 'one_mutation' is frequently used as a general length scale. This can't be changed once it is set.,set the number of bits.
+test-10080-be8add4b12,"For each node of the tree, check whether there is a sequence available in the alignment and assign this sequence as a character array",return a copy of the graph.
+test-10081-000b775fa3,prepare the dictionary specifying differences from a reference sequence to construct the reduced alignment with variable sites only. NOTE: - sites can be constant but different from the reference - sites can be constant plus a ambiguous sites,return a list of all the alignment of the given alignment.
+test-10082-57d6593149,"Set link to parent and calculate distance to root for all tree nodes. Should be run once the tree is read and after every rerooting, topology change or branch length optimizations.",prepare the tree of the tree.
+test-10083-d563292609,Set auxilliary parameters to every node of the tree.,prepare the list of all nodes in the graph.
+test-10084-53f44b7d88,"For each node in the tree, set its root-to-node distance as dist2root",calculates the root of the root distribution.
+test-10085-a82de97b5a,Reconstruct ancestral sequences,returns a list of all the elements of the given method.
+test-10086-415cdad87f,Recalculates mutations using the original compressed sequence for terminal nodes which will recover ambiguous bases at variable sites. (See 'get_mutations'),removes all the nodes from the node.
+test-10087-897258e2f7,"Get the mutations on a tree branch. Take compressed sequences from both sides of the branch (attached to the node), compute mutations between them, and expand these mutations to the positions in the real sequences.",returns a list of all nodes in the given node.
+test-10088-ff8f911ffb,uses results from marginal ancestral inference to return a joint distribution of the sequence states at both ends of the branch.,returns the matrix of the branch of the given node.
+test-10089-da56b1a564,Expand a nodes compressed sequence into the real sequence,return true if the given node is a sequence of elements.
+test-10090-f63737fcaf,"For VCF-based TreeAnc objects, we do not want to store the entire sequence on every node, as they could be large. Instead, this returns the dict of variants & their positions for this sequence. This is used in place of :py:meth:`treetime.TreeAnc.expanded_sequence` for VCF-based objects throughout TreeAnc. However, users can still call :py:meth:`expanded_sequence` if they require the full sequence.",return a sequence of all the elements in the given node.
+test-10091-470a5f455b,"Reconstruct ancestral states using Fitch's algorithm. The method requires sequences to be assigned to leaves. It implements the iteration from leaves to the root constructing the Fitch profiles for each character of the sequence, and then by propagating from the root to the leaves, reconstructs the sequences of the internal nodes.","r "" "" "" returns a: class: ` node `."
+test-10092-5f3afc429d,"Determine the Fitch profile for a single character of the node's sequence. The profile is essentially the intersection between the children's profiles or, if the former is empty, the union of the profiles.",returns the state of the given state.
+test-10093-e0e9a03a8f,"Find the intersection of any number of 1D arrays. Return the sorted, unique values that are in all of the input arrays. Adapted from numpy.lib.arraysetops.intersect1d",returns a list of all elements in a list of arrays.
+test-10094-b8f3935a50,return the likelihood of the observed sequences given the tree,return the sequence of the given position.
+test-10095-f738d963cc,Calculate the likelihood of the given realization of the sequences in the tree,compute the log likelihood of the model.
+test-10096-9189980b46,Set branch lengths to either mutation lengths of given branch lengths. The assigend values are to be used in the following ML analysis.,returns the number of nodes in the given node.
+test-10097-e5e674ebf1,"Perform marginal ML reconstruction of the ancestral states. In contrast to joint reconstructions, this needs to access the probabilities rather than only log probabilities and is hence handled by a separate function.","r "" "" "" calculate the log - likelihood for the given model."
+test-10098-c92bc5ccd6,"Perform joint ML reconstruction of the ancestral states. In contrast to marginal reconstructions, this only needs to compare and multiply LH and can hence operate in log space.","r "" "" "" calculate the intersection of the given model."
+test-10099-992d44dee6,"make a compressed representation of a pair of sequences only counting the number of times a particular pair of states (e.g. (A,T)) is observed the the aligned sequences of parent and child.",store a node to a node.
+test-10100-b01f589b81,"Traverse the tree, and for each node store the compressed sequence pair. **Note** sequence reconstruction should be performed prior to calling this method.",store the list of all nodes in this node.
+test-12001-de17b53b0f,Read tdms file and return channel names and data,read a list of reads from the input file.
+test-12002-79b2eb7b05,"From circularity, compute the deformation",add a list of names to the list.
+test-12003-67e1d82039,Creates an fcs file for a given tdms file,convert a list of input to a file.
+test-12004-7db04292b2,Returns bytes,get the header of the file.
+test-12005-daa61ecf12,Returns True if left and right are equal,check if the given file exists.
+test-12006-73b287eb4b,Adds a new patch with patchname to the queue,create a new file.
+test-12007-6168bc11e5,Delete next unapplied patch If remove is True the patch file will also be removed. If remove and backup are True a copy of the deleted patch file will be made.,delete an item from the queue.
+test-12008-ce6ce51883,Delete specified patch from the series If remove is True the patch file will also be removed. If remove and backup are True a copy of the deleted patch file will be made.,delete an existing patch.
+test-12009-8206582c7a,Checks if a backup file of the filename in the current patch exists,check if the file is a patch file.
+test-12010-c49c014f99,Creates a backup of file,backup a backup file.
+test-12011-308e472e23,Add file to the patch with patch_name. If patch_name is None or empty the topmost patch will be used. Adding an already added patch will raise an QuiltError if ignore is False.,adds a file to a file.
+test-12012-36f2f9ddc8,Run command as a subprocess and wait until it is finished.,run the process.
+test-12013-189bb730d5,Creates the directory and all its parent directories if it does not exist yet,create a new file.
+test-12014-0f10d8ab64,"Copy to destination directory recursively. If symlinks is true, symbolic links in the source tree are represented as symbolic links in the new tree, but the metadata of the original links is NOT copied; if false or omitted, the contents and metadata of the linked files are copied to the new tree.",copy a file to the destination directory.
+test-12015-5c056371c6,Create hard link as link to this file,link the link to the link.
+test-12016-72fb0ccca0,Copy file to destination,copy a file to the dest directory.
+test-12017-438465d17e,Returns the directory where the file is placed in or None if the path to the file doesn't contain a directory,get the directory of the directory.
+test-12018-c933eb78f8,Backup file in dest_dir Directory. The return value is a File object pointing to the copied file in the destination directory or None if no file is copied.,backup a file to a file.
+test-12019-9ff04a5a7a,Refresh patch with patch_name or applied top patch if patch_name is None,refresh a file.
+test-12020-ec5214a08d,Unapply patches up to patch_name. patch_name will end up as top patch,patch patch patch
+test-12021-c41096eb1a,Unapply top patch,patch the top of the patch.
+test-12022-5f9d58d84f,Unapply all patches,adds all the files to the list.
+test-12023-b379720426,Apply all patches up to patch_name,apply the patch to the patch.
+test-12024-9948d23036,Apply next patch in series file,called when the patch has changed.
+test-12025-4448b077d3,Apply all patches in series file,applies all the data to the given ` ` self ` `.
+test-12026-12a82c08b3,Reads all patches from the series file,read the contents of the file.
+test-12027-2b9e49d9d3,Saves current patches list in the series file,save the contents of the file.
+test-12028-2152530a81,Add a patch to the patches list,adds a patch patch to the patch.
+test-12029-7f5ecdb774,Insert list of patches at the front of the curent patches list,insert the patches into the patches.
+test-12030-630490df5b,Add a list of patches to the patches list,adds the patches to the top level.
+test-12031-1d8ae7376d,Remove a patch from the patches list,removes a patch from the cache.
+test-12032-06ef951791,Returns a list of patches after patch from the patches list,return a list of all the lines of the given patch.
+test-12033-01bfcc0aa8,Returns a list of patches before patch from the patches list,return a list of all patches for the given patch.
+test-12034-446eba2388,Returns a list of patches before patch from the patches list including the provided patch,returns a list of all patches for the given patch.
+test-12035-f05f747348,Replace old_patch with new_patch The method only replaces the patch and doesn't change any comments.,replace the old element with the given patch.
+test-12036-16b0c430bd,Creates the dirname and inserts a .version file,create a new file.
+test-12037-324960c159,Checks if the .version file in dirname has the correct supported version number,check if version is installed version.
+test-12038-3ec5de6183,Adds the group and its arguments to a argparse.ArgumentParser instance,adds a parser to the parser.
+test-12039-41707b1019,Adds the argument to an argparse.ArgumentParser instance,add a parser to the parser.
+test-12040-e16e5a19a3,Adds this SubParser to the subparsers created by argparse.ArgumentParser.add_subparsers method.,add parser to the parser.
+test-12041-600babbc44,Sets args and kwargs that are passed when creating a subparsers group in an argparse.ArgumentParser i.e. when calling argparser.ArgumentParser.add_subparsers,set the arguments for the given arguments.
+test-12042-7a6050ed3e,Adds the subparsers to an argparse.ArgumentParser,add a command to the parser.
+test-12043-bc8e54504c,Checks if a backup file of the filename in the current patch exists and raises a QuiltError if not.,check if the file exists in the file.
+test-12044-0faa50bc62,Checks if a backup file of the filename in the applied patches after patch exists,writes the file to the file.
+test-12045-af0aac7205,Revert not added changes of filename. If patch_name is None or empty the topmost patch will be used.,write a file to the file.
+test-12046-f8942c7898,Import patch into the patch queue The patch is inserted as the next unapplied patch.,import a patch file.
+test-12047-e45f2c86e7,Import several patches into the patch queue,import all files in a file.
+test-12048-03f027e584,Process each way.,return a list of points for the given ` ` w ` `.
+test-12049-e0c0aab94a,Get a list of nodes not found in OSM data.,returns a list of node ids.
+test-12050-8b36dea118,Process each node.,"u "" "" "" node the node of the node."
+test-12051-44fbbec4ce,Extract information of one route.,build a route for the given relation.
+test-12052-0f83dff68f,Create a meaningful route name.,return the name of the given name.
+test-12053-f880e82c4d,Construct an id for agency using its tags.,return the id of the given relation.
+test-12054-b1343b75c2,Process the files and collect necessary data.,process the process.
+test-12055-495bc89d4e,Process each relation.,add relation to the relationship.
+test-12056-12f58d3e0d,"Create `calendar`, `stop_times`, `trips` and `shapes`.",create a dummy dummy data structure.
+test-12057-08126d4819,Fill the fields that are necessary for passing transitfeed checks.,generate a list of dictionaries.
+test-12058-6becf36b90,Create station stop times for each trip.,create a dummy object for the given id.
+test-12059-276952bb42,Write the GTFS feed in the given file.,write a file to a file.
+test-12060-ba1562bb77,Write GTFS text files in the given path.,write a file to the destination directory.
+test-12061-e33bcde718,Extract agency information.,build an image for the given relation.
+test-12062-a9340398d2,Extract stops in a relation.,extract all nodes from the given nodes.
+test-12063-28c9867a9e,Extract shape of one route.,build an iterator over all the elements of the given nodes.
+test-12064-93d84b421c,Gets a list of supported U2F versions from the device.,get the supported versions of the supported file.
+test-12065-5248fc7f3c,"Sends an APDU to the device, and waits for a response.",send a message to the stream.
+test-12066-a8881b722e,Interactively authenticates a AuthenticateRequest using an attached U2F device.,authenticate the device.
+test-12067-c03e7cdbf4,Register a U2F device,register a new device.
+test-12068-28c8ce3adc,Signs an authentication challenge,authenticate for the specified device.
+test-12069-50e2a87d36,"Interactively registers a single U2F device, given the RegistrationRequest.",register a device.
+test-12070-4ce1ed0888,Recursively converts unicode objects to UTF-8 encoded byte strings.,convert a string to a string.
+test-12071-43f22017f3,Wraps a function with reporting to errors backend,wrap a function to wrap a function.
+test-12072-f1696242c9,Wraps a class with reporting to errors backend by decorating each function of the class. Decorators are injected under the classmethod decorator if they exist.,class decorator for class methods.
+test-12073-eb2460aeb6,"Figures out which line in traceback is to blame for the error. Returns a 3-tuple of (ErrorKey, StackTraceEntry, [email recipients])",return a list of lines of the given line.
+test-12074-109fa60b05,"Given a filepath, and a list of regex patterns, this function returns true if filepath matches any one of those patterns",returns true if the filepath matches the given pattern.
+test-12075-c9306603f0,"Given an email address, check the email_remapping table to see if the email should be sent to a different address. This function also handles overriding the email domain if ignore_vcs_email_domain is set or the domain was missing",returns the email address for the given email.
+test-12076-5a5ca423c4,Helper function for retrieving a particular entry from the prefix trees,get the entry entry for the entry entry.
+test-12077-adf5227249,This is not a general purpose converter. Only converts this readme,convert markdown text to markdown text.
+test-12078-02c4647782,"This method starts the server. There are two processes, one is an HTTP server that shows and admin interface and the second is a Thrift server that the client code calls.",serve the given service.
+test-12079-9318ec2b26,Helper function to record errors to the flawless backend,this function is used to create an error.
+test-12080-b5b6c3a0cd,"Helper function that can be called when serializing/deserializing thrift objects whose definitions have changed, we need to make sure we initialize the new attributes to their default value",migrate a list of objects.
+test-12081-e5a3ad2fb8,Fetch an image from url and convert it into a Pillow Image object,convert a url to a url.
+test-12082-825346d150,Convert string datas into a Pillow Image object,convert an image to an image.
+test-12083-d2e2bd6dcb,Return a decorator that validates arguments with provided `validator` function.,decorator to validate the given ` ` func ` `.
+test-12084-e91d95525a,Check that the image's size superior to `size`,check if the given image is an integer.
+test-12085-2ead3791e9,Check that the image width is superior to `width`,sets the width of the given image.
+test-12086-6bddb1308c,Check that the image height is superior to `height`,sets the height of the given image.
+test-12087-a2758f77cb,"Crop the image with a centered rectangle of the specified size image: a Pillow image instance size: a list of two integers [width, height]",resize the image to the given image.
+test-12088-6b9a6db355,"Resize image according to size. image: a Pillow image instance size: a list of two integers [width, height]","r "" "" "" calculate the image of the image."
+test-12089-aac0244a7a,"Resize image according to size. image: a Pillow image instance size: a list of two integers [width, height]",resize the image of the image.
+test-12090-2e77432dc5,"Resize image according to size. image: a Pillow image instance size: an integer or a list or tuple of two integers [width, height]",calculate the width of the image.
+test-12091-a3adad8344,"Resize image according to size. image: a Pillow image instance size: an integer or a list or tuple of two integers [width, height]",resize the image to the image.
+test-12092-a5df6ade33,"Resize image according to size. image: a Pillow image instance size: a list of two integers [width, height]",resize the image to the image.
+test-12093-b46e0673c0,"Helper function to access one of the resize function. method: one among 'crop', 'cover', 'contain', 'width', 'height' or 'thumbnail' image: a Pillow image instance size: a list or tuple of two integers [width, height]",return a copy of the given ` ` method ` `.
+test-12094-b9fc361ab5,Converts the text category to a tasks.Category instance.,parses the category and returns a category.
+test-12095-a540369d82,Converts the date in the format: Thu 03.,parse the given date and return a datetime object.
+test-12096-018643c823,Parse numeric fields.,return the value of the given item.
+test-12097-4e1c6488ec,Iterator of the list of items in the XML source.,returns a list of items in the tree.
+test-12098-5e7ca20d55,"This method receives an item from the source and a source name, and returns the text content for the `source_name` node.",get the value of the given item.
+test-12099-652898f485,Saves an error in the error list.,save the error message to the given exception.
+test-12100-8f50c130b5,"Parses all data from the source, saving model instances.",parse the data.
+test-14001-eee4a8c95f,"Updates the cart's time last updated value, which is used to determine whether the cart has reserved the items and discounts it holds.",this method will be used to create a new node for the given node.
+test-14002-2891f0ba5f,Performs operations that occur occur at the end of a batch of product changes/voucher applications etc.,end the end of the batch.
+test-14003-bcee7e5eb3,Extends the reservation on this cart by the given timedelta. This can only be done if the current state of the cart is valid (i.e all items and discounts in the cart are still available.),extend the ` ` method ` ` with the given ` ` timedelta ` ` and ` ` timedelta ` `.
+test-14004-6d1a913654,"Sets the quantities on each of the products on each of the products specified. Raises an exception (ValidationError) if a limit is violated. `product_quantities` is an iterable of (product, quantity) pairs.",create a list of all the items in the list.
+test-14005-be6a693bfc,Applies the voucher with the given code to this cart.,apply the given function to the given code.
+test-14006-ba84eed552,Determines whether the status of the current cart is valid; this is normally called before generating or paying an invoice,check if the user is valid.
+test-14007-83c351aee6,"This attempts to fix the easy errors raised by ValidationError. This includes removing items from the cart that are no longer available, recalculating all of the discounts, and removing voucher codes that are no longer available.",this function returns a list of all elements in the form.
+test-14008-34a8cd1924,Calculates all of the discounts available for this product.,generate the list of all items in the order.
+test-14009-2c43d01a2a,"Applies the best discounts on the given product, from the given discounts.",returns true if the given product is not already present.
+test-14010-95569b39c6,Decorator that converts a report view function into something that displays a Report.,report the report report.
+test-14011-16aae4febd,Returns the data rows for the table.,return a list of rows of the given content.
+test-14012-047e857b71,Creates an instance of self.form_type using request.GET,returns the form form.
+test-14013-40f073c117,"Wraps the reports in a _ReportTemplateWrapper for the given content_type -- this allows data to be returned as HTML links, for instance.",wrap a report to a report.
+test-14014-7f5a6fe073,Renders the reports based on data.content_type's value.,render the data.
+test-14015-11283e2250,Lists all of the reports currently available.,list all reports reports.
+test-14016-f0ada66413,"Summarises the items sold and discounts granted for a given set of products, or products from categories.",return a list of all the items in a list.
+test-14017-47820cfb3a,Summarises paid items and payments.,"r "" "" "" calculates the summary of the given model."
+test-14018-230a2105ec,Shows the history of payments into the system,return a list of all the available services.
+test-14019-776eb55fcb,Shows all of the credit notes that have been generated.,returns a list of all the credit note that have been installed.
+test-14020-d84c9ce233,"Summarises the inventory status of the given items, grouping by invoice status.",returns a list of all the status of the given status.
+test-14021-496e530d5b,Summarises the usage of a given discount.,returns a list of all the status of the current status.
+test-14022-07ce2c2b67,"Shows each product line item from invoices, including their date and purchashing customer.",returns a list of all the items in the given account.
+test-14023-c66711ab3d,Shows the number of paid invoices containing given products or categories per day.,returns a list of all the results of the given date.
+test-14024-2a50bb60a5,Shows all of the credit notes in the system.,return the notes of the notes
+test-14025-1df368789c,Shows all of the invoices in the system.,returns a list of all users that match the given user.
+test-14026-76b0b94874,"Returns a list of all manifested attendees if no attendee is specified, else displays the attendee manifest.",return a list of objects for the given user.
+test-14027-e74966b81f,Returns a list of all attendees.,return a list of lists of all pages.
+test-14028-928b9d7819,Lists attendees for a given product/category selection along with profile data.,returns a list of all the fields in the form.
+test-14029-786478b0af,Shows registration status for speakers with a given proposal kind.,return a list of all users in the given user.
+test-14030-188b5cebd7,Produces the registration manifest for people with the given product type.,returns a list of all the items in the given user.
+test-14031-39adf9a962,Adds the categories that the user does not currently have.,returns a list of all the categories in the context.
+test-14032-866caf9543,Calculates the sum of unclaimed credit from this user's credit notes.,return a list of all available packages for the given context.
+test-14033-8005ebee2f,Returns the number of items purchased for this user (sum of quantities).,return the total number of items in the given category.
+test-14034-8e2c21e194,"If the current user is unregistered, returns True if there are no products in the TICKET_PRODUCT_CATEGORY that are available to that user.",returns true if the user has the same context.
+test-14035-26e0901f7a,"Goes through the registration process in order, making sure user sees all valid categories.",returns a list of all pages in the page.
+test-14036-db12d973da,View for editing an attendee's profile,edit a profile.
+test-14037-8a77bef404,"Returns a profile form instance, and a boolean which is true if the form was handled.",handle a profile profile.
+test-14038-8f9930687a,Form for selecting products from an individual product category.,returns the category for the category.
+test-14039-a4dd95a4ad,A view *just* for entering a voucher form.,returns the code for the given code.
+test-14040-744f25fc50,"Handles a products list form in the given request. Returns the form instance, the discounts applicable to this form, and whether the contents were handled.",handle a handle.
+test-14041-841538f4c1,"Handles a voucher form in the given request. Returns the voucher form instance, and whether the voucher code was handled.",handle an incoming request.
+test-14042-be6f4ead4a,Runs the checkout process for the current cart.,checkout the user.
+test-14043-ed53f30af3,"Redirects to an invoice for the attendee that matches the given access code, if any.",access the invoice.
+test-14044-e1a2a99d67,Displays an invoice.,invoice the invoice.
+test-14045-c9aa9824ea,Allows staff to make manual payments or refunds on an invoice.,create a new project with the given id.
+test-14046-fd7b044173,Marks an invoice as refunded and requests a credit note for the full amount paid against the invoice.,send a request to the server.
+test-14047-026138abf3,Displays a credit note.,credit note::
+test-14048-2319a1fb31,"Allows staff to amend a user's current registration cart, and etc etc.",this method is called by the user to create a new user.
+test-14049-6ed9bab911,Allows staff to extend the reservation on a given user's cart.,add a user to the user.
+test-14050-d3d6ae067f,Allows staff to send emails to users based on their invoice status.,removes the invoice.
+test-14051-9a79916243,Renders a single user's badge (SVG).,create a new badge.
+test-14052-84c70adcb8,"Either displays a form containing a list of users with badges to render, or returns a .zip file containing their badges.",create a new user.
+test-14053-bce3ef32ad,Renders a single user's badge.,render the given user.
+test-14054-c049cbce0e,"Returns all discounts available to this user for the given categories and products. The discounts also list the available quantity for this user, not including products that are pending purchase.",return a list of all the categories in the given user.
+test-14055-d48ce3c39b,Annotates the queryset with a usage count for that discount claus by the given user.,returns a list of all pages in the given queryset.
+test-14056-721e4640d1,Returns a list of all of the products that are available per flag conditions from the given categories.,returns a list of all the instances of the given user.
+test-14057-769a7b580d,"Generates a credit note of the specified value and pays it against the given invoice. You need to call InvoiceController.update_status() to set the status correctly, if appropriate.",create an invoice from the invoice.
+test-14058-3bc070950e,"Applies the total value of this credit note to the specified invoice. If this credit note overpays the invoice, a new credit note containing the residual value will be created.",applies the invoice to the invoice.
+test-14059-b0cdde6aa5,"Generates an invoice with a cancellation fee, and applies credit to the invoice.",check if the given ` ` percentage ` ` is set to ` ` true ` `.
+test-14060-2af388d7df,"Generates an access code for users' payments as well as their fulfilment code for check-in. The access code will 4 characters long, which allows for 1,500,625 unique codes, which really should be enough for anyone.",generate a code for the given code.
+test-14061-de747a89e2,Produces a callable so that functions can be lazily evaluated in templates.,return a function that can be used as a function.
+test-14062-07311e8233,Returns the named object.,get the name of the object from a name.
+test-14063-703a74dde5,"Returns an invoice object for a given cart at its current revision. If such an invoice does not exist, the cart is validated, and if valid, an invoice is generated.",returns a generator that can be used to be used for the given operation.
+test-14064-13a7a96d67,"Generates an invoice for arbitrary items, not held in a user's cart.",returns a list of tuples of all the elements in the given user.
+test-14065-ca4d0d1253,Generates an invoice for the given cart.,generate a new instance from the given file.
+test-14066-92ccb842ec,Applies the user's credit notes to the given invoice on creation.,apply the notes to the given ` ` invoice ` `.
+test-14067-64f53389a3,"Returns true if the accessing user is allowed to view this invoice, or if the given access code matches this invoice's user's access code.",returns true if the user is a view.
+test-14068-b2c067e03c,Refreshes the underlying invoice and cart objects.,refresh the refresh.
+test-14069-61ef63727e,"Passes cleanly if we're allowed to pay, otherwise raise a ValidationError.",checks if the given ` ` allowed ` ` is allowed to ` ` false ` `.
+test-14070-d10a29ad63,Updates the status of this invoice based upon the total payments.,updates the status of the current state.
+test-14071-a2943ed3b0,"Marks the invoice as paid, and updates the attached cart if necessary.",mark the current thread.
+test-14072-1ebcef4596,"Marks the invoice as refunded, and updates the attached cart if necessary.",mark the current node.
+test-14073-f25b511ad1,"Marks the invoice as refunded, and updates the attached cart if necessary.",mark the current cursor.
+test-14074-c52b4390aa,"Returns true if there is no cart, or if the revision of this invoice matches the current revision of the cart.",returns true if the current user matches the given family.
+test-14075-f8c22e9cd4,"Voids this invoice if the attached cart is no longer valid because the cart revision has changed, or the reservations have expired.",updates the current transaction.
+test-14076-b4ed4db3fb,Voids the invoice if it is valid to do so.,this method is called when you want to do nothing.
+test-14077-c64f5b0c59,Refunds the invoice by generating a CreditNote for the value of all of the payments against the cart.,set the current state of the device.
+test-14078-58957a9920,Sends out an e-mail notifying the user about something to do with that invoice.,sends an email to the email.
+test-14079-3da527480d,Sends out all of the necessary notifications that the status of the invoice has changed to:,change the current state of the invoice.
+test-14080-f6e5597ebf,Update the object with new data.,update the data.
+test-14081-ce48b846c3,Reduce dicts of dicts to dot separated keys.,flatten a field to a field.
+test-14082-ca379bc426,"Print annotation ""key: value"" pairs to standard output.",print the annotation of the file.
+test-14083-e8d7d088d2,Print file fields to standard output.,print the output of the file
+test-14084-97fce91a84,Download a file.,download a field from the field.
+test-14085-d70680074f,Add arguments to the parser for collection in app.args.,add arguments to the parser.
+test-14086-9e87a92de1,Return a list :obj:`GenProject` projects.,return a list of projects for this project.
+test-14087-965468ce11,Return a list of Data objects for given project.,returns a list of project objects for the given project.
+test-14088-3f86aa087b,Query for Data object annotation.,return a list of data objects for the given query.
+test-14089-fcf9391396,Return a list of Processor objects.,returns the value of the processor.
+test-14090-b7eee32fd6,Print processor input fields and types.,print the output of the given model.
+test-14091-15a8492892,POST JSON data object to server,return a dict with the given name.
+test-14092-33652033e8,Create an object of resource:,create a resource.
+test-14093-daba0dda8f,Upload files and data objects.,upload a file with the given name.
+test-14094-536663f4e4,Upload a single file on the platform.,uploads a file to a file.
+test-14095-1be05750b2,Download files of data objects.,download data from the given data.
+test-14096-3c4ff6339a,Gets the subclasses of a class.,returns a list of all elements in the given list.
+test-14097-d34baf7265,Add arguments to the parser for collection in app.args.,add arguments to the parser.
+test-14098-f1c1fbf683,Returns repository and project.,get the repository for the project.
+test-14099-691f8f5d63,"for each variant, yields evidence and associated phenotypes, both current and suggested",returns a list of tuples of the given variant.
+test-14100-a4f772cf3c,"for each variant, yields evidence and merged phenotype from applying suggested changes to current",returns a list of tuples containing all the items in the given list.
+test-16001-2513f0fdfc,Decorator to mark a method as an API endpoint for later registration.,decorator for api endpoint.
+test-16002-4e3d5135d4,Iterator over all API endpoint names and callbacks.,returns a list of all api endpoints for the given object.
+test-16003-182c5bee40,Cached dict of api_path: func.,return the path to the api.
+test-16004-42de5cb4db,Clear out cache for api_path_map.,clear the cache api.
+test-16005-c2aa8659cd,"Call `func(*args, **kwargs)` but NEVER raise an exception.",call the function call.
+test-16006-93a671fdf6,Debug print name and val.,set the value of the given value.
+test-16007-cb03088b37,Validate arguments to be supplied to func.,check if the given keyword arguments are valid.
+test-16008-287cbaaf45,Handle new websocket connection.,open the open file.
+test-16009-d162670469,Handle closing of websocket connection.,called when a connection is closed.
+test-16010-abee9cd9be,Process a message received from remote.,called when a message is received.
+test-16011-7f53b80aea,Yield DDP messages from a raw WebSocket message.,generate a message from a message.
+test-16012-44d327571b,Process a single DDP message.,process a single process.
+test-16013-7005525cf9,Dispatch msg to appropriate recv_foo handler.,dispatch message.
+test-16014-b1df4eab87,Send `data` (raw string or EJSON payload) to WebSocket client.,send a message to the server.
+test-16015-d3d8f3b6c4,DDP connect handler.,connect to the server.
+test-16016-fd2995ea76,DDP ping handler.,receive a ping message.
+test-16017-6699278806,DDP sub handler.,deletes a sub message from the given ` ` id ` `.
+test-16018-741277bba6,DDP unsub handler.,called when a user has been received.
+test-16019-060b29331d,DDP method handler.,call the method for the given method.
+test-16020-a47b5c9d61,Inform client that WebSocket service is available.,generate the information for the given wsgi environ.
+test-16021-6105434095,"Convert a string of format host[:port] into Addr(host, port).",returns the address addr for the given address.
+test-16022-97af92ba42,Spawn greenlets for handling websockets and PostgreSQL calls.,this function is called by the ` ` func ` ` method.
+test-16023-ee8e879dc4,Main entry point for `dddp` command.,main entry point.
+test-16024-2ef5910ad2,Print formatted msg if verbosity set at 1 or above.,print a message
+test-16025-40c22bd061,"Add WebSocketServer for each (host, port) in listen_addrs.",add a new connection to the pool.
+test-16026-72e9d211ac,"Setup WebSocketServer on listen_addr (host, port).",get the server for the server.
+test-16027-ea9b6aa886,Add a backdoor (debug) server.,get the server for the server.
+test-16028-14f04841d7,Stop all green threads.,stop the server.
+test-16029-b00512e9be,Run PostgresGreenlet and web/debug servers.,start the server.
+test-16030-c998c86dcb,Run DDP greenlets.,run the main loop.
+test-16031-0ca8cfe2bc,Initialisation for django-ddp (setup lookups and signal handlers).,this method is called by this method.
+test-16032-9e1da1fff0,Stop subtasks and let run() finish.,stop the server.
+test-16033-828aeba074,Poll DB socket and process async tasks.,poll the connection to the pool.
+test-16034-6add1c8e21,Patch threading and psycopg2 modules for green threads.,check if the current node is not present.
+test-16035-a4136a0299,"Generate a new ID, optionally using namespace of given `name`.",returns a random id for the given name.
+test-16036-3ef14452ad,Import all `ddp` submodules from `settings.INSTALLED_APPS`.,return a list of all available packages.
+test-16037-19f8140eb5,Return an error dict for self.args and kwargs.,return a dict representation of the object.
+test-16038-b19ba75e09,"Get attribute, creating if required using specified factory.",get a new instance from the factory.
+test-16039-322e1ea12d,Emit a formatted log record via DDP.,emit a record.
+test-16040-9d9806fb1d,"Given a request, a list of renderers, and the ``force`` configuration option, return a two-tuple of: (media type, render callable). Uses mimeparse to find the best media type match from the ACCEPT header.",select a renderer from the given list.
+test-16041-fa9d596c05,Middleware which selects a renderer for a given request then renders a handler's data to a `aiohttp.web.Response`.,a decorator that will be called when the user has been called.
+test-16042-b8fbe1d35f,Set up the negotiation middleware. Reads configuration from ``app['AIOHTTP_UTILS']``.,setup the application.
+test-16043-8696d06cbf,Context manager which yields a function for adding multiple routes from a given module.,add a new route to the context.
+test-16044-22d6cd1cf9,Add routes by an resource instance's methods.,add a resource to the resource.
+test-16045-a16fa819d5,Run an `aiohttp.web.Application` using gunicorn.,run the app.
+test-16046-b9da9c4abc,Sends a push notification to this device via GCM,send a message to the message.
+test-16047-4828dc6d7c,Sends an APNS notification to one or more registration_ids. The registration_ids argument needs to be a list.,send a message to the server.
+test-16048-a3c293d733,Queries the APNS server for id's that are no longer active since the last fetch,returns a list of all the ids that have the same ids.
+test-16049-1971ef2dfa,Standalone method to send a single gcm notification,send a message to a message.
+test-16050-bcea26e624,Standalone method to send bulk gcm notifications,send a message to the given file.
+test-16051-3f2e0bad1b,Sends a text/plain GCM message,send a message to the server.
+test-16052-87649fe250,Sends a json GCM message,send a json response to the server.
+test-16053-807f0d8c86,Sends a GCM message with the given content type,sends a request to the server.
+test-16054-52c94621c7,Returns the instance of the given module location.,get the model for the given module.
+test-16055-95706c4b3d,obj: case or network,plot the plot of the plot.
+test-16056-fd165ed47a,Shorthand for creating a Giphy api wrapper with the given api key and then calling the search method. Note that this will return a generator,search for the given term.
+test-16057-d0b98e676f,Shorthand for creating a Giphy api wrapper with the given api key and then calling the translate method.,translate a term into a single string.
+test-16058-18d2c597d9,Shorthand for creating a Giphy api wrapper with the given api key and then calling the trending method. Note that this will return a generator,returns a list of all keys in the given key.
+test-16059-ae420dd342,Shorthand for creating a Giphy api wrapper with the given api key and then calling the gif method.,returns an iterator over the keys of the given key.
+test-16060-9156b6df60,Shorthand for creating a Giphy api wrapper with the given api key and then calling the screensaver method.,return a list of keys for the given tag.
+test-16061-9d4dc15310,Shorthand for creating a Giphy api wrapper with the given api key and then calling the upload method.,upload a file.
+test-16062-56472a0bc6,"Takes an image dict from the giphy api and converts it to attributes. Any fields expected to be int (width, height, size, frames) will be attempted to be converted. Also, the keys of `data` serve as the attribute names, but with special action taken. Keys are split by the last underscore; anything prior becomes the attribute name, anything after becomes a sub-attribute. For example: fixed_width_downsampled will end up at `self.fixed_width.downsampled`",make the images for the given image.
+test-16063-3dbe2d37bd,Does a normalization of sorts on image type data so that values that should be integers are converted from strings,convert data to a dictionary.
+test-16064-5d58d2aaa5,Wrapper for making an api request from giphy,fetch a request from the api endpoint.
+test-16065-ea01205f6f,Suppose you expect the `search` method to just give you a list rather than a generator. This method will have that effect. Equivalent to::,returns a list of all search for the given term.
+test-16066-878db59082,"Retrieve a single image that represents a transalation of a term or phrase into an animated gif. Punctuation is ignored. By default, this will perform a `term` translation. If you want to translate by phrase, use the `phrase` keyword argument.",translate a term into a single document.
+test-16067-c7e2881770,Retrieve GIFs currently trending online. The data returned mirrors that used to create The Hot 100 list of GIFs on Giphy.,returns a list of all pages.
+test-16068-4ed520b10e,Suppose you expect the `trending` method to just give you a list rather than a generator. This method will have that effect. Equivalent to::,return list of lists of all the objects.
+test-16069-d04186936b,Retrieves a specifc gif from giphy based on unique id,pass through to provider.
+test-16070-c0371d22ee,"Returns a random giphy image, optionally based on a search of a given tag. Note that this method will both query for a screensaver image and fetch the full details of that image (2 request calls)",returns a list of all the given tag.
+test-16071-291528addc,Uploads a gif from the filesystem to Giphy.,upload a file to the server.
+test-16072-7830d0eaf4,"convert '(1,1)' to 'B2' and 'B2' to '(1,1)' auto-recongnize",convert a string to a string.
+test-16073-c32559715b,Prepares the extension element for access control Extension element is the optional parameter for the YouTubeVideoEntry We use extension element to modify access control settings,access control access control.
+test-16074-5b47db698f,Retrieve the video feed by username,fetch a username by username.
+test-16075-f7804dea6b,"Authenticates the user and sets the GData Auth token. All params are optional, if not set, we will use the ones on the settings, if no settings found, raises AttributeError params are email, password and source. Source is the app id",authenticate the given user.
+test-16076-c17c13c572,Direct upload method: Uploads the video directly from your server to Youtube and creates a video,upload a file to a file.
+test-16077-a9c2ccc580,Browser based upload Creates the video entry and meta data to initiate a browser upload,upload a file to the specified repository.
+test-16078-5f86a3084c,Checks the video upload status Newly uploaded videos may be in the processing state,check if the given status is a valid status.
+test-16079-613fa878df,Updates the video,update video video.
+test-16080-31d3e1cdd5,Deletes the video,delete video from the video.
+test-16081-5954154a59,Controls the availability of the video. Newly uploaded videos are in processing stage. And others might be rejected.,check if a video is a valid video.
+test-16082-20efc05062,Displays a video in an embed player,video video.
+test-16083-eaa5d4c0f1,"list of videos of a user if username does not set, shows the currently logged in user",list all video.
+test-16084-115c66706d,direct upload method starts with uploading video to our server then sends the video file to youtube,upload a request to the server.
+test-16085-bf30fbbc49,Displays an upload form Creates upload url and token from youtube api and uses them on the form,upload a request to the server.
+test-16086-0f67cf88f8,The upload result page Youtube will redirect to this page after upload is finished Saves the video data and redirects to the next page,upload a request to the specified request.
+test-16087-b59839ac02,Removes the video from youtube and from db Requires POST,remove a video from the specified video.
+test-16088-acfeff56a9,Connects to Youtube Api and retrieves the video entry object,returns the entry for this entry.
+test-16089-ba56a406f9,Syncronize the video information on db with the video on Youtube The reason that I didn't use signals is to avoid saving the video instance twice.,this method is called by the ` ` method ` ` method.
+test-16090-bf0baa9e4c,Deletes the video from youtube,delete an existing video.
+test-16091-e43dd09af2,Method for `Regenerate Key < endpoint.,set self.
+test-16092-f564a3d762,Method for `List Devices from an existing Distribution < endpoint.,returns a list of devices.
+test-16093-1b7688760a,Method for `Add Device to an Existing Distribution < endpoint.,add a device to the device.
+test-16094-a5f2afaca6,Method for `List Devices from an existing Collection < endpoint.,returns a list of devices.
+test-16095-d2eea68641,Method for `Add device to collection < endpoint.,add a device to the device.
+test-16096-a476003d16,Method for `Remove device from collection < endpoint.,remove a device from the device.
+test-16097-f4bfa2af43,Method for `Create/Update Data Stream < endpoint.,create a stream.
+test-16098-f5d9c835ba,Method for `Create/Update Data Stream < endpoint.,updates the stream.
+test-16099-78ed8fd8c0,Create an API Key for this Device via the `Create Key < endpoint.,create a new key.
+test-16100-6be466fc0e,Method for `Read Device Location < endpoint.,return the location of this location.
+test-18001-44142700a4,"Returns the envelope centroid as a (x, y) tuple.",return the centroid of the current process.
+test-18002-06ba1f6543,Expands this envelope by the given Envelope or tuple.,expand the contents of this object.
+test-18003-fe3d3faac0,Returns the intersection of this and another Envelope.,"r "" "" "" calculate the intersection between two sets."
+test-18004-2a32394226,Returns true if this envelope intersects another.,returns true if this interval is a range of other objects.
+test-18005-9e50c4f92a,Returns a new envelope rescaled from center by the given factor(s).,"r "" "" "" calculate the scale of the given scale."
+test-18006-9817492e16,Returns an OGR Geometry for this envelope.,return a polygon for the current node.
+test-18007-daff37a252,Imports a mass table from a file,create a new name from a name.
+test-18008-574aabb55a,Imports a mass table from a file,create a pandas dataframe from a file.
+test-18009-3d869eb22e,"Creates a table from arrays Z, N and M",create a new instance from the given model.
+test-18010-2898131016,Export the contents to a file as comma separated values.,write a file to a file.
+test-18011-c1146e8db8,"Selects nuclei according to a condition on Z,N or M","r "" "" "" returns a list of all rows in the given condition."
+test-18012-45833b13ab,Return a selection of the Table at positions given by ``nuclei``,return a pandas dataframe with the given index.
+test-18013-6a42cd0185,Select nuclei which also belong to ``table``,return a new table for the given table.
+test-18014-76d00366c8,Select nuclei not in table,returns the table of the table in the table.
+test-18015-e377689406,Selects odd-odd nuclei from the table:,return a string representation of the given string.
+test-18016-156166b82d,Selects odd-even nuclei from the table,returns a list of all the elements of the given ` ` n ` `.
+test-18017-b49a7aa691,Selects even-odd nuclei from the table,returns a list of all elements in the form.
+test-18018-e8642fc26d,Selects even-even nuclei from the table,returns a list of all elements in the given order.
+test-18019-bf65140886,Calculate error difference,return a pandas dataframe.
+test-18020-65a43fcd09,Calculate root mean squared error,"r "" "" "" calculate the absolute path for the given relative path."
+test-18021-05b0249b54,Return binding energies instead of mass excesses,"r "" "" "" compute the energy of the energy of the energy."
+test-18022-ce612aa626,Return Q_alpha,"r "" "" "" q: math: ` q `."
+test-18023-b9b26e58be,Return Q_beta,"r "" "" "" calculate the q of the parent."
+test-18024-5afa406562,Return 2 neutron separation energy,"r "" "" "" calculate the number of 2 d s 3."
+test-18025-7ddb7ef527,Return 1 neutron separation energy,"r "" "" "" calculate the number of n points from the parent."
+test-18026-656abdc3e2,Return 2 proton separation energy,"r "" "" "" calculate the p 2 p 2."
+test-18027-5069aec2c9,Return 1 proton separation energy,"r "" "" "" calculate the p 1 and p 2."
+test-18028-901cd0b570,Helper function for derived quantities,return a pandas dataframe with the given name.
+test-18029-9874318d04,Calculates the derivative of the neutron separation energies:,returns a list of rows in the table.
+test-18030-5398fefef1,Calculates the derivative of the neutron separation energies:,returns a pandas dataframe with the given values.
+test-18031-d2bb322d41,"Plot a nuclear chart with (N,Z) as axis and the values of the Table as a color scale","r "" "" "" plot the plot of the plot."
+test-18032-a665f67f67,"Use as a decorator for operations on the database, to ensure connection setup and teardown. Can only be used on methods on objects with a `self.session` attribute.",this function is called when the database has been completed.
+test-18033-a145acc659,Computes the key from the salt and the master password.,private key - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+test-18034-ca30318d8e,Initialize a database.,bootstrap the database.
+test-18035-448e7a783d,Search the database for the given query. Will find partial matches.,search for the given query.
+test-18036-f61f9625fc,Get the :class:`Domain <pwm.Domain>` object from a name.,get the domain of the domain.
+test-18037-5ad46c563e,Modify an existing domain.,add a domain to the domain.
+test-18038-58bbfc6828,Create a new domain entry in the database.,create a domain domain.
+test-18039-b32844dd0f,"Yields tile (x, y, z) tuples for a bounding box and zoom levels.",returns a list of tuples of a given bounding box.
+test-18040-554b6275fa,"Returns a tuple of (longitude, latitude) from a map tile xyz coordinate.","r "" "" "" convert a latitude to a latitude."
+test-18041-acf297e4a8,"Returns a tuple of (xtile, ytile) from a (longitude, latitude) coordinate.",convert a latitude to a tile.
+test-18042-2e4161bdc5,Extract messages from Handlebars templates.,extract a list of objects.
+test-18043-d2ed265c63,Returns a GDAL virtual filesystem prefixed path.,returns a list of all the attributes of the given path.
+test-18044-93a97abaf9,Returns the EPSG ID as int if it exists.,return a list of all of the network.
+test-18045-88c9556d0b,Main entry point for the CLI.,main entry point.
+test-18046-6feb403613,Initialize loggers.,initialize the logging.
+test-18047-63a7796acd,Update the content of a single file.,update a file.
+test-18048-8a971bee8c,Returns a dictionary of enabled GDAL Driver metadata keyed by the 'ShortName' attribute.,returns a list of all the instances that are available for the given job.
+test-18049-e4230eec1d,Returns the gdal.Driver for a path or None based on the file extension.,return the path for the given path.
+test-18050-5d855e76b0,Converts an OGR polygon to a 2D NumPy array.,return a copy of the given geometry.
+test-18051-7169c31d1d,Returns a Raster from layer features.,"r "" "" "" returns a new: class: ` ~ layer `."
+test-18052-6206c23c68,Returns a Raster instance.,open a file.
+test-18053-b9e807ee4f,Returns an in-memory raster initialized from a pixel buffer.,"r "" "" "" return a new: class: ` ~ `."
+test-18054-389b8210f4,"Convert image pixel/line coordinates to georeferenced x/y, return a generator of two-tuples.","r "" "" "" returns a list of points for the given coordinates."
+test-18055-325b71fe46,"Transform from projection coordinates (Xp,Yp) space to pixel/line (P,L) raster space, based on the provided geotransformation.",transforms the coordinates of the coordinates to the coordinates.
+test-18056-b89999ff4b,Returns a copied Raster instance.,return a copy of the given object.
+test-18057-d6b06d160b,"Calls Driver.Create() with optionally provided creation options as dict, or falls back to driver specific defaults.",create a new instance.
+test-18058-fc972c232c,Returns a dict of driver specific raster creation options.,return a dictionary of all the elements in the tree.
+test-18059-8f86ea5c46,Returns a new Raster instance.,return the raster raster for the given path.
+test-18060-c2c5f5d9e3,Sets the affine transformation.,set the transform for the given position.
+test-18061-5583cca181,"Returns an NDArray, optionally subset by spatial envelope.",return a list of all the elements of the given object.
+test-18062-9e5d4fe694,"Returns the minimum bounding rectangle as a tuple of min X, min Y, max X, max Y.",return the envelope envelope.
+test-18063-202002199d,"Returns a 4-tuple pixel window (x_offset, y_offset, x_size, y_size).",return the offset of the given object.
+test-18064-25e166d779,Returns the underlying ImageDriver instance.,return the driver driver.
+test-18065-0dd19b9e8f,Derive new Raster instances.,create a new: class: ` ~ `.
+test-18066-6382618627,Returns a MaskedArray using nodata values.,return the array of the given geometry.
+test-18067-014e904024,"Returns read only property for band nodata value, assuming single band rasters for now.",return the value of the object.
+test-18068-a8268292da,Returns raster data bytes for partial or full extent.,read a single value from the database.
+test-18069-481179f5ed,Returns a new instance resampled to provided size.,returns a copy of the given image.
+test-18070-14ec5f9cc1,Save this instance to the path and format provided.,save the given object to the specified driver.
+test-18071-d7fd4c5db1,Sets the spatial reference.,sets the set of sets.
+test-18072-a487876f7e,"Returns a tuple of row, column, (band count if multidimensional).",return the shape of the shape.
+test-18073-52878cdd17,Returns a new reprojected instance.,create a new: class: ` ~ `.
+test-18074-77164b5d38,computes the ideal conversion ratio for the given alphabet. A ratio is considered ideal when the number of bits in one output encoding chunk that don't add up to one input encoding chunk is minimal.,"r "" "" "" calculate: math: ` ~.... `."
+test-18075-8693045140,retrieves a named charset or treats the input as a custom alphabet and use that,check if the given charset is an integer.
+test-18076-c0430359f4,"gets a chunk from the input data, converts it to a number and encodes that number",encode a chunk into a chunk.
+test-18077-ea365c13fe,encodes an integer of 8*self.chunklen[0] bits using the specified alphabet,encodes the value into a byte string.
+test-18078-c07223bdf3,parses a chunk of bytes to integer using big-endian representation,convert a chunk to a byte string.
+test-18079-c1af614004,partition the data into chunks and retrieve the chunk at the given index,get the chunk of the chunk.
+test-18080-44a00329fb,Cache result of function call.,add a function to the cache.
+test-18081-77d0154256,Get a list of patterns from a file and make a regular expression.,return a string representation of the given filename.
+test-18082-08c5e2f4de,"Dates can be defined in many ways, but zipline use aware datetime objects only. Plus, the software work with utc timezone so we convert it.",convert a date to a datetime object.
+test-18083-f3f474c8d0,Get timezone as set by the system,detect the timezone of the file.
+test-18086-93903278a8,Returns the model properties as a dict,return a dict representation of the object.
+test-18087-64363766ee,Catch exceptions with a prompt for post-mortem analyzis,this function will be called when an exception is raised.
+test-18088-c01c8809c9,Clearer data printing,return a dictionary of all the values of the object.
+test-18089-2dbc5c03ce,Use this function to list all coins with their data which are available on cryptocoincharts. Usage:,returns a list of all the properties of the current node.
+test-18090-d22bad9768,"Use this function to query price and volume data for ONE trading pair. A list with all coin currencies can be found by using the listcoins method. A example pair: currency1_currency2 = ""doge_btc"" Usage:",returns a string describing the given node.
+test-18091-1963741aab,"Use this function to query price and volume data for MANY trading pairs. Usage: A example pair: currency1_currency2 = ""doge_btc"" currency2_currency3 = ""btc_eur""",returns a list of all the properties of the given ` ` pairs ` `.
+test-18092-8ec7e552d6,Wrapper method,send a request to the url.
+test-18093-b9f01b320e,"Connects to the remote master and continuously receives calls, executes them, then returns a response until interrupted.",handle an exception.
+test-18094-d8fe7fb2b8,Starts an asyncio event loop to connect to the master and run jobs.,run the worker thread.
+test-18095-ef93216536,Runs a pool of workers which connect to a remote HighFive master and begin executing calls.,run a worker thread.
+test-18096-ab9247dcdd,Sets the classification of this CompanyDetailCompany. Classification of Company,setter method for classification classification classification.
+test-18097-d1886377b0,Add message to queue and start processing the queue.,send a message to the server.
+test-18098-7591143829,Create the message to turn light on.,add a device to the device.
+test-18099-07c2edbb87,Create the message to turn switch on.,switch a device to the device.
+test-18100-2498a89507,Scale brightness from 0..255 to 1..32.,called when a user has been received.
+test-18101-11b53865b1,Create the message to turn light or switch off.,turn off a device to the device.
+test-18102-b630dfea63,"If the queue is not empty, process the queue.",send a link to the queue.
+test-20001-33d28e0b67,"stop background spin_thread, if any",stop the thread.
+test-20002-1958646f21,Flush any registration notifications and execution results waiting in the ZMQ queue.,this method is called when the user has been completed.
+test-20003-31a03acfba,"waits on one or more `jobs`, for up to `timeout` seconds.",wait for the jobs in the queue.
+test-20004-20c7146e48,Clear the namespace in target(s).,clear all targets from the targets.
+test-20005-b91d00073f,Abort specific jobs from the execution queues of target(s).,abort a list of jobs.
+test-20006-ac7bcced8f,"Terminates one or more engine processes, optionally including the hub.",shut down the given targets.
+test-20007-039c7b5086,construct and send an apply message via a socket.,send a request to the server.
+test-20008-f0574de3f3,construct and send an execute request via a socket.,send a request to the server.
+test-20009-84d9a7b6c0,construct a DirectView object.,returns a list of load objects for the given targets.
+test-20010-51f7d6f203,construct a DirectView object.,returns a list of the view view for the given targets.
+test-20011-76c604540d,Resubmit one or more tasks.,returns a list of all the objects in the given list.
+test-20012-6285ed0784,Check on the status of the result(s) of the apply request with `msg_ids`.,returns a list of all the results of the message.
+test-20013-14ff830ec1,Fetch the status of engine queues.,get the status of the queue.
+test-20014-f06821606e,Tell the Hub to forget results.,purge the results of the given jobs.
+test-20015-efdfef146b,Get the Hub's history,get the history of the history history.
+test-20016-bba9082600,Query the Hub's TaskRecord database,query the query for the given query.
+test-20017-dd4c350c5d,Return a set of opcodes by the names in `names`.,set the names of the given names.
+test-20018-630d23299c,Create a ByteParser on demand.,get the parser for this parser.
+test-20019-fa8449a0a8,Find the lines matching one of a list of regexes.,return a list of lines that match the given text.
+test-20020-d9a899148a,Parse the source to find the interesting facts about its lines.,parse the raw data.
+test-20021-f7eda5c923,Return the first line number of the statement including `line`.,return the first line of the line.
+test-20022-133d18c374,Map the line numbers in `lines` to the correct first line of the statement.,return a list of lines of the given lines.
+test-20023-36f0f76e68,"Parse source text to find executable lines, excluded lines, etc.",parse the source code.
+test-20024-f0577f3862,Get information about the arcs available in the code.,return a list of all elements in the order.
+test-20025-6a4233a24d,Get a mapping from line numbers to count of exits from that line.,return a list of all the counts of the exit.
+test-20026-f34f3c169a,Iterate over all the code objects nested within this one.,returns a list of all objects in the collection.
+test-20027-f1e07c31e1,Map byte offsets to line numbers in `code`.,return a generator that yields the lines of the lines.
+test-20028-ef6e0f9ef7,Find the statements in `self.code`.,returns a list of all elements in the order.
+test-20029-0ef2d7ac64,"Get a string version of `block_stack`, for debugging.",return a block of block blocks.
+test-20030-de247785f1,Split the code object into a list of `Chunk` objects.,split a chunk into a list of chunks.
+test-20031-22d49ba83b,Validate the rule that chunks have a single entrance.,check if the given chunks is valid.
+test-20032-e194818b2a,Find the executable arcs in the code.,iterate over all chunks of the chunk.
+test-20033-900f4ef8ae,Returns a list of `Chunk` objects for this code and its children.,return all chunks of all chunks.
+test-20034-87dbfed875,Get the set of all arcs in this code object and its children.,return a list of all the elements of this node.
+test-20035-28d55296b4,Add options to command line.,command line options.
+test-20036-6d38f904e5,Configure plugin.,configure the configuration.
+test-20037-8f023501b6,Begin recording coverage information.,begin the session.
+test-20038-f1dd311dc8,Output code coverage report.,reports the given module.
+test-20039-df3a3db6a9,"If inclusive coverage enabled, return true for all source files in wanted packages.",check if file exists.
+test-20040-d28d0695ae,Generate alternative interpretations of a source distro name,return a list of tuples of a given name.
+test-20041-4a800a19fb,A function compatible with Python 2.3-3.3 that will encode auth from a URL suitable for an HTTP header.,encode an auth token.
+test-20042-0d62db6fb6,"Open a urllib2 request, handling HTTP authentication",open an open file.
+test-20043-bfba9a213d,Obtain a distribution suitable for fulfilling `requirement`,returns a list of all the distribution of the given ` ` requirement ` `.
+test-20044-43f69d02a4,customized `repr()`.,returns the value of the given value.
+test-20045-6ca9e6c712,get parent from obj.,return the parent of the parent object.
+test-20046-8499f9ad3c,"this is a property, in case the handler is created before the engine gets registered with an id",returns the root of the root.
+test-20047-c70ea684a9,Initialize a FakeModule instance __dict__.,initialize a dictionary with the given parameters.
+test-20048-7c20d20cdf,renders context aware template,render a template.
+test-20049-48108d91d4,Configure plugin. Plugin is enabled by default.,configure the configuration options.
+test-20050-5f85e8f795,Add captured output to error report.,format the error message.
+test-20051-540e3b3389,Turn a list to list of list,split data into a list of integers.
+test-20052-02e211e1b9,Convert a notebook to the v3 format.,convert an object to a numpy array.
+test-20053-58bdf101bf,Convert a hex color to rgb integer tuple.,convert a color to a hex color.
+test-20054-1de2b6bdf2,Construct the keys to be used building the base stylesheet from a templatee.,returns a dictionary of the colors for the given table.
+test-20055-09d5a851fe,"Use one of the base templates, and set bg/fg/select colors.",create a template from the given template.
+test-20056-f6b7f9f895,"Return a font of the requested family, using fallback as alternative.",returns the font font for the given family.
+test-20057-e007cc999a,Reimplemented to support IPython's improved completion machinery.,handle a reply reply.
+test-20058-b9878fb106,Reimplemented to support prompt requests.,handle a message.
+test-20059-24cbd3331e,"Implemented to handle history tail replies, which are only supported by the IPython kernel.",handle a reply history.
+test-20060-4a564906e9,"Reimplemented for IPython-style ""display hook"".",handle incoming messages.
+test-20061-ef9792c121,The base handler for the ``display_data`` message.,handle incoming messages.
+test-20062-ecb730995c,Reimplemented to make a history request and load %guiref.,channels that channels are channels.
+test-20063-c3df4b6c89,Reimplemented to use the 'run' magic.,execute a file.
+test-20064-66180c664a,Reimplemented to support IPython's improved completion machinery.,complete a complete message.
+test-20065-4e2c3a4c27,Reimplemented for IPython-style traceback formatting.,process the error message.
+test-20066-690f693ea2,Reimplemented to dispatch payloads to handler methods.,called when the process has been received.
+test-20067-b9ff99d7dc,Reimplemented for IPython-style prompts.,show the current prompt.
+test-20068-c53d4a3619,Reimplemented for IPython-style prompts.,show the prompt for the given prompt.
+test-20069-52718828ad,Sets the widget style to the class defaults.,sets the default style for the given color.
+test-20070-8d5d1774ca,Opens a Python script for editing.,edit a file.
+test-20071-cb4613d0d9,"Given a prompt number, returns an HTML In prompt.",return a string that can be used for the given number.
+test-20072-70ae5a88af,"Given a plain text version of an In prompt, returns an HTML continuation prompt.",prompt the prompt for the given prompt.
+test-20073-8355f83321,Set the style sheets of the underlying widgets.,called when the user has changed changed.
+test-20074-05e7e50bec,Set the style for the syntax highlighter.,called when the user has changed changed.
+test-20075-f7c00411d3,"Async co-routine to perform requests to a CloudStackAPI. The parameters needs to include the command string, which refers to the API to be called. In principle any available and future CloudStack API can be called. The `**kwargs` magic allows us to all add supported parameters to the given API call. A list of all available APIs can found at",get the data for the given command.
+test-20076-325ef7de02,"Handles the response returned from the CloudStack API. Some CloudStack API are implemented asynchronous, which means that the API call returns just a job id. The actually expected API response is postponed and a specific asyncJobResults API has to be polled using the job id to get the final result once the API call has been processed.",handle a response.
+test-20077-cd7f4349de,"According to the CloudStack documentation, each request needs to be signed in order to authenticate the user account executing the API command. The signature is generated using a combination of the api secret and a SHA-1 hash of the url parameters including the command string. In order to generate a unique identifier, the url parameters have to be transformed to lower case and ordered alphabetically.",return the signature for the given url.
+test-20078-be8d44b507,Each CloudStack API call returns a nested dictionary structure. The first level contains only one key indicating the API that originated the response. This function removes that first level from the data returned to the caller.,transform data into a dictionary.
+test-20079-c4191953f2,System virtual memory as a namedutple.,returns the memory of the virtual memory.
+test-20080-e109d6d2f6,"System swap memory as (total, used, free, sin, sout) namedtuple.","r "" "" "" calculate the memory of the current memory."
+test-20081-e86745ed69,Return system per-CPU times as a named tuple,return a list of all the cpu cores.
+test-20082-7154c53c1a,Return system CPU times as a named tuple,returns the list of times that are in the system.
+test-20083-b674a16d46,"Return real, effective and saved user ids.",returns a list of all the fields of the process.
+test-20084-a888fe60a6,"Return real, effective and saved group ids.",returns a list of all the items in the current process.
+test-20085-2d6cc1a799,return a tuple containing process user/kernel time.,returns the cpu of the current user.
+test-20086-bc899a9428,Return a tuple with the process' RSS and VMS size.,get the information about the current memory.
+test-20087-316f380aae,Return the number of threads belonging to the process.,returns a list of all threads for the current process.
+test-20088-2440101473,Return files opened by process as a list of namedtuples.,returns a list of open files.
+test-20089-50388dbb07,Return the path to the connection file of an app,get the connection to the file.
+test-20090-fe26ef45cf,Return the connection information for the current Kernel.,get information about the connection.
+test-20091-2bca0c65bf,Connect a qtconsole to the current kernel.,connect to a file.
+test-20092-d0f0a5f8fc,strip frontend-specific aliases and flags from an argument list,returns a list of tuples of the given arguments.
+test-20093-07865aab83,Get short form of commit hash given directory `pkg_path`,returns the commit hash for the given package.
+test-20094-885cd542f5,Return dict describing the context of this package,return a list of packages for the given package.
+test-20095-ecf4c05a9e,"Return useful information about IPython and the system, as a string.",return the information for the current working directory.
+test-20096-e899082ada,Return the number of active CPUs on a Darwin system.,return the number of the number of the number.
+test-20097-3b0988e6ae,Return the effective number of CPUs in the system as an integer.,return the number of the number of days.
+test-20098-5af9ac2761,Advance to the next result set.,run the database.
+test-20099-caa3471e6c,Execute a query.,execute a query against the database.
+test-20100-eee941ac0f,Execute a multi-row query.,returns a list of all objects in the given query.

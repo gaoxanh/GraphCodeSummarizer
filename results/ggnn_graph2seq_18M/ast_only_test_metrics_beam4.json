@@ -1,0 +1,12 @@
+{
+  "n": 1100,
+  "BLEU4_corpus_smoothed": 1.5794970204276888,
+  "BLEU4_sentence_avg_m4": 3.6827634765542765,
+  "ROUGE_L_F1": 25.994468254198004,
+  "unique_prediction_ratio": 0.9109090909090909,
+  "mean_pred_words": 8.04,
+  "METEOR": 18.180947077698022,
+  "graph_config": "ast_only",
+  "decode": "beam4",
+  "checkpoint_step": 71500
+}
