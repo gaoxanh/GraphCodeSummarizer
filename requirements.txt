@@ -1,0 +1,8 @@
+# Tested on Google Colab (T4 GPU): Python 3.13, torch 2.14.1 (CUDA 13.0)
+torch>=2.4
+torch_geometric>=2.6        # tested with 2.8.1; notebooks also run `pip install torch_geometric`
+numpy>=2.0               # tested with 2.4.6
+pandas>=2.2
+nltk>=3.9                  # needs: nltk.download("wordnet"); nltk.download("omw-1.4")
+matplotlib>=3.9
+datasets                   # only for download_dataset.py (CodeSearchNet Python)
