@@ -10,3 +10,7 @@ __pycache__/
 
 # Large datasets
 artifacts/target_dataset_19A/train_targets.jsonl
+
+# Windows system files
+desktop.ini
+**/desktop.ini
